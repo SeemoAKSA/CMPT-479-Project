@@ -6,3 +6,5 @@ new_runs/
 *.aux
 *.log
 *.synctex.gz
+
+paper/Authorship_Report.pdf
