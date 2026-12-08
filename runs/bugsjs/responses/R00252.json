@@ -1,0 +1,24 @@
+{
+  "request_id": "R00252",
+  "started": "2026-12-01T16:56:34.681393+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:4b",
+    "created_at": "2026-12-01T16:56:39.9788102Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The provided implementation incorrectly removes the port from IPv6 addresses by splitting on the first colon, which breaks the bracketed address. Tests verify correct handling of IPv4, IPv6, missing ports, and null/undefined inputs.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  assert.ok(candidate !== undefined);\\n  assert.strictEqual(candidate(null), undefined);\\n  assert.strictEqual(candidate(undefined), undefined);\\n  assert.strictEqual(candidate(''), undefined);\\n  assert.strictEqual(candidate('example.com'), 'example.com');\\n  assert.strictEqual(candidate('example.com:3000'), 'example.com');\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  assert.strictEqual(candidate('[2001:db8::1]:8080'), '[2001:db8::1]');\\n  assert.strictEqual(candidate('host:80:90'), 'host');\\n};\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3269461200,
+    "load_duration": 3624600,
+    "prompt_eval_count": 355,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 228846000,
+    "eval_count": 214,
+    "eval_duration": 3013325000
+  },
+  "finished": "2026-12-01T16:56:39.991606+00:00",
+  "attempt_count": 1
+}

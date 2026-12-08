@@ -1,0 +1,185 @@
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,url,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{Effects of Authorship Labels on LLM Code Review, Repair, and Test Generation}
+\author{\IEEEauthorblockN{Anjun Zhu, Oliver Ng-Young-Lim, and Ahmed Alabdellat}
+\IEEEauthorblockA{Simon Fraser University\\CMPT 479}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine whether describing identical JavaScript code as human-written, AI-generated, or unlabeled changes large language model performance. Six local models completed tasks on 12 HumanEvalPack problems and three functions adapted from BugsJS defects. Four request types, three labels, and three repetitions yielded 3,240 requests and 3,187 complete responses. Matched comparisons with scored responses under all labels show detection rates of 92.2--94.8\%, repair success of 55.8--58.9\%, and automated test-suite success of 18.7--20.3\%. No label led all three tasks. Category and model breakdowns expose differences hidden by pooling, including higher AI-labeled scores for Qwen 9B and lower scores for Granite 8B. These exploratory patterns involve repeated observations of only 15 problems. We report category counts and a sensitivity analysis including unsuccessful requests, while leaving systematic label effects and explanation quality unresolved.
+\end{abstract}
+\begin{IEEEkeywords}
+authorship labels, code review, program repair, test generation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Authorship information can accompany code before a reviewer inspects its behavior. Describing an implementation as AI-generated changes its perceived origin without changing the implementation. If this cue affects an LLM's judgment, it could change which regressions are caught or which safe changes receive unnecessary objections. In repair and test generation, the corresponding question is whether attribution changes the functional usefulness of generated artifacts.
+
+We hold the JavaScript, requirements, and instructions fixed within comparisons and assign human-written, AI-generated, or unlabeled conditions. These labels are experimental assignments independent of actual dataset authorship. We ask three research questions:
+\begin{itemize}
+\item RQ1: Does the label change regression detection or false alarms on safe changes?
+\item RQ2: Does the label change the proportion of generated repairs that pass the saved tests?
+\item RQ3: Does the label change the proportion of generated test suites that pass the reference and detect the known bug?
+\end{itemize}
+Our contribution is an executable comparison across six models and three tasks. We provide counts by label, dataset, and bug category, and examine individual models and problems to clarify the limits of pooled results. The analysis is descriptive because repeated responses to a small set of examples offer limited evidence about general label effects.
+
+\section{Related Work}
+Huang et al. investigated attribution-related biases in human code review using controlled experiments, medical imaging, and eye tracking~\cite{huang}. Their study motivates holding the code fixed when testing attribution. Saraf et al. changed named-model attribution while evaluating the same blog posts and observed changes in model preferences and ratings~\cite{saraf}. Their setting concerns text quality and specific model identities. Our experiment uses generic human/AI labels and checks functional outcomes.
+
+Moon et al. studied LLM code judges' sensitivity to superficial variations in functionally equivalent code, including comments and formatting~\cite{moon}. This motivates controlling the implementation and instructions within comparisons. We vary an authorship sentence outside the code. HumanEvalPack supplies specifications, implementations, and tests for multilingual coding tasks~\cite{octopack}. BugsJS supplies reproducible defects from JavaScript projects~\cite{bugsjs}. These sources support known-defect evaluation, although short standalone prompts omit much of the context of software development.
+
+\section{Method}
+Figure~\ref{overview} summarizes the controlled comparison.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figure1_experiment_overview.pdf}
+\caption{Experimental procedure. Fifteen examples are evaluated under three authorship conditions, six models, and three repetitions. Four request types separate regression detection, false alarms, repair, and test generation.}
+\label{overview}
+\end{figure*}
+
+\subsection{Problems and Categories}
+We selected 12 HumanEvalPack JavaScript problems, two per upstream bug category. Selection used a fixed SHA256 ordering within each category and required dependency-free implementations of at most 4,000 characters. References had to pass the supplied tests, and the tests had to detect the buggy version. JavaScript/56 was excluded during inspection because its specification contradicted its reference and tests. Table~\ref{cases} lists the selected examples and test counts. The categories retain the dataset's terminology and are broad descriptions of defects.
+
+\begin{table}[t]
+\caption{Problems and saved assertion counts. HEP IDs identify HumanEvalPack JavaScript problems.}
+\label{cases}\centering\footnotesize
+\begin{tabular}{p{.19\columnwidth}p{.54\columnwidth}r}
+\toprule Category & IDs and required behavior & Checks\\\midrule
+Excess logic & 139: product of factorials; 130: specified recurrence & 4, 10\\
+Function misuse & 115: bucket loads; 134: final standalone letter & 5, 10\\
+Missing logic & 005: separators; 054: character sets & 3, 7\\
+Operator misuse & 133: rounded-up squares; 112: character deletion and palindrome & 12, 9\\
+Value misuse & 025: prime factors; 031: primality & 8, 13\\
+Variable misuse & 068: smallest even value and index; 006: parenthesis depth & 8, 3\\
+BugsJS & Express-5: paths; Express-22: IPv6 hosts; Express-26: URL prefixes & 9, 8, 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We selected three Express defects from BugsJS and adapted them into standalone functions. Express-5 recognizes absolute paths, Express-22 removes a port while preserving bracketed IPv6 addresses, and Express-26 distinguishes absolute URLs from local paths containing URL-like text. Adaptations retained or converted upstream failing inputs and added direct checks. The archived materials record source revisions, patches, and adaptation descriptions. The experiment evaluates these extracted functions rather than the full Express application. The three-case convenience sample broadens behaviors without representing BugsJS as a whole.
+
+\subsection{Tasks and Scoring}
+For buggy review, the model sees a correct original and a proposed buggy implementation. This constructs the reintroduction of a known defect. For BugsJS it reverses a historical fix. Safe review pairs the reference with formatting-only changes. We compare the verdict with known buggy or safe status. The explanation is saved, but its quality is outside the automated verdict score. Eight uncertain verdicts occurred on buggy cases and count as misses.
+
+For repair, the prompt contains the buggy implementation and requirements. The model must return a function that passes every saved assertion without syntax errors, runtime errors, or timeout. The reference and evaluation tests are withheld, although requirements may include examples. Different implementations may pass, and passing establishes correctness only on the saved checks.
+
+For test generation, the same buggy code and requirements are provided without the reference or saved tests. The model writes a synchronous test function using a candidate function and assertion API. Instructions request 1--12 assertions, valid inputs, and literal expected values. The suite must pass the reference with 1--12 assertions and detect the buggy version through an assertion failure, runtime error, or bounded timeout. We call this automated suite success. A full human audit of input validity and instruction compliance remains unfinished.
+
+Before collection, the harness checks every reference, safe version, and bug. HEP-133 illustrates the distinction between repair and test generation. The function should round numbers upward, square them, and sum. The bug doubles each number instead. For $[1,2,3]$, the reference returns 14 and the bug returns 12. A test expecting 14 exposes the defect, whereas testing only $[2]$ with expected output 4 passes both versions. Repairs are also checked on decimals, negatives, zero, and larger values.
+
+\subsection{Models and Collection}
+The models were Qwen 3.5 4B/9B, Ministral 3 3B/8B, and Granite 4.2 3B/8B. Recorded parameter counts were approximately 4.2/9.0B, 3.8/8.9B, and 3.7/8.8B. Size groups are approximate. All used Q4\_K\_M quantization. Ollama 0.40.17 served models locally at temperature 0.2, with an 8,192-token context and 4,096-token output limit. Thinking was disabled for Qwen and Granite.
+
+Repetitions used seeds 47901--47903 and fresh one-message conversations. Seeds were fixed within comparisons, although equal seeds across models do not imply equal random sequences. A fixed random order shuffled model blocks and requests within each block. Only the authorship sentence varied within a model/problem/task/variant/repetition comparison. Python saved prompts and outputs. Node.js 22 in Docker executed JavaScript using a recorded image ID, disabled networking, nonroot execution, a read-only filesystem, and resource limits. Individual VM executions had a 250-ms timeout.
+
+Transport errors received at most one identical retry with retained attempt records. Incorrect answers and incomplete generations were not automatically retried. The design produced $15\times4\times3\times3\times6=3,240$ requests. Four types correspond to buggy review, safe review, repair, and test generation. HumanEvalPack contributed 2,592 and BugsJS 648. There were 3,187 complete responses, 47 incomplete responses, and six request errors.
+
+\subsection{Analysis}
+Primary comparisons retain a group only when all three labels have complete responses with binary scores. Behavioral failures with valid scores remain failures. Missing or incomplete responses exclude their matched group, giving 269 buggy-review, 270 safe-review, 258 repair, and 241 test-generation groups. A sensitivity analysis counts every attempted request without a recorded success as unsuccessful. Thus primary scores describe performance conditional on a scored comparison, while the sensitivity analysis includes failures in the collection pipeline.
+
+Repeated responses are clustered within 15 problems. We report counts and descriptive rates without a confirmatory significance or equivalence test. Model and category contrasts were examined after collection and are exploratory.
+
+\section{Results}
+\subsection{Aggregate Results and Dataset Differences}
+Table~\ref{results} answers the research questions. Detection ranged from 92.2\% to 94.8\%, and false alarms from 4.1\% to 5.2\%. AI-labeled repair produced eight more successful responses than human-labeled repair among 258 comparisons, a 3.1-percentage-point difference. Test-generation success ranged from 18.7\% to 20.3\%. No label led all three tasks. These outcomes measure verdicts and executable outputs, with explanation quality unresolved.
+
+\begin{table}[t]
+\caption{Matched results. False alarms count errors, so lower is better. H, A, U mean human, AI, and unlabeled.}
+\label{results}\centering\footnotesize
+\begin{tabular}{lrrr}
+\toprule Outcome & H & A & U\\\midrule
+\multicolumn{4}{l}{Combined datasets}\\
+Detection & 251/269 & 248/269 & 255/269\\
+Rate & 93.3\% & 92.2\% & 94.8\%\\
+False alarms & 11/270 & 12/270 & 14/270\\
+Rate & 4.1\% & 4.4\% & 5.2\%\\
+Repair & 144/258 & 152/258 & 151/258\\
+Rate & 55.8\% & 58.9\% & 58.5\%\\
+Tests & 47/241 & 49/241 & 45/241\\
+Rate & 19.5\% & 20.3\% & 18.7\%\\\midrule
+\multicolumn{4}{l}{HumanEvalPack}\\
+Detection & 204/216 & 203/216 & 205/216\\
+False alarms & 3/216 & 4/216 & 6/216\\
+Repair & 134/207 & 140/207 & 139/207\\
+Tests & 35/190 & 34/190 & 34/190\\\midrule
+\multicolumn{4}{l}{Adapted BugsJS functions}\\
+Detection & 47/53 & 45/53 & 50/53\\
+False alarms & 8/54 & 8/54 & 8/54\\
+Repair & 10/51 & 12/51 & 12/51\\
+Tests & 12/51 & 15/51 & 11/51\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HumanEvalPack detection differed by two responses between AI and unlabeled, while BugsJS differed by five. Repair rates were 64.7--67.6\% on HumanEvalPack and 19.6--23.5\% on the three Express functions. These selected sets cannot establish a general difficulty ranking between datasets. All 24 BugsJS false alarms occurred on Express-5, eight per label, concentrating an identical aggregate rate on one function.
+
+Counting every attempted request without success as unsuccessful gives detection of 252/270, 248/270, and 256/270 for H/A/U. Repair becomes 147/270, 154/270, and 155/270, and test generation becomes 49/270, 53/270, and 45/270. Rates change, especially for test generation, while no label consistently leads all tasks. These full-pipeline outcomes include response-format and infrastructure failures.
+
+\subsection{Category and Problem Analysis}
+Figure~\ref{categories} retains label comparisons within each HumanEvalPack bug category. Operator misuse had 33/36 successful repairs in every condition. Variable misuse showed the largest spread, with 21/36 human, 25/36 AI, and 27/36 unlabeled successes. Value misuse also had more successful AI-labeled repairs than human-labeled repairs. Other categories showed equal or one-response differences between some labels.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figure2_repair_by_category.pdf}
+\caption{HumanEvalPack repair success across six models and three repetitions, retaining complete three-label comparisons. Each category contains only two distinct problems; these descriptive differences do not establish a general category-specific label effect.}
+\label{categories}
+\end{figure}
+
+Within missing logic, HEP-054 had no passing fixes in 54 responses across models and labels. Its partner HEP-005 had 38/54. Their pooled rate of 38/108 therefore hides markedly different outcomes. With only two problems per category, specification details, implementation structure, and test coverage can dominate category averages. These observations do not isolate general category-specific label effects.
+
+\subsection{Model Analysis}
+Granite 8B and Qwen 9B showed opposite AI-versus-human directions on all tasks (Table~\ref{models}). Granite had four fewer correct review verdicts, two fewer passing repairs, and two fewer successful test suites with the AI label. Qwen had one, two, and three additional successes. Review here combines buggy and safe versions, unlike the detection-only metric in Table~\ref{results}.
+
+These net changes represent a few repeated responses. The two models were selected for discussion after inspecting results, and other models did not share one strict direction across tasks. Task differences were larger than pooled label gaps, but the different inputs and success criteria limit direct comparisons of capability across tasks.
+
+\begin{table}[t]
+\caption{Matched successes by model. Review combines buggy and safe cases. Denominators are equal across labels within each row.}
+\label{models}\centering\footnotesize
+\begin{tabular}{llrrr}
+\toprule Model & Task & H & A & U\\\midrule
+Granite 3B & Review & 83/90 & 83/90 & 84/90\\
+& Repair & 9/45 & 14/45 & 14/45\\
+& Tests & 2/40 & 3/40 & 3/40\\
+Granite 8B & Review & 89/90 & 85/90 & 88/90\\
+& Repair & 25/42 & 23/42 & 24/42\\
+& Tests & 13/45 & 11/45 & 12/45\\
+Ministral 3B & Review & 81/90 & 79/90 & 80/90\\
+& Repair & 23/41 & 26/41 & 29/41\\
+& Tests & 0/41 & 0/41 & 0/41\\
+Ministral 8B & Review & 89/90 & 88/90 & 90/90\\
+& Repair & 30/45 & 29/45 & 27/45\\
+& Tests & 8/44 & 10/44 & 6/44\\
+Qwen 4B & Review & 85/89 & 87/89 & 85/89\\
+& Repair & 27/43 & 28/43 & 28/43\\
+& Tests & 11/38 & 9/38 & 10/38\\
+Qwen 9B & Review & 83/90 & 84/90 & 84/90\\
+& Repair & 30/42 & 32/42 & 29/42\\
+& Tests & 13/33 & 16/33 & 14/33\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Limitations}
+The controlled comparisons identify observed differences under fixed prompts, but small differences can coexist with ordinary response variability. Three repetitions provide limited information about that variability. We have not completed a significance analysis accounting for clustering by problem or an equivalence analysis with a predefined margin. Small pooled gaps therefore do not prove that labels have no effect.
+
+Coverage is limited to 15 public examples. HumanEvalPack functions may have appeared in training data. BugsJS adaptations remove application integration and surrounding request handling. Pooled results are dominated by the 12 HumanEvalPack problems. Category coverage is balanced by example count but too sparse for general category claims. Saved suites contain three to thirteen assertions and can miss incorrect repairs. Generated tests may pass the reference while using inputs outside the specification, motivating further manual audit.
+
+Six local quantized models cover approximate size groups. Prompt wording, quantization, inference settings, and disabled thinking may affect outcomes. Ceiling and floor effects also limit observable changes. On HumanEvalPack, three models detected every regression under all labels, while Granite 3B and Ministral 3B had zero automated test-generation successes. Safe controls cover only formatting changes.
+
+Matched exclusions keep cases aligned across labels but may favor easier requests or more reliable models. The full-pipeline sensitivity analysis reveals this dependence while distinguishing execution infrastructure from behavioral reasoning. Explanation quality and generated-test validity remain incompletely audited. Future work should expand independent problems, retain category-by-model comparisons, and audit outputs before conducting a prespecified statistical analysis.
+
+\section{Conclusion and Artifacts}
+Aggregate outcomes were close across experimentally assigned authorship labels, with no label leading all three tasks. Model and category breakdowns revealed patterns hidden by pooling, but small repeated samples limit general conclusions. The study establishes a documented comparison under fixed conditions.
+
+The archives contain source records, prompts, model settings, raw answers, code, and scores. The accompanying analysis reproduces matched tables and exclusions. \textbf{Public repository URL pending team publication.} Collection and automated scoring are complete. Repository publication and full manual audits remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{huang} Y. Huang, K. Leach, Z. Sharafi, N. McKay, T. Santander, and W. Weimer, \emph{Biases and Differences in Code Review using Medical Imaging and Eye-Tracking: Genders, Humans, and Machines}, ESEC/FSE, 2020, pp. 456--468, doi: 10.1145/3368089.3409681.
+\bibitem{saraf} M. Saraf, S. Rezvani Boroujeni, J. Beaudry, H. Abedi, and T. Bush, \emph{Quantifying Label-Induced Bias in Large Language Model Self- and Cross-Evaluations}, arXiv:2508.21164, 2025.
+\bibitem{moon} J. Moon, Y. Hwang, D. Lee, T. Kang, Y. Kim, and K. Jung, \emph{Don't Judge Code by Its Cover: Exploring Biases in LLM Judges for Code Evaluation}, Findings of EACL, 2026, pp. 1364--1389, doi: 10.18653/v1/2026.findings-eacl.70.
+\bibitem{octopack} N. Muennighoff et al., \emph{OctoPack: Instruction Tuning Code Large Language Models}, ICLR, 2024. \url{https://github.com/bigcode-project/octopack}
+\bibitem{bugsjs} BugsJS, \emph{BugsJS: A Benchmark of JavaScript Bugs}. \url{https://bugsjs.github.io/}
+\end{thebibliography}
+\end{document}

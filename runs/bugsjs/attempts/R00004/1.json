@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T15:57:23.516160+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T15:57:56.0545889Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function protocolHost(url) {\\n  // Return empty string for origin-form URLs (starting with '/')\\n  if (url.startsWith('/')) {\\n    return '';\\n  }\\n  // Look for '://' to identify protocol\\n  var colonSlashIndex = url.indexOf('://');\\n  if (colonSlashIndex === -1) {\\n    // No protocol separator => not an absolute URL with protocol\\n    return '';\\n  }\\n  // Find the first '/' after the protocol separator\\n  var slashIndex = url.indexOf('/', colonSlashIndex + 1);\\n  if (slashIndex === -1) {\\n    // No slash after host => treat as absolute URL with host only (e.g., 'http://example.com')\\n    return url.substring(0, url.lastIndexOf('/') + 1); // Actually, we want up to end of host\\n    // Better: return url up to the end of the host (i.e., up to the next '/' or end)\\n  }\\n  // Return protocol + host + '/' if slash exists, otherwise protocol+host\\n  if (slashIndex === -1) {\\n    // No '/' after host, so the URL is like 'http://example.com' (no path)\\n    return url.substring(0, url.lastIndexOf('/') + 1); // This is wrong; simpler: return url up to end\\n    // Actually, we want 'http://example.com' (no trailing slash)\\n    // So return url.substring(0, url.length) but without extra slash? Let's compute correctly.\\n    // The prefix is protocol://host (no trailing slash).\\n    // Since there's no '/', the host ends at the end of the string after '://'.\\n    // So return url itself (which is absolute with no path).\\n    return url;\\n  } else {\\n    // There is a '/' after host; return protocol://host (i.e., up to the '/' that starts the path)\\n    return url.substring(0, slashIndex);\\n  }\\n}\\n\\n// Simplify: handle origin-form (starts with '/') -> empty\\n// Otherwise, find '://', then find first '/' after that; if found, return up to that '/'; else return url.\\n// This matches: 'http://example.com/path' -> 'http://example.com', 'http://example.com' -> 'http://example.com',\\n// '/path' -> '', '//example.com' -> '' (since starts with '/'), 'http://example.com:80/path' -> 'http://example.com:80' (correct),\\n// 'http://example.com' (no slash) -> 'http://example.com', 'http://example.com/' -> 'http://example.com' (since slash after host),\\n// 'http://example.com?query' -> 'http://example.com' (no slash after host, but query present; still absolute, prefix is protocol+host)\\n// Note: Query text must not cause origin-form to be treated as absolute. Origin-form starts with '/', so handled first.\\n\\n// Corrected implementation:\\nfunction protocolHost(url) {\\n  if (url.startsWith('/')) {\\n    return '';\\n  }\\n  var protoIdx = url.indexOf('://');\\n  if (protoIdx === -1) {\\n    return '';\\n  }\\n  var slashIdx = url.indexOf('/', protoIdx + 1);\\n  if (slashIdx === -1) {\\n    // No '/' after host; URL is like 'http://host' or 'http://host:port'\\n    return url; // already includes protocol and host\\n  } else {\\n    // Return up to the '/' (i.e., protocol://host)\\n    return url.substring(0, slashIdx);\\n  }\\n}\\n\\nmodule.exports = protocolHost;\",\n  \"explanation\": \"The original code incorrectly used search and pathlength with ? and assumed a slash after host. It failed for origin-form URLs (starting with '/'), for URLs without a slash after host, and for URLs with query strings. The corrected function first checks if the URL starts with '/' (origin-form), returning empty string. Otherwise, it finds '://' to locate the protocol. If '://' is absent, it returns empty (not absolute). Then it looks for the first '/' after the protocol separator. If found, it returns the substring up to that '/' (protocol://host). If no '/' is found, it returns the whole URL (protocol://host), which is correct for URLs like 'http://example.com' or 'http://example.com:80'. This satisfies all requirements: absolute URLs with a slash after host return protocol+host without the path; origin-form URLs return empty; query text does not affect origin-form detection.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 30506905400,
+    "load_duration": 6054400,
+    "prompt_eval_count": 338,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 340186000,
+    "eval_count": 1087,
+    "eval_duration": 30130415000
+  },
+  "finished": "2026-12-01T15:57:56.055097+00:00"
+}

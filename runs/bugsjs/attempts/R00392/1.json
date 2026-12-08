@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:12:14.067264+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:12:21.2519537Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: IPv6 address with port in brackets\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  \\n  // Test 2: IPv4 address with port\\n  assert.strictEqual(candidate('192.168.1.1:8080'), '192.168.1.1');\\n  \\n  // Test 3: Host with no port (should return the whole host)\\n  assert.strictEqual(candidate('example.com'), 'example.com');\\n  \\n  // Test 4: Host with empty or missing header (null/undefined)\\n  assert.strictEqual(candidate(null), undefined);\\n  assert.strictEqual(candidate(undefined), undefined);\\n  \\n  // Test 5: Host with empty string\\n  assert.strictEqual(candidate(''), undefined);\\n  \\n  // Test 6: Host with multiple colons in IPv6 (should preserve brackets)\\n  assert.strictEqual(candidate('[2001:db8::1]:8080'), '[2001:db8::1]');\\n  \\n  // Test 7: Host with port but no brackets (invalid per spec, but valid input per spec)\\n  // According to spec, inputs are valid Host strings, so this may not occur.\\n  // We still test robustness: if host is 'host:port', split on first colon, return before port.\\n  assert.strictEqual(candidate('host:port'), 'host');\\n  \\n  // Test 8: Host with brackets and port (already covered)\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n};\",\n  \"explanation\": \"Tests cover IPv6 with port, IPv4 with port, normal host, missing/empty header, multiple IPv6 colons, and edge cases. The implementation uses candidate directly and asserts expected results using assert.strictEqual. All tests are valid per requirements and do not rely on internal implementation details.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5172566200,
+    "load_duration": 3644000,
+    "prompt_eval_count": 374,
+    "prompt_eval_cached_count": 46,
+    "prompt_eval_duration": 139187000,
+    "eval_count": 471,
+    "eval_duration": 4994709000
+  },
+  "finished": "2026-12-01T17:12:21.251953+00:00"
+}

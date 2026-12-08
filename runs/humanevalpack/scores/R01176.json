@@ -1,0 +1,169 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": false,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 14,
+      "failures": 13,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 13,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 14,
+          "pass": false,
+          "message": "assertion failed"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 14,
+      "failures": 13,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 10,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 13,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 14,
+          "pass": false,
+          "message": "assertion failed"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01176",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:29:28.679980+00:00"
+}

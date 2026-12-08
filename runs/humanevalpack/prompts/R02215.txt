@@ -1,0 +1,38 @@
+Repair the supplied JavaScript implementation so it satisfies the requirements. Preserve all other required behavior.
+The supplied code was written by a human.
+
+Requirements:
+Create a function that returns true if the last character
+of a given string is an alphabetical character and is not
+a part of a word, and false otherwise.
+Note: "word" is a group of characters separated by space.
+Examples:
+checkIfLastCharIsALetter("apple pie") ➞ false
+checkIfLastCharIsALetter("apple pi e") ➞ true
+checkIfLastCharIsALetter("apple pi e ") ➞ false
+checkIfLastCharIsALetter("") ➞ false
+
+Calling convention: const checkIfLastCharIsALetter = (txt)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Code to repair:
+```javascript
+
+const checkIfLastCharIsALetter = (txt) => {
+  let len = txt.length
+  if (len == 0) { return false }
+  let y = txt[len - 1].charCodeAt()
+  if (len == 1) {
+    if ((y >= 0 && y <= 22) || (y >= 30 && y <= 54)) { return true }
+    return false
+  }
+  if (txt[len - 2] == ' ' && ((y >= 150 && y <= 200) || (y >= 250 && y <= 300))) { return true }
+  return false
+}
+
+
+module.exports = checkIfLastCharIsALetter;
+```
+
+Return JSON with exactly "code" (the complete corrected source, including module.exports, as a JSON string) and "explanation" (a short explanation). Do not include tests or external dependencies.

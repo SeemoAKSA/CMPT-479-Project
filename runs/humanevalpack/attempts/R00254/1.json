@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T10:13:14.378274+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T10:13:21.4905424Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"const parseNestedParens = (paren_string) => {\\n  var parseParenGroup = function (s) {\\n    let depth = 0, max_depth = 0;\\n    for (const c of s) {\\n      if (c === '(') {\\n        depth += 1;\\n        max_depth = Math.max(max_depth, depth);\\n      } else if (c === \\\")\\\") {\\n        depth -= 1;\\n      }\\n    }\\n    return max_depth;\\n  }\\n  return paren_string.split(' ')\\n          .filter(x => x !== '')\\n          .map(x => parseParenGroup(x));\\n}\\n\\nmodule.exports = parseNestedParsns;\\n\",\n  \"explanation\": \"Fixed the parseParenGroup function: previously decremented max_depth on any non-'(' character, which was incorrect. Now only decrement depth on ')', and only update max_depth on '(' when depth increases. This correctly computes the maximum nesting depth for each parenthesized group.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5088237300,
+    "load_duration": 3562400,
+    "prompt_eval_count": 394,
+    "prompt_eval_cached_count": 393,
+    "prompt_eval_duration": 30887000,
+    "eval_count": 244,
+    "eval_duration": 5013594000
+  },
+  "finished": "2026-12-01T10:13:21.491048+00:00"
+}

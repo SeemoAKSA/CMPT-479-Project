@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:09:09.633430+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:09:38.5760261Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) { \\n  // Test 1: absolute URL with protocol and host, no slash after host? Actually spec says absolute URLs have a slash after the host. So http://example.com/path -> http://example.com\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  \\n  // Test 2: absolute URL with no path (just host and slash implied? Actually absolute URL must have slash after host; so http://example.com -> http://example.com\\n  assert.strictEqual(candidate('http://example.com'), 'http://example.com');\\n  \\n  // Test 3: absolute URL with subpath, no query\\n  assert.strictEqual(candidate('https://sub.example.com/foo/bar'), 'https://sub.example.com');\\n  \\n  // Test 4: origin-form path beginning with / (i.e., relative URL with leading slash) should return empty string\\n  assert.strictEqual(candidate('/path/to/file'), '');\\n  \\n  // Test 5: origin-form path beginning with / even if it contains :// should not be treated as absolute\\n  assert.strictEqual(candidate('/foo://bar'), '');\\n  \\n  // Test 6: query string present should not cause origin-form to be treated as absolute\\n  assert.strictEqual(candidate('/path?query=value'), '');\\n  \\n  // Test 7: absolute URL with query should still return protocol+host\\n  assert.strictEqual(candidate('http://example.com/path?query=value'), 'http://example.com');\\n  \\n  // Test 8: absolute URL with fragment\\n  assert.strictEqual(candidate('http://example.com/path#frag'), 'http://example.com');\\n  \\n  // Test 9: absolute URL with port\\n  assert.strictEqual(candidate('http://example.com:8080/path'), 'http://example.com:8080');\\n  \\n  // Test 10: origin-form with query and fragment\\n  assert.strictEqual(candidate('/path?q=1#f'), '');\\n  \\n  // Test 11: empty string input\\n  assert.strictEqual(candidate(''), '');\\n  \\n  // Test 12: URL without protocol (relative) should return empty\\n  assert.strictEqual(candidate('relative/path'), '');\\n};\",\n  \"explanation\": \"Tests cover absolute URLs (with slash after host), origin-form paths (starting with /), queries, fragments, ports, and edge cases. The buggy implementation incorrectly computes search and pathlength, leading to wrong protohost extraction for many cases.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 26924619800,
+    "load_duration": 6893100,
+    "prompt_eval_count": 463,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 565566000,
+    "eval_count": 642,
+    "eval_duration": 26319277000
+  },
+  "finished": "2026-12-01T16:09:38.576542+00:00"
+}

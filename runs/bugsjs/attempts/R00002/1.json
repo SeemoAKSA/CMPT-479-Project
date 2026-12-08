@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T15:56:24.438614+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T15:57:10.3432935Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  if (host === '') return undefined;\\n  // Handle IPv6 addresses in brackets, possibly with port\\n  // Pattern: [IPv6]:port or [IPv6] (no port)\\n  // Also handle IPv4 with port: host:port\\n  // We must preserve brackets and colons inside brackets.\\n  // So we cannot simply split on ':'.\\n  // Approach:\\n  // If host starts with '[' and contains ']', find the closing bracket.\\n  // If there is a ']' followed by a colon and digits (port), remove the port part.\\n  // Otherwise, if no bracket, split on first ':' and take first part.\\n  // Edge: host could be just '[::1]' or '[::1]:3000'.\\n  // Also host could be 'example.com:8080'.\\n  // Return undefined for empty or null.\\n  \\n  if (host === undefined || host === null) return undefined;\\n  if (host === '') return undefined;\\n  \\n  // Check if host starts with '['\\n  if (host.charAt(0) === '[') {\\n    // Find the closing ']'\\n    var bracketEnd = host.indexOf(']');\\n    if (bracketEnd === -1) {\\n      // Malformed, but input is valid per spec, so assume well-formed\\n      return host; // fallback\\n    }\\n    // After ']', there may be ':port'\\n    if (bracketEnd + 1 < host.length && host[bracketEnd + 1] === ':') {\\n      // Look for digits after ':'\\n      var portStart = bracketEnd + 2;\\n      // Check if the character after ':' is a digit (start of port)\\n      if (portStart < host.length && /[0-9]/.test(host[portStart])) {\\n        // Port present: remove from ':port' onward\\n        return host.substring(0, bracketEnd + 1); // up to ']'\\n      }\\n      // If after ':' is not a digit (e.g., ':'), it's not a port per spec? \\n      // But valid Host strings follow standard: [IPv6]:port or [IPv6]\\n      // So if ':' exists but not followed by digit, it's not a port; keep as is? \\n      // However spec says remove trailing port. So only remove if it's a port number.\\n      // But to be safe, if ':' exists after ']', it must be followed by digits (port).\\n      // So we can check if the substring after ']' starts with ':digits'.\\n      // Simpler: if after ']' we have ':', and the next char is digit, remove port.\\n      // Otherwise, keep whole host (no port).\\n      // We'll do precise check.\\n    }\\n    // No port after ']', return up to ']'\\n    return host.substring(0, bracketEnd + 1);\\n  }\\n  // No bracket: simple host:port case\\n  // Split on first ':'\\n  var colonPos = host.indexOf(':');\\n  if (colonPos === -1) {\\n    return host;\\n  }\\n  // Check if the part after ':' is a port (digits only)\\n  // But could be IPv4 with port, e.g., '192.168.1.1:8080' -> '192.168.1.1'\\n  // However, if host is like 'host:name' (not port), but spec says Host string is valid,\\n  // so after ':' it should be either port number or part of IPv6 inside brackets.\\n  // Since no brackets, it must be port if colon present.\\n  // So we can safely take substring before first ':'\\n  return host.substring(0, colonPos);\\n}\\n\\nmodule.exports = hostName;\",\n  \"explanation\": \"The original code incorrectly split on all colons and returned the first part, which fails for IPv6 addresses like '[::1]:3000' (returns '[::' instead of '[::1]') and for bracketed hosts without port. The corrected function handles brackets: if host starts with '[', it locates the closing ']', and if a port (':' followed by digits) follows, it returns only up to ']'. For non-bracketed hosts, it splits on the first ':' and returns the part before it (safe because valid Host strings without brackets use ':' only for port). Returns undefined for null, undefined, or empty string.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 43881290900,
+    "load_duration": 6740400,
+    "prompt_eval_count": 249,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 236372000,
+    "eval_count": 1027,
+    "eval_duration": 43597673000
+  },
+  "finished": "2026-12-01T15:57:10.343796+00:00"
+}

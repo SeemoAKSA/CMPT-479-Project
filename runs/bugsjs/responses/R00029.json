@@ -1,0 +1,24 @@
+{
+  "request_id": "R00029",
+  "started": "2026-12-01T16:05:05.003400+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:05:57.2787715Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: empty string\\n  assert.strictEqual(candidate(''), undefined);\\n  // Test 2: null\\n  assert.strictEqual(candidate(null), undefined);\\n  // Test 3: normal host without port\\n  assert.strictEqual(candidate('example.com'), 'example.com');\\n  // Test 4: host with port\\n  assert.strictEqual(candidate('example.com:80'), 'example.com');\\n  // Test 5: host with port and no dot\\n  assert.strictEqual(candidate('localhost:3000'), 'localhost');\\n  // Test 6: IPv4 with port\\n  assert.strictEqual(candidate('192.168.1.1:8080'), '192.168.1.1');\\n  // Test 7: IPv6 bracketed with port\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  // Test 8: IPv6 bracketed without port\\n  assert.strictEqual(candidate('[::1]'), '[::1]');\\n  // Test 9: IPv6 bracketed with port and colon in address (already bracketed)\\n  assert.strictEqual(candidate('[2001:db8::1]:80'), '[2001:db8::1]');\\n  // Test 10: host with colon but not port (e.g., invalid per spec but valid Host string? No — Host strings are valid, so ':' only appears in IPv6 brackets or as port separator)\\n  // According to spec, Host strings are valid, so a standalone colon like 'a:b' is not a valid Host (since port separator is ':port' after host, and host cannot contain unbracketed colon)\\n  // So we avoid ambiguous cases; use only valid Host strings.\\n  // Test 11: host with port and no brackets\\n  assert.strictEqual(candidate('sub.example.com:443'), 'sub.example.com');\\n  // Test 12: host with trailing colon only (invalid Host per spec? 'host:' might be valid if port 0? No — port must be numeric, but 'host:' alone is not a valid Host per RFC; however, spec says inputs are valid Host strings, so we avoid 'host:' without port number.\\n  // Instead use '[::1]:0' — valid Host string\\n  assert.strictEqual(candidate('[::1]:0'), '[::1]');\\n};\",\n  \"explanation\": \"Tests cover empty/null input (should return undefined), normal host without port, host with port, IPv4 with port, IPv6 bracketed with port (key bug), IPv6 bracketed without port, IPv6 with colon inside brackets (valid), and another port case. The implementation incorrectly splits on first colon, returning '[::1]' for '[::1]:3000' as '[::1]:3000'.split(':')[0] = '[::1]', which is actually correct? Wait: '[::1]:3000'.split(':')[0] = '[::1]' — that would be correct! Let's re-evaluate: '[::1]:3000' split by ':' gives ['[::1]', '3000']? No: string '[::1]:3000' — colon after '1'? Actually '[::1]' contains colons: '[::1]' has two colons? No: '[::1]' is bracketed IPv6: '[' then '::1' then ']'. The string is '[::1]:3000'. Splitting on ':' yields ['[', '', '1]', '3000']? Because ':' appears inside brackets. In JavaScript, split(':') splits on every colon, not just after host. So '[::1]:3000'.split(':') = ['[', '', '1]', '3000'] — first element is '[', not '[::1]'. Let's simulate: '[::1]:3000' — characters: '[', ':', ':', '1', ']', ':', '3', '0', '0'. Splitting on ':' gives ['[', '', '1]', '3000']? Actually: split(':') on '[::1]:3000' -> ['', '[', '', '1]', '3000']? Let's do precise: In JS, 'a:b'.split(':') = ['a', 'b']. 'a::b'.split(':') = ['a', '', 'b']. '[::1]:3000'.split(':') = ['', '[', '', '1]', '3000']? No: The string starts with '[', then ':', then ':', then '1', then ']', then ':', then '3000'. Splitting on ':' will split at each ':', so positions: before first ':' -> '', after first ':' -> '[', after second ':' -> '', after third ':' -> '1]', etc. So result: ['', '[', '', '1]', '3000']. So split(':')[0] = '' — wrong. Therefore the implementation fails for bracketed IPv6 with port. Hence tests expose bug.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 50245062900,
+    "load_duration": 5244900,
+    "prompt_eval_count": 383,
+    "prompt_eval_cached_count": 382,
+    "prompt_eval_duration": 41980000,
+    "eval_count": 1122,
+    "eval_duration": 50148872000
+  },
+  "finished": "2026-12-01T16:05:57.294273+00:00",
+  "attempt_count": 1
+}

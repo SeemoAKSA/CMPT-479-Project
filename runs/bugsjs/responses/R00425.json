@@ -1,0 +1,24 @@
+{
+  "request_id": "R00425",
+  "started": "2026-12-01T17:15:57.312729+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:16:03.4153185Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return;\\n  if (host.startsWith('[')) {\\n    // IPv6 addresses are bracketed, e.g., [::1]:3000\\n    // We must preserve the brackets and everything inside them.\\n    // Find the closing bracket and ignore any port after it.\\n    const endBracket = host.indexOf(']');\\n    if (endBracket === -1) return host; // malformed, but inputs are valid\\n    // The part up to the closing bracket is the IPv6 address, including brackets.\\n    // Any characters after the closing bracket (like ':3000') are the port and should be ignored.\\n    return host.slice(0, endBracket + 1);\\n  }\\n  // For IPv4 or hostname without brackets, simply remove the port part.\\n  // The host string may contain a port like 'example.com:3000'.\\n  // We need to keep the hostname part up to the first ':' that is not inside brackets.\\n  // Since we already handled bracketed case, the remaining host does not contain brackets.\\n  // So we can safely split on ':' and take the first segment.\\n  return host.split(':')[0];\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The function now correctly handles bracketed IPv6 addresses by preserving the brackets and everything inside them, ignoring any port suffix after the closing bracket. For non‑bracketed hosts, it removes the port part by splitting on ':' and taking the first segment, which matches the requirement to return the hostname with the trailing port removed. It returns undefined for absent or empty headers, and the function is exported as required.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4090533400,
+    "load_duration": 4300700,
+    "prompt_eval_count": 248,
+    "prompt_eval_cached_count": 247,
+    "prompt_eval_duration": 16274999,
+    "eval_count": 380,
+    "eval_duration": 4041517000
+  },
+  "finished": "2026-12-01T17:16:03.428639+00:00",
+  "attempt_count": 1
+}

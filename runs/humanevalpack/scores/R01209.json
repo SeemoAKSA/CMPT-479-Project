@@ -1,0 +1,99 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 7,
+      "failures": 7,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "Base case n=0 should return [3]"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "Case n=1 should return [3]"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "Case n=2 should return [3, 2]"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "Case n=3 should return [3, 2, 8, 3]"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Case n=4 should return [3, 2, 8, 3, 4]"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Case n=5 should return [3, 2, 8, 3, 4, 15]"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Case n=6 should return [3, 2, 8, 3, 4, 15, 6]"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 7,
+      "failures": 7,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "Base case n=0 should return [3]"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "Case n=1 should return [3]"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "Case n=2 should return [3, 2]"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "Case n=3 should return [3, 2, 8, 3]"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Case n=4 should return [3, 2, 8, 3, 4]"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Case n=5 should return [3, 2, 8, 3, 4, 15]"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Case n=6 should return [3, 2, 8, 3, 4, 15, 6]"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01209",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:29:33.224425+00:00"
+}

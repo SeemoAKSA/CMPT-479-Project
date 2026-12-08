@@ -1,0 +1,24 @@
+{
+  "request_id": "R00201",
+  "started": "2026-12-01T09:59:55.149294+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T10:00:20.5954986Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"const parseNestedParens = (paren_string) => {\\n  var parseParenGroup = function (s) {\\n    let depth = 0, max_depth = 0;\\n    for (const c of s) {\\n      if (c == '(') {\\n        depth += 1;\\n        max_depth = Math.max(max_depth, depth);\\n      } else {\\n        max_depth -= 1;\\n      }\\n    }\\n    return max_depth;\\n  }\\n  return paren_string.split(' ')\\n          .filter(x => x != '')\\n          .map(x => parseParenGroup(x));\\n}\\n\\nmodule.exports = parseNestedParsns;\\n\\n\\n// Test function expected by the test runner\\nfunction test(candidate, assert) {\\n  // Test 1: basic example from spec\\n  assert.deepStrictEqual(candidate('(()()) ((())) () ((())()())'), [2, 3, 1, 3]);\\n  // Test 2: single pair\\n  assert.deepStrictEqual(candidate('()'), [1]);\\n  // Test 3: empty string (should return empty array)\\n  assert.deepStrictEqual(candidate(''), []);\\n  // Test 4: single space\\n  assert.deepStrictEqual(candidate(' '), []);\\n  // Test 5: two groups, one empty after split\\n  assert.deepStrictEqual(candidate('  ()  '), [1]);\\n  // Test 6: nested with depth 2\\n  assert.deepStrictEqual(candidate('(())'), [2]);\\n  // Test 7: nested with depth 3\\n  assert.deepStrictEqual(candidate('((()))'), [3]);\\n  // Test 8: mixed with no nesting\\n  assert.deepStrictEqual(candidate('() () ()'), [1, 1, 1]);\\n  // Test 9: group with closing before opening? not valid per spec but should handle gracefully\\n  // but spec says input is valid groups of nested parentheses; we assume valid input\\n  // so skip invalid like '())(' — not required\\n  // Test 10: group with depth 1 but multiple parentheses at same level\\n  assert.deepStrictEqual(candidate('(()) ()'), [2, 1]);\\n  // Test 11: single group with depth 1\\n  assert.deepStrictEqual(candidate('( )'), [1]); // note: '( )' has space inside group? No — groups are separated by spaces, so '( )' would be two groups: '( ' and ')'? But filter removes empty, so '( )' splits to ['( ', ' )'] — invalid per spec? Spec says groups are represented without internal spaces; we assume valid input without internal spaces. So avoid internal spaces. Use only parentheses.\\n  // Instead use valid: '(())' already tested.\\n  // Use: '()()' — two groups? No, '()()' would be one group if no space? But spec says groups separated by spaces. So '()()' as single group? No — groups are separated by spaces, so '()()' without space is one group? The spec says \\\"string represented multiple groups for nested parentheses separated by spaces.\\\" So groups are space-separated. So internal spaces not allowed. So we avoid internal spaces.\\n  // So use: '() ()' — two groups of depth 1\\n  assert.deepStrictEqual(candidate('() ()'), [1, 1]);\\n  // Test 12: group with depth 0? impossible — at least depth 1 for '()'\\n  // Final test: ensure filter works for multiple spaces\\n  assert.deepStrictEqual(candidate('  (()())  ((()))  '), [2, 3]);\\n}\\n\\nmodule.exports = test;\",\n  \"explanation\": \"Tests cover the example, edge cases (empty input, single space, multiple spaces), basic nesting depths (1,2,3), mixed groups, and space normalization. The bug in parseParenGroup (decrementing max_depth on ')') causes incorrect max_depth for groups like '(()())' (returns 1 instead of 2), which fails Test 1.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 23414143000,
+    "load_duration": 3570500,
+    "prompt_eval_count": 530,
+    "prompt_eval_cached_count": 529,
+    "prompt_eval_duration": 31467000,
+    "eval_count": 941,
+    "eval_duration": 23336383000
+  },
+  "finished": "2026-12-01T10:00:20.608240+00:00",
+  "attempt_count": 1
+}

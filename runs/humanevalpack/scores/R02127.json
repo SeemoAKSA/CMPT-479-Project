@@ -1,0 +1,149 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 12,
+      "failures": 5,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Mixed positive and negative numbers"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Zero and fractional numbers"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "Large fractional numbers"
+        },
+        {
+          "index": 9,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "Single negative element"
+        },
+        {
+          "index": 11,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "All negative numbers"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 12,
+      "failures": 11,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "Basic positive integers"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "Perfect squares"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "Odd numbers"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "Positive fractional numbers"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Negative fractional numbers"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Mixed positive and negative numbers"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Zero and fractional numbers"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "Large fractional numbers"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "Single positive element"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "Single negative element"
+        },
+        {
+          "index": 11,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "All negative numbers"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R02127",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:31:55.196295+00:00"
+}

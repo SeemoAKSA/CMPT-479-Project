@@ -1,0 +1,59 @@
+Write a small executable test suite for the supplied JavaScript function, based on its requirements. The supplied implementation may contain a correctness bug. Your tests should accept a correct implementation and expose incorrect behavior.
+
+
+Requirements:
+You are given a rectangular grid of wells. Each row represents a single well,
+and each 1 in a row represents a single unit of water.
+Each well has a corresponding bucket that can be used to extract water from it,
+and all buckets have the same capacity.
+Your task is to use the buckets to empty the wells.
+Output the number of times you need to lower the buckets.
+Example 1:
+Input:
+grid : [[0,0,1,0], [0,1,0,0], [1,1,1,1]]
+bucket_capacity : 1
+Output: 6
+Example 2:
+Input:
+grid : [[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]]
+bucket_capacity : 2
+Output: 5
+Example 3:
+Input:
+grid : [[0,0,0], [0,0,0]]
+bucket_capacity : 5
+Output: 0
+Constraints:
+* all wells have the same length
+* 1 <= grid.length <= 10^2
+* 1 <= grid[:,1].length <= 10^2
+* grid[i][j] -> 0 | 1
+* 1 <= capacity <= 10
+
+Calling convention: const maxFill = (grid, capacity)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Implementation to test:
+```javascript
+
+const maxFill = (grid, capacity) => {
+  let p = 0
+  for (let i = 0; i < grid.length; i++) {
+    let m = 0
+    for (let j = 1; j < grid[i].length; j++) {
+      if (grid[i][j] == 1) { m++ }
+    }
+    while (m > 0) {
+      m -= capacity;
+      p++;
+    }
+  }
+  return p
+}
+
+
+module.exports = maxFill;
+```
+
+Return JSON with exactly "code" and "explanation". The code must export a synchronous function: module.exports = function(candidate, assert) { /* tests */ }; Call candidate with its actual function arguments. Use 1 to 12 assertions from assert.ok, assert.strictEqual, or assert.deepStrictEqual. Example for an array-accepting function: assert.deepStrictEqual(candidate([1, 2]), [1, 2]); Use only valid inputs described in the requirements. Use literal expected answers; do not compute them by duplicating the implementation. Do not reassign candidate or assert, access files, use require, use timers, or change global state. The test runner supplies candidate and assert. The explanation must be a short string.

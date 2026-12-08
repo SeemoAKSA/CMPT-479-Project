@@ -1,0 +1,24 @@
+{
+  "request_id": "R00431",
+  "started": "2026-12-01T17:17:26.772988+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:17:33.8508983Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return;\\n  // Split on ':' but preserve bracketed IPv6 addresses.\\n  // IPv6 addresses are enclosed in brackets, e.g., [::1]:3000.\\n  // We must not split inside the brackets.\\n  // Use a regex that matches the first colon outside brackets.\\n  // If the host starts with '[', we look for the closing ']'.\\n  // If there is a colon after the closing bracket, that's the port.\\n  // Otherwise, the whole string is the hostname (including brackets).\\n  if (host.startsWith('[')) {\\n    // Find the closing bracket.\\n    const bracketEnd = host.indexOf(']');\\n    if (bracketEnd === -1) {\\n      // Invalid format; treat as hostname with no port.\\n      return host;\\n    }\\n    // The part after the closing bracket is the port if it starts with ':'.\\n    const afterBracket = host.slice(bracketEnd + 1);\\n    if (afterBracket.startsWith(':')) {\\n      // Port is present; return the bracketed part.\\n      return host.slice(0, bracketEnd + 1);\\n    } else {\\n      // No port; return the whole bracketed address.\\n      return host;\\n    }\\n  } else {\\n    // Not a bracketed IPv6 address; split on ':' and take the first part.\\n    // This handles IPv4, hostname, etc.\\n    return host.split(':')[0];\\n  }\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The function now correctly handles bracketed IPv6 addresses by preserving the brackets and not splitting inside them. For bracketed IPv6 addresses, it returns the bracketed part (e.g., [::1]:3000 becomes [::1]). For non-bracketed hosts, it returns the part before the first colon (e.g., '192.168.1.1:3000' becomes '192.168.1.1'). If the host is absent or empty, it returns undefined as required.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5055581000,
+    "load_duration": 3629700,
+    "prompt_eval_count": 249,
+    "prompt_eval_cached_count": 248,
+    "prompt_eval_duration": 17522000,
+    "eval_count": 475,
+    "eval_duration": 4989362000
+  },
+  "finished": "2026-12-01T17:17:33.864212+00:00",
+  "attempt_count": 1
+}

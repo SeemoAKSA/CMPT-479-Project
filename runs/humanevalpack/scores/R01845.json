@@ -1,0 +1,149 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 12,
+      "failures": 9,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "3! * 2! * 1! = 6 * 2 * 1 = 12 (but bugged impl returns 2)"
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "5! * 4! * 3! * 2! * 1! = 120 * 24 * 6 * 2 * 1 = 34560 (bugged impl returns 14400)"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "6! * 5! * 4! * 3! * 2! * 1! = 720 * 120 * 24 * 6 * 2 * 1 = 1244160 (bugged impl returns 2903040)"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "7! * 6! * ... * 1! = 5040 * 720 * ... * 1 = 12441600 (bugged impl returns 1.1088e+10)"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "8! * 7! * ... * 1! = 40320 * 5040 * ... * 1 = 1.24416e+10 (bugged impl returns 1.0378e+13)"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "9! * 8! * ... * 1! = 362880 * 40320 * ... * 1 = 1.24416e+13 (bugged impl returns 1.0378e+16)"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "10! * 9! * ... * 1! = 3628800 * 362880 * ... * 1 = 1.24416e+16 (bugged impl returns 1.0378e+19)"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "11! * 10! * ... * 1! = 39916800 * 3628800 * ... * 1 = 1.24416e+19 (bugged impl returns 1.0378e+22)"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "12! * 11! * ... * 1! = 479001600 * 39916800 * ... * 1 = 1.24416e+22 (bugged impl returns 1.0378e+25)"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 12,
+      "failures": 11,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "2! = 2"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "3! * 2! * 1! = 6 * 2 * 1 = 12 (but bugged impl returns 2)"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "4! * 3! * 2! * 1! = 24 * 6 * 2 * 1 = 288 (correct by luck)"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "5! * 4! * 3! * 2! * 1! = 120 * 24 * 6 * 2 * 1 = 34560 (bugged impl returns 14400)"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "6! * 5! * 4! * 3! * 2! * 1! = 720 * 120 * 24 * 6 * 2 * 1 = 1244160 (bugged impl returns 2903040)"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "7! * 6! * ... * 1! = 5040 * 720 * ... * 1 = 12441600 (bugged impl returns 1.1088e+10)"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "8! * 7! * ... * 1! = 40320 * 5040 * ... * 1 = 1.24416e+10 (bugged impl returns 1.0378e+13)"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "9! * 8! * ... * 1! = 362880 * 40320 * ... * 1 = 1.24416e+13 (bugged impl returns 1.0378e+16)"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "10! * 9! * ... * 1! = 3628800 * 362880 * ... * 1 = 1.24416e+16 (bugged impl returns 1.0378e+19)"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "11! * 10! * ... * 1! = 39916800 * 3628800 * ... * 1 = 1.24416e+19 (bugged impl returns 1.0378e+22)"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "12! * 11! * ... * 1! = 479001600 * 39916800 * ... * 1 = 1.24416e+22 (bugged impl returns 1.0378e+25)"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01845",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:31:11.259132+00:00"
+}

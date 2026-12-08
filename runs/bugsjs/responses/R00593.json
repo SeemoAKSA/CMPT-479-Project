@@ -1,0 +1,24 @@
+{
+  "request_id": "R00593",
+  "started": "2026-12-01T17:42:01.211067+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:42:07.2401273Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original implementation simply splits on the first colon, which incorrectly strips the port from IPv6 addresses enclosed in brackets (e.g., '[::1]:3000' becomes '[::1]' which is correct, but '[::1]:8080' split at first colon yields '::1]' which is wrong). The fix checks if the host starts with '[' to handle IPv6 addresses, preserving the entire bracketed part including internal colons, and only removes the port if the host does not start with '['.\",\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  if (host.startsWith('[')) {\\n    return host.slice(0, host.indexOf(']'));\\n  }\\n  return host.split(':')[0];\\n}\\nmodule.exports = hostName;\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4012691000,
+    "load_duration": 3555900,
+    "prompt_eval_count": 236,
+    "prompt_eval_cached_count": 232,
+    "prompt_eval_duration": 66337999,
+    "eval_count": 183,
+    "eval_duration": 3902179000
+  },
+  "finished": "2026-12-01T17:42:07.252898+00:00",
+  "attempt_count": 1
+}

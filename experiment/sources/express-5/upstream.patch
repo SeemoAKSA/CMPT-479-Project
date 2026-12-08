@@ -1,0 +1,25 @@
+diff --git a/lib/utils.js b/lib/utils.js
+index c2d3af1d..f418c580 100644
+--- a/lib/utils.js
++++ b/lib/utils.js
+@@ -67,7 +67,7 @@ exports.wetag = function wetag(body, encoding){
+ 
+ exports.isAbsolute = function(path){
+   if ('/' === path[0]) return true;
+-  if (':' === path[1] && '\\' === path[2]) return true;
++  if (':' === path[1] && ('\\' === path[2] || '/' === path[2])) return true; // Windows device path
+   if ('\\\\' === path.substring(0, 2)) return true; // Microsoft Azure absolute path
+ };
+ 
+diff --git a/test/utils.js b/test/utils.js
+index b7e8b520..b6731962 100644
+--- a/test/utils.js
++++ b/test/utils.js
+@@ -73,6 +73,7 @@ describe('utils.wetag(body, encoding)', function(){
+ describe('utils.isAbsolute()', function(){
+   it('should support windows', function(){
+     assert(utils.isAbsolute('c:\\'));
++    assert(utils.isAbsolute('c:/'));
+     assert(!utils.isAbsolute(':\\'));
+   })
+ 

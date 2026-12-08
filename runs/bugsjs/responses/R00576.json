@@ -1,0 +1,24 @@
+{
+  "request_id": "R00576",
+  "started": "2026-12-01T17:40:10.676192+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:40:20.9802204Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs (http/https), origin-form paths starting with /, query strings, and edge cases like missing slashes or empty inputs.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Absolute URL with path\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  assert.strictEqual(candidate('https://secure.example.org:8080/api/v1'), 'https://secure.example.org:8080');\\n\\n  // Absolute URL with no path (just host)\\n  assert.strictEqual(candidate('http://example.com'), 'http://example.com');\\n\\n  // Origin-form path starting with /\\n  assert.strictEqual(candidate('/path/to/resource'), '');\\n  assert.strictEqual(candidate('/:foo/bar'), '');\\n\\n  // Origin-form path with query string (must not be treated as absolute)\\n  assert.strictEqual(candidate('/path?query=1'), '');\\n  assert.strictEqual(candidate('/:host?x=1'), '');\\n\\n  // Absolute URL with query string\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), 'http://example.com');\\n\\n  // Edge case: empty string\\n  assert.strictEqual(candidate(''), '');\\n\\n  // Edge case: only protocol\\n  assert.strictEqual(candidate('http://'), '');\\n\\n  // Edge case: protocol without host\\n  assert.strictEqual(candidate('http://'), '');\\n\\n  // Edge case: relative path without leading slash\\n  assert.strictEqual(candidate('path/to/file'), '');\\n\\n  // Edge case: path containing :// but not absolute\\n  assert.strictEqual(candidate('/path:https://evil.com'), '');\\n};\\n\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8258504300,
+    "load_duration": 3588800,
+    "prompt_eval_count": 441,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 349702000,
+    "eval_count": 375,
+    "eval_duration": 7881838000
+  },
+  "finished": "2026-12-01T17:40:20.994025+00:00",
+  "attempt_count": 1
+}

@@ -1,0 +1,469 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": false,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 44,
+      "failures": 17,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 6,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 7,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "For URL http://example.com, expected http://example.com, got "
+        },
+        {
+          "index": 9,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "For URL http://example.com?query=value, expected http://example.com, got "
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "For URL http://example.com?query=value#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "For URL http://example.com#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 13,
+          "pass": false,
+          "message": "For URL http://example.com?query, expected http://example.com, got "
+        },
+        {
+          "index": 14,
+          "pass": false,
+          "message": "For URL http://example.com?query=a&b=c, expected http://example.com, got "
+        },
+        {
+          "index": 15,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 16,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 17,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 18,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 19,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 20,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 21,
+          "pass": false,
+          "message": "For URL http://example.com, expected http://example.com, got "
+        },
+        {
+          "index": 22,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 23,
+          "pass": false,
+          "message": "For URL http://example.com?query, expected http://example.com, got "
+        },
+        {
+          "index": 24,
+          "pass": false,
+          "message": "For URL http://example.com?query=value, expected http://example.com, got "
+        },
+        {
+          "index": 25,
+          "pass": false,
+          "message": "For URL http://example.com?query=value#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 26,
+          "pass": false,
+          "message": "For URL http://example.com#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 27,
+          "pass": false,
+          "message": "For URL http://example.com?query=a&b=c, expected http://example.com, got "
+        },
+        {
+          "index": 28,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 29,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 30,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 31,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 32,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 33,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 34,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 35,
+          "pass": false,
+          "message": "For URL http://example.com?query, expected http://example.com, got "
+        },
+        {
+          "index": 36,
+          "pass": false,
+          "message": "For URL http://example.com?query=value, expected http://example.com, got "
+        },
+        {
+          "index": 37,
+          "pass": false,
+          "message": "For URL http://example.com?query=value#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 38,
+          "pass": false,
+          "message": "For URL http://example.com#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 39,
+          "pass": false,
+          "message": "For URL http://example.com?query=a&b=c, expected http://example.com, got "
+        },
+        {
+          "index": 40,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 41,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 42,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 43,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 44,
+          "pass": true,
+          "message": ""
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 44,
+      "failures": 17,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 6,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 7,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "For URL http://example.com, expected http://example.com, got "
+        },
+        {
+          "index": 9,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "For URL http://example.com?query=value, expected http://example.com, got "
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "For URL http://example.com?query=value#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "For URL http://example.com#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 13,
+          "pass": false,
+          "message": "For URL http://example.com?query, expected http://example.com, got "
+        },
+        {
+          "index": 14,
+          "pass": false,
+          "message": "For URL http://example.com?query=a&b=c, expected http://example.com, got "
+        },
+        {
+          "index": 15,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 16,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 17,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 18,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 19,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 20,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 21,
+          "pass": false,
+          "message": "For URL http://example.com, expected http://example.com, got "
+        },
+        {
+          "index": 22,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 23,
+          "pass": false,
+          "message": "For URL http://example.com?query, expected http://example.com, got "
+        },
+        {
+          "index": 24,
+          "pass": false,
+          "message": "For URL http://example.com?query=value, expected http://example.com, got "
+        },
+        {
+          "index": 25,
+          "pass": false,
+          "message": "For URL http://example.com?query=value#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 26,
+          "pass": false,
+          "message": "For URL http://example.com#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 27,
+          "pass": false,
+          "message": "For URL http://example.com?query=a&b=c, expected http://example.com, got "
+        },
+        {
+          "index": 28,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 29,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 30,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 31,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 32,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 33,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 34,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 35,
+          "pass": false,
+          "message": "For URL http://example.com?query, expected http://example.com, got "
+        },
+        {
+          "index": 36,
+          "pass": false,
+          "message": "For URL http://example.com?query=value, expected http://example.com, got "
+        },
+        {
+          "index": 37,
+          "pass": false,
+          "message": "For URL http://example.com?query=value#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 38,
+          "pass": false,
+          "message": "For URL http://example.com#fragment, expected http://example.com, got "
+        },
+        {
+          "index": 39,
+          "pass": false,
+          "message": "For URL http://example.com?query=a&b=c, expected http://example.com, got "
+        },
+        {
+          "index": 40,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 41,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 42,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 43,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 44,
+          "pass": true,
+          "message": ""
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R00391",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T17:52:59.940789+00:00"
+}

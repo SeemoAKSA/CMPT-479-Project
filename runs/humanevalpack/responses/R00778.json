@@ -1,0 +1,24 @@
+{
+  "request_id": "R00778",
+  "started": "2026-12-01T11:22:23.358936+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:3b",
+    "created_at": "2026-12-01T11:22:26.0167025Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The proposed code introduces a **behavioral regression** relative to the requirements.\",\n  \"verdict\": \"regression\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 626406800,
+    "load_duration": 3570900,
+    "prompt_eval_count": 1170,
+    "prompt_eval_cached_count": 578,
+    "prompt_eval_duration": 224743000,
+    "eval_count": 34,
+    "eval_duration": 391224000
+  },
+  "finished": "2026-12-01T11:22:26.029466+00:00",
+  "attempt_count": 1
+}

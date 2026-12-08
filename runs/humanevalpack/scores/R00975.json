@@ -1,0 +1,79 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": true,
+    "assertion_count_valid": true,
+    "reference_pass": true,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 5,
+      "failures": 0,
+      "error": null,
+      "pass": true,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 5,
+      "failures": 4,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "Brazilian factorial of 4 should be 288"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "Brazilian factorial of 5 should be 34560"
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "Brazilian factorial of 3 should be 12"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Brazilian factorial of 6 should be 24883200"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R00975",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:28:58.483685+00:00"
+}

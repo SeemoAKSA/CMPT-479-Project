@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:02:36.695047+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:02:51.3067563Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: Absolute URL with path, should return protocol-host prefix\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  \\n  // Test 2: Origin-form path beginning with /, no query, should return protocol-host prefix\\n  assert.strictEqual(candidate('https://user@host:8080/path'), 'https://user@host:8080');\\n  \\n  // Test 3: Origin-form path with query, should still return protocol-host prefix (query does not make absolute)\\n  assert.strictEqual(candidate('http://example.com/path?query=value'), 'http://example.com');\\n  \\n  // Test 4: Origin-form path with query, but no slash after host, should return empty string\\n  assert.strictEqual(candidate('http://example.compath?query=value'), '');\\n  \\n  // Test 5: Non-absolute URL (no slash after host), should return empty string\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com'); // absolute with slash\\n  \\n  // Test 6: Relative URL, should return empty string\\n  assert.strictEqual(candidate('path/to/resource'), '');\\n  \\n  // Test 7: Origin-form path with port, no query, should return protocol-host prefix\\n  assert.strictEqual(candidate('http://example.com:8080/path'), 'http://example.com:8080');\\n  \\n  // Test 8: Origin-form path with port and query, should return protocol-host prefix\\n  assert.strictEqual(candidate('https://example.com:8443/path?query=value'), 'https://example.com:8443');\\n  \\n  // Test 9: Origin-form path with username and password, no query, should return protocol-host prefix\\n  assert.strictEqual(candidate('http://user:pass@example.com/path'), 'http://user:pass@example.com');\\n  \\n  // Test 10: Origin-form path with username and password, with query, should return protocol-host prefix\\n  assert.strictEqual(candidate('http://user:pass@example.com/path?query=value'), 'http://user:pass@example.com');\\n  \\n  // Test 11: Origin-form path with colon in path (not host), should return empty string (not absolute)\\n  assert.strictEqual(candidate('http://example.com/path:with:colons'), '');\\n  \\n  // Test 12: Origin-form path with empty path segment, should return protocol-host prefix\\n  assert.strictEqual(candidate('http://example.com/'), 'http://example.com');\\n}\",\n  \"explanation\": \"The test suite covers all required cases: absolute URLs with paths, origin-form paths with and without queries, non-absolute URLs, relative URLs, port handling, username/password, and edge cases. Each test uses assert.strictEqual with the expected result as a literal string. The candidate function is called as candidate(url) as required. The implementation is tested against the supplied buggy function to expose correctness bugs.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 12549986200,
+    "load_duration": 4007905600,
+    "prompt_eval_count": 463,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 234469000,
+    "eval_count": 767,
+    "eval_duration": 8304448000
+  },
+  "finished": "2026-12-01T17:02:51.307265+00:00"
+}

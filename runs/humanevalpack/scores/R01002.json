@@ -1,0 +1,149 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 12,
+      "failures": 6,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 6,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "specialFactorial(7) should be 1089888000"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "specialFactorial(8) should be 414720000000"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "specialFactorial(9) should be 38979196800000"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "specialFactorial(10) should be 3897919680000000"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "specialFactorial(11) should be 428846220800000000"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "specialFactorial(12) should be 51490945536000000000"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 12,
+      "failures": 11,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "specialFactorial(4) should be 288"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "specialFactorial(5) should be 34560"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "specialFactorial(6) should be 24883200"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "specialFactorial(3) should be 12"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "specialFactorial(2) should be 2"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "specialFactorial(7) should be 1089888000"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "specialFactorial(8) should be 414720000000"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "specialFactorial(9) should be 38979196800000"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "specialFactorial(10) should be 3897919680000000"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "specialFactorial(11) should be 428846220800000000"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "specialFactorial(12) should be 51490945536000000000"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01002",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:29:02.298689+00:00"
+}

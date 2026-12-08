@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:08:36.338656+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:09:09.6190029Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  if (host === '') return undefined;\\n  // Handle IPv6 addresses in brackets, possibly with a port\\n  // Pattern: [IPv6]:port or [IPv6] (no port)\\n  // We need to remove a trailing :port if present after the closing bracket\\n  // Also handle simple hostnames without brackets\\n  // Use regex to detect bracketed IPv6 with optional port\\n  const match = host.match(/^\\\\[([0-9a-fA-F:]+)\\\\](?::(\\\\d+))?$/);\\n  if (match) {\\n    // match[1] is the IPv6 inside brackets, match[2] is optional port\\n    // Return the bracketed IPv6 without port\\n    return `[${match[1]}]`;\\n  }\\n  // For non-bracketed hosts (hostname or IPv4), remove trailing :port if present\\n  // Host may be like \\\"example.com:8080\\\" or \\\"example.com\\\"\\n  // Split on ':' but only the last colon if it's not inside brackets (already handled)\\n  // Simple safe approach: find last colon not inside brackets\\n  // Since brackets are only for IPv6 and we already handled bracketed case,\\n  // for non-bracketed, we can split on ':' and take first part if there is a port\\n  // But careful: host may contain ':' in IPv6 without brackets? No, per spec Host string is valid.\\n  // So for non-bracketed, we can check if host contains ':' and the part after last ':' is numeric port\\n  // However, to be safe and simple, we can check if host ends with ':port' pattern\\n  // Use regex for non-bracketed host with optional port\\n  const simpleMatch = host.match(/^([^:]+)(?::(\\\\d+))?$/);\\n  if (simpleMatch) {\\n    // simpleMatch[1] is host part (no brackets), simpleMatch[2] optional port\\n    return simpleMatch[1];\\n  }\\n  // If no match (should not happen for valid input), return host as-is (no port)\\n  return host;\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The original code incorrectly split on the first colon, which fails for bracketed IPv6 addresses like '[::1]:3000' (returns '[::1]'? Actually split(':')[0] would return '[::1]'? Wait: '[::1]:3000'.split(':')[0] -> '[::1]'? No: '[::1]:3000'.split(':') -> ['[', '', '1]', '3000']? Actually string '[::1]:3000' split by ':' gives ['[', '', '1]', '3000'] because there are colons inside brackets. So split(':')[0] would be '[', which is wrong. The corrected implementation uses regex to detect bracketed IPv6 with optional port and returns '[IPv6]' without port. For non-bracketed hosts, it matches host:port pattern and returns host part. Returns undefined for null/undefined/empty string.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 31254291500,
+    "load_duration": 6182200,
+    "prompt_eval_count": 248,
+    "prompt_eval_cached_count": 247,
+    "prompt_eval_duration": 47529000,
+    "eval_count": 716,
+    "eval_duration": 31145250000
+  },
+  "finished": "2026-12-01T16:09:09.619554+00:00"
+}

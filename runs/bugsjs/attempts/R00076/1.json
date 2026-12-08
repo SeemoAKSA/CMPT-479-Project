@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:30:07.621260+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:30:32.2040826Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) { \\n  // Test 1: absolute URL with protocol and host, no slash after host? Actually spec says absolute URLs have a slash after the host. So http://example.com/path should return 'http://example.com'.\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  \\n  // Test 2: absolute URL with no path (i.e., ends after host), but spec says absolute URLs have a slash after the host. So 'http://example.com/' should return 'http://example.com'.\\n  assert.strictEqual(candidate('http://example.com/'), 'http://example.com');\\n  \\n  // Test 3: absolute URL with query only after ?, e.g., 'http://example.com/?q=1' should return 'http://example.com'.\\n  assert.strictEqual(candidate('http://example.com/?q=1'), 'http://example.com');\\n  \\n  // Test 4: origin-form path beginning with / (e.g., '/path') should return empty string, even if path contains :// (e.g., '/foo://bar').\\n  assert.strictEqual(candidate('/foo://bar'), '');\\n  \\n  // Test 5: origin-form path beginning with / and with query, e.g., '/path?query=1', should return empty string.\\n  assert.strictEqual(candidate('/path?query=1'), '');\\n  \\n  // Test 6: absolute URL without trailing slash but with path, e.g., 'https://test.org/api', should return 'https://test.org'.\\n  assert.strictEqual(candidate('https://test.org/api'), 'https://test.org');\\n  \\n  // Test 7: URL with no protocol (origin-form) and no slash? Actually origin-form paths begin with /, so 'example.com' without slash is not origin-form? The spec says origin-form paths beginning with / have empty prefix. But 'example.com' without slash is not a path; it's ambiguous. However, the spec says \",\"explanation\": \"Return empty string when no prefix applies.\" }"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 22556528800,
+    "load_duration": 6214600,
+    "prompt_eval_count": 473,
+    "prompt_eval_cached_count": 472,
+    "prompt_eval_duration": 63087000,
+    "eval_count": 523,
+    "eval_duration": 22310318000
+  },
+  "finished": "2026-12-01T16:30:32.204599+00:00"
+}

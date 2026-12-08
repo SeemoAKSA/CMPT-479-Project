@@ -1,0 +1,87 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 11,
+      "failures": 11,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "factorize(8) should return [2, 2, 2]"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "factorize(25) should return [5, 5]"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "factorize(70) should return [2, 5, 7]"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "factorize(12) should return [2, 2, 3]"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "factorize(1) should return []"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "factorize(17) should return [17]"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "factorize(100) should return [2, 2, 5, 5]"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "factorize(1000) should return [2, 2, 2, 5, 5, 5]"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "factorize(999999) should return [3, 3, 3, 7, 11, 13, 37]"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "factorize(2048) should return [2, 2, 2, 2, 2, 2, 2, 2, 2]"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "factorize(6) should return [2, 3]"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 0,
+      "failures": 0,
+      "error": {
+        "type": "Error",
+        "message": "Script execution timed out after 250ms",
+        "timeout": true
+      },
+      "pass": false,
+      "details": []
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01259",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:29:39.530711+00:00"
+}

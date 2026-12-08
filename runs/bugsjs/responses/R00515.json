@@ -1,0 +1,24 @@
+{
+  "request_id": "R00515",
+  "started": "2026-12-01T17:29:09.937194+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:8b",
+    "created_at": "2026-12-01T17:29:22.7012365Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs with/without paths, origin-form URLs (starting with /), URLs with query parameters, and edge cases like empty strings or URLs without protocol. The implementation incorrectly handles origin-form URLs with :// in paths and fails to properly account for query parameters in absolute URLs.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: Absolute URL with path\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n\\n  // Test 2: Absolute URL without path\\n  assert.strictEqual(candidate('http://example.com'), 'http://example.com');\\n\\n  // Test 3: Origin-form URL (should return empty string)\\n  assert.strictEqual(candidate('/relative/path'), '');\\n\\n  // Test 4: Origin-form URL with :// in path (should return empty string)\\n  assert.strictEqual(candidate('/file:///path'), '');\\n\\n  // Test 5: Absolute URL with query parameter\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), 'http://example.com');\\n\\n  // Test 6: Absolute URL with query parameter and no path\\n  assert.strictEqual(candidate('http://example.com?query=1'), 'http://example.com');\\n\\n  // Test 7: Empty string\\n  assert.strictEqual(candidate(''), '');\\n\\n  // Test 8: URL with protocol but no host (invalid absolute URL)\\n  assert.strictEqual(candidate('http://'), '');\\n\\n  // Test 9: URL with protocol and host but no slash after host (invalid absolute URL)\\n  assert.strictEqual(candidate('http://example.com:8080'), '');\\n\\n  // Test 10: Absolute URL with port\\n  assert.strictEqual(candidate('http://example.com:8080/path'), 'http://example.com:8080');\\n\\n  // Test 11: Absolute URL with fragment\\n  assert.strictEqual(candidate('http://example.com/path#fragment'), 'http://example.com');\\n\\n  // Test 12: Origin-form URL with fragment (should return empty string)\\n  assert.strictEqual(candidate('/path#fragment'), '');\\n}\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 10742887400,
+    "load_duration": 3602200,
+    "prompt_eval_count": 984,
+    "prompt_eval_cached_count": 551,
+    "prompt_eval_duration": 308193000,
+    "eval_count": 520,
+    "eval_duration": 10424207000
+  },
+  "finished": "2026-12-01T17:29:22.714549+00:00",
+  "attempt_count": 1
+}

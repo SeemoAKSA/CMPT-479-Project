@@ -1,0 +1,24 @@
+{
+  "request_id": "R00033",
+  "started": "2026-12-01T09:22:57.383587+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T09:23:07.5315445Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"const maxFill = (grid, capacity) => {\\n  let p = 0\\n  for (let i = 0; i < grid.length; i++) {\\n    let m = 0\\n    for (let j = 0; j < grid[i].length; j++) {\\n      if (grid[i][j] === 1) {\\n        m++\\n      }\\n    }\\n    // Each bucket can remove up to 'capacity' units of water from a single well.\\n    // Number of bucket trips needed for this well is ceil(m / capacity).\\n    // Use integer math: (m + capacity - 1) / capacity\\n    if (m > 0) {\\n      p += Math.ceil(m / capacity)\\n    }\\n  }\\n  return p\\n}\\n\\nmodule.exports = maxFill;\",\n  \"explanation\": \"The original code incorrectly started the inner loop at j=1 (skipping the first column), and used a while loop that subtracts capacity repeatedly but does not handle the case where m < capacity correctly (it would still subtract once even if m < capacity). The correct approach is to count all 1s in each row (including column 0), then compute the number of bucket trips as ceil(m / capacity) for that well. Summing these gives the total number of bucket lowers.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8113287600,
+    "load_duration": 4086700,
+    "prompt_eval_count": 567,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 436455000,
+    "eval_count": 311,
+    "eval_duration": 7646045000
+  },
+  "finished": "2026-12-01T09:23:07.544331+00:00",
+  "attempt_count": 1
+}

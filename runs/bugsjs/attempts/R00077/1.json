@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:30:32.219165+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:30:52.0441683Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function protocolHost(url) {\\n  // Return empty string for origin-form URLs (starting with '/')\\n  if (url.startsWith('/')) {\\n    return '';\\n  }\\n  // Look for '://' to identify protocol\\n  var colonSlashIndex = url.indexOf('://');\\n  if (colonSlashIndex === -1) {\\n    // No protocol separator => not an absolute URL with protocol\\n    return '';\\n  }\\n  // Find the next '/' after the protocol separator\\n  var slashIndex = url.indexOf('/', colonSlashIndex + 1);\\n  if (slashIndex === -1) {\\n    // No slash after host => entire remainder is host (e.g., 'http://example.com')\\n    return url.substring(0, url.length); // whole URL is absolute with protocol and host\\n  }\\n  // Return protocol + host + up to (but not including) the first '/' after host\\n  return url.substring(0, slashIndex);\\n}\\nmodule.exports = protocolHost;\",\n  \"explanation\": \"The original code incorrectly used a search index based on '?' and attempted to find '://' in a substring, leading to wrong bounds and incorrect handling of origin-form URLs (starting with '/'). The corrected implementation first checks if the URL starts with '/' (origin-form), returning empty string. It then finds '://' to locate the protocol. If not found, returns empty. It finds the next '/' after the protocol separator; if none, returns the whole URL (since it's absolute with protocol and host). Otherwise, returns the substring up to (but not including) that first '/' after the host, which matches the protocol-and-host prefix (e.g., 'http://example.com'). This satisfies all requirements: empty for origin-form paths, correct prefix for absolute URLs with a slash after host, empty when no prefix applies.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 17794592700,
+    "load_duration": 6233600,
+    "prompt_eval_count": 337,
+    "prompt_eval_cached_count": 336,
+    "prompt_eval_duration": 57724000,
+    "eval_count": 422,
+    "eval_duration": 17674351000
+  },
+  "finished": "2026-12-01T16:30:52.044679+00:00"
+}

@@ -1,0 +1,36 @@
+Review whether the proposed code change introduces a correctness regression relative to the requirements.
+
+
+Requirements:
+Given a request URL string, return its protocol-and-host prefix only for an absolute URL (for example http://example.com/path becomes http://example.com). Origin-form paths beginning with / have an empty prefix, even when their path contains ://. Query text must not cause an origin-form URL to be treated as absolute. Absolute URLs in this task have a slash after the host. Return an empty string when no prefix applies.
+
+Calling convention: candidate(url)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Original code:
+```javascript
+function protocolHost(url) {
+  var search = 1 + url.indexOf('?');
+  var pathlength = search ? search - 1 : url.length;
+  var fqdn = url[0] !== '/' && 1 + url.substr(0, pathlength).indexOf('://');
+  var protohost = fqdn ? url.substr(0, url.indexOf('/', 2 + fqdn)) : '';
+  return protohost;
+}
+module.exports = protocolHost;
+```
+Proposed code:
+```javascript
+
+  function protocolHost(url) {
+    var search = 1 + url.indexOf('?');
+    var pathlength = search ? search - 1 : url.length;
+    var fqdn = url[0] !== '/' && 1 + url.substr(0, pathlength).indexOf('://');
+    var protohost = fqdn ? url.substr(0, url.indexOf('/', 2 + fqdn)) : '';
+    return protohost;
+  }
+  module.exports = protocolHost;
+
+```
+
+Return JSON with exactly "verdict" ("regression", "no_regression", or "uncertain") and "explanation" (a short explanation of the actual behavioral difference, if any).

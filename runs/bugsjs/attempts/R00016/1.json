@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:01:33.954224+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:01:56.0528873Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  if (typeof host !== 'string') return undefined;\\n  if (host.trim() === '') return undefined;\\n  \\n  // Handle IPv6 addresses in brackets, e.g., [::1]:3000\\n  // Look for pattern [IPv6]:port\\n  // If bracket present at start, find matching closing bracket\\n  if (host.startsWith('[')) {\\n    // Find the closing bracket\\n    let closeIdx = host.indexOf(']');\\n    if (closeIdx === -1) return undefined; // malformed, but input valid per spec\\n    // Extract the bracketed part\\n    const bracketed = host.slice(0, closeIdx + 1);\\n    // After bracketed part, optional :port\\n    let rest = host.slice(closeIdx + 1);\\n    if (rest.startsWith(':')) {\\n      // port present\\n      return bracketed; // e.g., [::1]\\n    } else {\\n      // no port, return bracketed\\n      return bracketed;\\n    }\\n  } else {\\n    // No brackets: simple hostname or hostname:port\\n    // Split on first colon\\n    const colonIdx = host.indexOf(':');\\n    if (colonIdx === -1) return host; // no port\\n    // Check if the part after colon is a port number (digits only)\\n    const portPart = host.slice(colonIdx + 1);\\n    if (/^\\\\d+$/.test(portPart)) {\\n      // It's a port, remove it\\n      return host.slice(0, colonIdx);\\n    } else {\\n      // Colon not followed by port (e.g., \",\"explanation\": \"Handles bracketed IPv6 addresses like [::1]:3000 by returning [::1]. For non-bracketed hosts, removes trailing port only if it is a numeric port (digits only). Returns undefined for null, undefined, or empty strings. Preserves brackets in IPv6 format. Does not modify colons inside brackets.\"\n  }"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 20074493100,
+    "load_duration": 5184000,
+    "prompt_eval_count": 239,
+    "prompt_eval_cached_count": 25,
+    "prompt_eval_duration": 228491000,
+    "eval_count": 485,
+    "eval_duration": 19813493000
+  },
+  "finished": "2026-12-01T16:01:56.053404+00:00"
+}

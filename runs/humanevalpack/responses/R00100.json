@@ -1,0 +1,24 @@
+{
+  "request_id": "R00100",
+  "started": "2026-12-01T09:38:16.593384+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T09:38:25.2543033Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"const maxFill = (grid, capacity) => {\\n  let p = 0\\n  for (let i = 0; i < grid.length; i++) {\\n    let m = 0\\n    for (let j = 0; j < grid[i].length; j++) {\\n      if (grid[i][j] === 1) {\\n        m++\\n      }\\n    }\\n    while (m > 0) {\\n      m -= capacity\\n      p++\\n    }\\n  }\\n  return p\\n}\\n\\nmodule.exports = maxFill;\",\n  \"explanation\": \"The original code incorrectly started the inner loop at index 1 (j = 1), skipping the first column. It also used `grid[i][j] == 1` which is safe for integers but less precise; using `=== 1` is clearer. The fix initializes j from 0 to include all columns, and keeps the logic correct: for each well, count the number of 1s (m), then simulate lowering the bucket capacity times until m is exhausted, incrementing p each time. This matches the requirement: each bucket lowering removes up to `capacity` units of water from a single well (i.e., one bucket per lowering per well as needed).\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 6638619600,
+    "load_duration": 4078600,
+    "prompt_eval_count": 567,
+    "prompt_eval_cached_count": 566,
+    "prompt_eval_duration": 28081000,
+    "eval_count": 294,
+    "eval_duration": 6559721000
+  },
+  "finished": "2026-12-01T09:38:25.267043+00:00",
+  "attempt_count": 1
+}

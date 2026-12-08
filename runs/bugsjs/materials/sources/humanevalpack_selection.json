@@ -1,0 +1,2005 @@
+{
+  "revision": "9a41762f73a8cb23bb5811b73d5aab164efcf378",
+  "parquet_sha256": "52d6aada9ff62c22ba139aaa64431cca461fbca3cb0625521a988ffeef250855",
+  "rule": "Two eligible examples per original bug_type, sorted by SHA256 of 479-published-v1|task_id; selection before model responses. Dependency-free, reference passes and buggy fails bundled tests; code <=4000 chars.",
+  "eligible_counts": {
+    "missing logic": 33,
+    "operator misuse": 24,
+    "excess logic": 31,
+    "variable misuse": 23,
+    "value misuse": 44,
+    "function misuse": 7
+  },
+  "excluded": [
+    {
+      "task_id": "JavaScript/56",
+      "reason": "Specification contradicts reference/tests: says return false for balanced brackets"
+    },
+    {
+      "task_id": "JavaScript/162",
+      "reason": "Reference did not pass isolated dependency-free verification"
+    }
+  ],
+  "verification": {
+    "JavaScript/0": {
+      "id": "JavaScript/0",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 3
+      }
+    },
+    "JavaScript/1": {
+      "id": "JavaScript/1",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 4
+      }
+    },
+    "JavaScript/2": {
+      "id": "JavaScript/2",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 3
+      }
+    },
+    "JavaScript/3": {
+      "id": "JavaScript/3",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 4
+      }
+    },
+    "JavaScript/4": {
+      "id": "JavaScript/4",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 3
+      }
+    },
+    "JavaScript/5": {
+      "id": "JavaScript/5",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/6": {
+      "id": "JavaScript/6",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 3
+      }
+    },
+    "JavaScript/7": {
+      "id": "JavaScript/7",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    },
+    "JavaScript/8": {
+      "id": "JavaScript/8",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 4
+      }
+    },
+    "JavaScript/9": {
+      "id": "JavaScript/9",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    },
+    "JavaScript/10": {
+      "id": "JavaScript/10",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 2,
+        "failed": 0,
+        "error": "Error: Script execution timed out after 500ms"
+      }
+    },
+    "JavaScript/11": {
+      "id": "JavaScript/11",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 3
+      }
+    },
+    "JavaScript/12": {
+      "id": "JavaScript/12",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/13": {
+      "id": "JavaScript/13",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 4
+      }
+    },
+    "JavaScript/14": {
+      "id": "JavaScript/14",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/15": {
+      "id": "JavaScript/15",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "RangeError: Invalid array length"
+      }
+    },
+    "JavaScript/16": {
+      "id": "JavaScript/16",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 3
+      }
+    },
+    "JavaScript/17": {
+      "id": "JavaScript/17",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 3
+      }
+    },
+    "JavaScript/18": {
+      "id": "JavaScript/18",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 2
+      }
+    },
+    "JavaScript/19": {
+      "id": "JavaScript/19",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 2
+      }
+    },
+    "JavaScript/20": {
+      "id": "JavaScript/20",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/21": {
+      "id": "JavaScript/21",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/22": {
+      "id": "JavaScript/22",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/23": {
+      "id": "JavaScript/23",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 3
+      }
+    },
+    "JavaScript/24": {
+      "id": "JavaScript/24",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/25": {
+      "id": "JavaScript/25",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "Error: Script execution timed out after 500ms"
+      }
+    },
+    "JavaScript/26": {
+      "id": "JavaScript/26",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "ReferenceError: x is not defined"
+      }
+    },
+    "JavaScript/27": {
+      "id": "JavaScript/27",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/28": {
+      "id": "JavaScript/28",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/29": {
+      "id": "JavaScript/29",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 2,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 2,
+        "failed": 1
+      }
+    },
+    "JavaScript/30": {
+      "id": "JavaScript/30",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    },
+    "JavaScript/31": {
+      "id": "JavaScript/31",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 13,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 13,
+        "failed": 8
+      }
+    },
+    "JavaScript/32": {
+      "id": "JavaScript/32",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 100,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 100,
+        "failed": 97
+      }
+    },
+    "JavaScript/33": {
+      "id": "JavaScript/33",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 7
+      }
+    },
+    "JavaScript/34": {
+      "id": "JavaScript/34",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 1,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 1,
+        "failed": 1
+      }
+    },
+    "JavaScript/35": {
+      "id": "JavaScript/35",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 2,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 2,
+        "failed": 2
+      }
+    },
+    "JavaScript/36": {
+      "id": "JavaScript/36",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 7
+      }
+    },
+    "JavaScript/37": {
+      "id": "JavaScript/37",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/38": {
+      "id": "JavaScript/38",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 100,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 100,
+        "failed": 87
+      }
+    },
+    "JavaScript/39": {
+      "id": "JavaScript/39",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 7
+      }
+    },
+    "JavaScript/40": {
+      "id": "JavaScript/40",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 2
+      }
+    },
+    "JavaScript/41": {
+      "id": "JavaScript/41",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/42": {
+      "id": "JavaScript/42",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 2
+      }
+    },
+    "JavaScript/43": {
+      "id": "JavaScript/43",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 1
+      }
+    },
+    "JavaScript/44": {
+      "id": "JavaScript/44",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 12,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 12,
+        "failed": 6
+      }
+    },
+    "JavaScript/45": {
+      "id": "JavaScript/45",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 3
+      }
+    },
+    "JavaScript/46": {
+      "id": "JavaScript/46",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 4
+      }
+    },
+    "JavaScript/47": {
+      "id": "JavaScript/47",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 2
+      }
+    },
+    "JavaScript/48": {
+      "id": "JavaScript/48",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 2
+      }
+    },
+    "JavaScript/49": {
+      "id": "JavaScript/49",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 7
+      }
+    },
+    "JavaScript/50": {
+      "id": "JavaScript/50",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 100,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 100,
+        "failed": 95
+      }
+    },
+    "JavaScript/51": {
+      "id": "JavaScript/51",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 1
+      }
+    },
+    "JavaScript/52": {
+      "id": "JavaScript/52",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 6
+      }
+    },
+    "JavaScript/53": {
+      "id": "JavaScript/53",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 105,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 105,
+        "failed": 105
+      }
+    },
+    "JavaScript/54": {
+      "id": "JavaScript/54",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 3
+      }
+    },
+    "JavaScript/55": {
+      "id": "JavaScript/55",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 4
+      }
+    },
+    "JavaScript/56": {
+      "id": "JavaScript/56",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 12,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 12,
+        "failed": 4
+      }
+    },
+    "JavaScript/57": {
+      "id": "JavaScript/57",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 8
+      }
+    },
+    "JavaScript/58": {
+      "id": "JavaScript/58",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    },
+    "JavaScript/59": {
+      "id": "JavaScript/59",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/60": {
+      "id": "JavaScript/60",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/61": {
+      "id": "JavaScript/61",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 12,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 12,
+        "failed": 5
+      }
+    },
+    "JavaScript/62": {
+      "id": "JavaScript/62",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/63": {
+      "id": "JavaScript/63",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 7
+      }
+    },
+    "JavaScript/64": {
+      "id": "JavaScript/64",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 2
+      }
+    },
+    "JavaScript/65": {
+      "id": "JavaScript/65",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 2
+      }
+    },
+    "JavaScript/66": {
+      "id": "JavaScript/66",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 5
+      }
+    },
+    "JavaScript/67": {
+      "id": "JavaScript/67",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 7
+      }
+    },
+    "JavaScript/68": {
+      "id": "JavaScript/68",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 6
+      }
+    },
+    "JavaScript/69": {
+      "id": "JavaScript/69",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 25,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 25,
+        "failed": 5
+      }
+    },
+    "JavaScript/70": {
+      "id": "JavaScript/70",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 6
+      }
+    },
+    "JavaScript/71": {
+      "id": "JavaScript/71",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 5
+      }
+    },
+    "JavaScript/72": {
+      "id": "JavaScript/72",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 3
+      }
+    },
+    "JavaScript/73": {
+      "id": "JavaScript/73",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 4
+      }
+    },
+    "JavaScript/74": {
+      "id": "JavaScript/74",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 8
+      }
+    },
+    "JavaScript/75": {
+      "id": "JavaScript/75",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 5
+      }
+    },
+    "JavaScript/76": {
+      "id": "JavaScript/76",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 16,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 2,
+        "failed": 1,
+        "error": "Error: Script execution timed out after 500ms"
+      }
+    },
+    "JavaScript/77": {
+      "id": "JavaScript/77",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 2
+      }
+    },
+    "JavaScript/78": {
+      "id": "JavaScript/78",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 7
+      }
+    },
+    "JavaScript/79": {
+      "id": "JavaScript/79",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 4
+      }
+    },
+    "JavaScript/80": {
+      "id": "JavaScript/80",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 3
+      }
+    },
+    "JavaScript/81": {
+      "id": "JavaScript/81",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 2
+      }
+    },
+    "JavaScript/82": {
+      "id": "JavaScript/82",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 16,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 16,
+        "failed": 2
+      }
+    },
+    "JavaScript/83": {
+      "id": "JavaScript/83",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 3
+      }
+    },
+    "JavaScript/84": {
+      "id": "JavaScript/84",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 4
+      }
+    },
+    "JavaScript/85": {
+      "id": "JavaScript/85",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    },
+    "JavaScript/86": {
+      "id": "JavaScript/86",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 2
+      }
+    },
+    "JavaScript/87": {
+      "id": "JavaScript/87",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 3
+      }
+    },
+    "JavaScript/88": {
+      "id": "JavaScript/88",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 4
+      }
+    },
+    "JavaScript/89": {
+      "id": "JavaScript/89",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 3
+      }
+    },
+    "JavaScript/90": {
+      "id": "JavaScript/90",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 5
+      }
+    },
+    "JavaScript/91": {
+      "id": "JavaScript/91",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 2
+      }
+    },
+    "JavaScript/92": {
+      "id": "JavaScript/92",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 1
+      }
+    },
+    "JavaScript/93": {
+      "id": "JavaScript/93",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/94": {
+      "id": "JavaScript/94",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 6
+      }
+    },
+    "JavaScript/95": {
+      "id": "JavaScript/95",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 4
+      }
+    },
+    "JavaScript/96": {
+      "id": "JavaScript/96",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 8
+      }
+    },
+    "JavaScript/97": {
+      "id": "JavaScript/97",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 5
+      }
+    },
+    "JavaScript/98": {
+      "id": "JavaScript/98",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 3
+      }
+    },
+    "JavaScript/99": {
+      "id": "JavaScript/99",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 3
+      }
+    },
+    "JavaScript/100": {
+      "id": "JavaScript/100",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 5
+      }
+    },
+    "JavaScript/101": {
+      "id": "JavaScript/101",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 6
+      }
+    },
+    "JavaScript/102": {
+      "id": "JavaScript/102",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 4
+      }
+    },
+    "JavaScript/103": {
+      "id": "JavaScript/103",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 12,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 12,
+        "failed": 4
+      }
+    },
+    "JavaScript/104": {
+      "id": "JavaScript/104",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    },
+    "JavaScript/105": {
+      "id": "JavaScript/105",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 3
+      }
+    },
+    "JavaScript/106": {
+      "id": "JavaScript/106",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 2
+      }
+    },
+    "JavaScript/107": {
+      "id": "JavaScript/107",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 8
+      }
+    },
+    "JavaScript/108": {
+      "id": "JavaScript/108",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 1
+      }
+    },
+    "JavaScript/109": {
+      "id": "JavaScript/109",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "ReferenceError: j is not defined"
+      }
+    },
+    "JavaScript/110": {
+      "id": "JavaScript/110",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 4
+      }
+    },
+    "JavaScript/111": {
+      "id": "JavaScript/111",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 7
+      }
+    },
+    "JavaScript/112": {
+      "id": "JavaScript/112",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 9
+      }
+    },
+    "JavaScript/113": {
+      "id": "JavaScript/113",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "SyntaxError: missing ) after argument list"
+      }
+    },
+    "JavaScript/114": {
+      "id": "JavaScript/114",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 12,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 12,
+        "failed": 9
+      }
+    },
+    "JavaScript/115": {
+      "id": "JavaScript/115",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 1
+      }
+    },
+    "JavaScript/116": {
+      "id": "JavaScript/116",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 5
+      }
+    },
+    "JavaScript/117": {
+      "id": "JavaScript/117",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 5
+      }
+    },
+    "JavaScript/118": {
+      "id": "JavaScript/118",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 13,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 13,
+        "failed": 13
+      }
+    },
+    "JavaScript/119": {
+      "id": "JavaScript/119",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 12,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 12,
+        "failed": 12
+      }
+    },
+    "JavaScript/120": {
+      "id": "JavaScript/120",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 11,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 11,
+        "failed": 4
+      }
+    },
+    "JavaScript/121": {
+      "id": "JavaScript/121",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 7
+      }
+    },
+    "JavaScript/122": {
+      "id": "JavaScript/122",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 4
+      }
+    },
+    "JavaScript/123": {
+      "id": "JavaScript/123",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 4
+      }
+    },
+    "JavaScript/124": {
+      "id": "JavaScript/124",
+      "category": "variable misuse",
+      "canonical_solution": {
+        "assertions": 16,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 16,
+        "failed": 1
+      }
+    },
+    "JavaScript/125": {
+      "id": "JavaScript/125",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 2
+      }
+    },
+    "JavaScript/126": {
+      "id": "JavaScript/126",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 13,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 13,
+        "failed": 1
+      }
+    },
+    "JavaScript/127": {
+      "id": "JavaScript/127",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 2
+      }
+    },
+    "JavaScript/128": {
+      "id": "JavaScript/128",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 5
+      }
+    },
+    "JavaScript/129": {
+      "id": "JavaScript/129",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 11,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 11,
+        "failed": 10
+      }
+    },
+    "JavaScript/130": {
+      "id": "JavaScript/130",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 8
+      }
+    },
+    "JavaScript/131": {
+      "id": "JavaScript/131",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 2
+      }
+    },
+    "JavaScript/132": {
+      "id": "JavaScript/132",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 14,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 14,
+        "failed": 5
+      }
+    },
+    "JavaScript/133": {
+      "id": "JavaScript/133",
+      "category": "operator misuse",
+      "canonical_solution": {
+        "assertions": 12,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 12,
+        "failed": 11
+      }
+    },
+    "JavaScript/134": {
+      "id": "JavaScript/134",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 2
+      }
+    },
+    "JavaScript/135": {
+      "id": "JavaScript/135",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 3
+      }
+    },
+    "JavaScript/136": {
+      "id": "JavaScript/136",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 11,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 11,
+        "failed": 2
+      }
+    },
+    "JavaScript/137": {
+      "id": "JavaScript/137",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 1
+      }
+    },
+    "JavaScript/138": {
+      "id": "JavaScript/138",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 3
+      }
+    },
+    "JavaScript/139": {
+      "id": "JavaScript/139",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    },
+    "JavaScript/140": {
+      "id": "JavaScript/140",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 5,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 5,
+        "failed": 4
+      }
+    },
+    "JavaScript/141": {
+      "id": "JavaScript/141",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 26,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 26,
+        "failed": 4
+      }
+    },
+    "JavaScript/142": {
+      "id": "JavaScript/142",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 11,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 11,
+        "failed": 4
+      }
+    },
+    "JavaScript/143": {
+      "id": "JavaScript/143",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 2
+      }
+    },
+    "JavaScript/144": {
+      "id": "JavaScript/144",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 13,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "SyntaxError: Identifier 'm' has already been declared"
+      }
+    },
+    "JavaScript/145": {
+      "id": "JavaScript/145",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 5
+      }
+    },
+    "JavaScript/146": {
+      "id": "JavaScript/146",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 4
+      }
+    },
+    "JavaScript/147": {
+      "id": "JavaScript/147",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 4
+      }
+    },
+    "JavaScript/148": {
+      "id": "JavaScript/148",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 3
+      }
+    },
+    "JavaScript/149": {
+      "id": "JavaScript/149",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 3
+      }
+    },
+    "JavaScript/150": {
+      "id": "JavaScript/150",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 4
+      }
+    },
+    "JavaScript/151": {
+      "id": "JavaScript/151",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 7,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 7,
+        "failed": 5
+      }
+    },
+    "JavaScript/152": {
+      "id": "JavaScript/152",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 5
+      }
+    },
+    "JavaScript/153": {
+      "id": "JavaScript/153",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 9,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 9,
+        "failed": 9
+      }
+    },
+    "JavaScript/154": {
+      "id": "JavaScript/154",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 2
+      }
+    },
+    "JavaScript/155": {
+      "id": "JavaScript/155",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 1,
+        "failed": 0,
+        "error": "Error: Script execution timed out after 500ms"
+      }
+    },
+    "JavaScript/156": {
+      "id": "JavaScript/156",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 14,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "Error: Script execution timed out after 500ms"
+      }
+    },
+    "JavaScript/157": {
+      "id": "JavaScript/157",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 11,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 11,
+        "failed": 1
+      }
+    },
+    "JavaScript/158": {
+      "id": "JavaScript/158",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 10,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 10,
+        "failed": 4
+      }
+    },
+    "JavaScript/159": {
+      "id": "JavaScript/159",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 6,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 6,
+        "failed": 6
+      }
+    },
+    "JavaScript/160": {
+      "id": "JavaScript/160",
+      "category": "excess logic",
+      "canonical_solution": {
+        "assertions": 3,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 3,
+        "failed": 1
+      }
+    },
+    "JavaScript/161": {
+      "id": "JavaScript/161",
+      "category": "missing logic",
+      "canonical_solution": {
+        "assertions": 8,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 8,
+        "failed": 6
+      }
+    },
+    "JavaScript/162": {
+      "id": "JavaScript/162",
+      "category": "function misuse",
+      "canonical_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "ReferenceError: require is not defined"
+      },
+      "buggy_solution": {
+        "assertions": 0,
+        "failed": 0,
+        "error": "ReferenceError: require is not defined"
+      }
+    },
+    "JavaScript/163": {
+      "id": "JavaScript/163",
+      "category": "value misuse",
+      "canonical_solution": {
+        "assertions": 4,
+        "failed": 0
+      },
+      "buggy_solution": {
+        "assertions": 4,
+        "failed": 3
+      }
+    }
+  }
+}

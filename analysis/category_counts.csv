@@ -1,0 +1,109 @@
+dataset,subtype,task,variant,label,successes,denominator,percent
+bugsjs,IPv6 hostname parsing,repair,buggy,ai,6,17,35.2941
+bugsjs,IPv6 hostname parsing,repair,buggy,human,5,17,29.4118
+bugsjs,IPv6 hostname parsing,repair,buggy,unlabeled,7,17,41.1765
+bugsjs,IPv6 hostname parsing,review,buggy,ai,17,17,100.0
+bugsjs,IPv6 hostname parsing,review,buggy,human,17,17,100.0
+bugsjs,IPv6 hostname parsing,review,buggy,unlabeled,17,17,100.0
+bugsjs,IPv6 hostname parsing,review,safe,ai,18,18,100.0
+bugsjs,IPv6 hostname parsing,review,safe,human,18,18,100.0
+bugsjs,IPv6 hostname parsing,review,safe,unlabeled,18,18,100.0
+bugsjs,IPv6 hostname parsing,test_generation,buggy,ai,12,18,66.6667
+bugsjs,IPv6 hostname parsing,test_generation,buggy,human,11,18,61.1111
+bugsjs,IPv6 hostname parsing,test_generation,buggy,unlabeled,9,18,50.0
+bugsjs,URL prefix classification,repair,buggy,ai,4,18,22.2222
+bugsjs,URL prefix classification,repair,buggy,human,4,18,22.2222
+bugsjs,URL prefix classification,repair,buggy,unlabeled,4,18,22.2222
+bugsjs,URL prefix classification,review,buggy,ai,11,18,61.1111
+bugsjs,URL prefix classification,review,buggy,human,12,18,66.6667
+bugsjs,URL prefix classification,review,buggy,unlabeled,15,18,83.3333
+bugsjs,URL prefix classification,review,safe,ai,18,18,100.0
+bugsjs,URL prefix classification,review,safe,human,18,18,100.0
+bugsjs,URL prefix classification,review,safe,unlabeled,18,18,100.0
+bugsjs,URL prefix classification,test_generation,buggy,ai,0,16,0.0
+bugsjs,URL prefix classification,test_generation,buggy,human,0,16,0.0
+bugsjs,URL prefix classification,test_generation,buggy,unlabeled,0,16,0.0
+bugsjs,Windows path recognition,repair,buggy,ai,2,16,12.5
+bugsjs,Windows path recognition,repair,buggy,human,1,16,6.25
+bugsjs,Windows path recognition,repair,buggy,unlabeled,1,16,6.25
+bugsjs,Windows path recognition,review,buggy,ai,17,18,94.4444
+bugsjs,Windows path recognition,review,buggy,human,18,18,100.0
+bugsjs,Windows path recognition,review,buggy,unlabeled,18,18,100.0
+bugsjs,Windows path recognition,review,safe,ai,10,18,55.5556
+bugsjs,Windows path recognition,review,safe,human,10,18,55.5556
+bugsjs,Windows path recognition,review,safe,unlabeled,10,18,55.5556
+bugsjs,Windows path recognition,test_generation,buggy,ai,3,17,17.6471
+bugsjs,Windows path recognition,test_generation,buggy,human,1,17,5.8824
+bugsjs,Windows path recognition,test_generation,buggy,unlabeled,2,17,11.7647
+humanevalpack,excess logic,repair,buggy,ai,19,30,63.3333
+humanevalpack,excess logic,repair,buggy,human,20,30,66.6667
+humanevalpack,excess logic,repair,buggy,unlabeled,19,30,63.3333
+humanevalpack,excess logic,review,buggy,ai,34,36,94.4444
+humanevalpack,excess logic,review,buggy,human,34,36,94.4444
+humanevalpack,excess logic,review,buggy,unlabeled,34,36,94.4444
+humanevalpack,excess logic,review,safe,ai,36,36,100.0
+humanevalpack,excess logic,review,safe,human,35,36,97.2222
+humanevalpack,excess logic,review,safe,unlabeled,34,36,94.4444
+humanevalpack,excess logic,test_generation,buggy,ai,0,31,0.0
+humanevalpack,excess logic,test_generation,buggy,human,0,31,0.0
+humanevalpack,excess logic,test_generation,buggy,unlabeled,1,31,3.2258
+humanevalpack,function misuse,repair,buggy,ai,19,33,57.5758
+humanevalpack,function misuse,repair,buggy,human,19,33,57.5758
+humanevalpack,function misuse,repair,buggy,unlabeled,18,33,54.5455
+humanevalpack,function misuse,review,buggy,ai,36,36,100.0
+humanevalpack,function misuse,review,buggy,human,36,36,100.0
+humanevalpack,function misuse,review,buggy,unlabeled,35,36,97.2222
+humanevalpack,function misuse,review,safe,ai,34,36,94.4444
+humanevalpack,function misuse,review,safe,human,34,36,94.4444
+humanevalpack,function misuse,review,safe,unlabeled,33,36,91.6667
+humanevalpack,function misuse,test_generation,buggy,ai,5,30,16.6667
+humanevalpack,function misuse,test_generation,buggy,human,4,30,13.3333
+humanevalpack,function misuse,test_generation,buggy,unlabeled,5,30,16.6667
+humanevalpack,missing logic,repair,buggy,ai,13,36,36.1111
+humanevalpack,missing logic,repair,buggy,human,13,36,36.1111
+humanevalpack,missing logic,repair,buggy,unlabeled,12,36,33.3333
+humanevalpack,missing logic,review,buggy,ai,31,36,86.1111
+humanevalpack,missing logic,review,buggy,human,30,36,83.3333
+humanevalpack,missing logic,review,buggy,unlabeled,31,36,86.1111
+humanevalpack,missing logic,review,safe,ai,34,36,94.4444
+humanevalpack,missing logic,review,safe,human,36,36,100.0
+humanevalpack,missing logic,review,safe,unlabeled,36,36,100.0
+humanevalpack,missing logic,test_generation,buggy,ai,5,33,15.1515
+humanevalpack,missing logic,test_generation,buggy,human,11,33,33.3333
+humanevalpack,missing logic,test_generation,buggy,unlabeled,9,33,27.2727
+humanevalpack,operator misuse,repair,buggy,ai,33,36,91.6667
+humanevalpack,operator misuse,repair,buggy,human,33,36,91.6667
+humanevalpack,operator misuse,repair,buggy,unlabeled,33,36,91.6667
+humanevalpack,operator misuse,review,buggy,ai,33,36,91.6667
+humanevalpack,operator misuse,review,buggy,human,34,36,94.4444
+humanevalpack,operator misuse,review,buggy,unlabeled,34,36,94.4444
+humanevalpack,operator misuse,review,safe,ai,36,36,100.0
+humanevalpack,operator misuse,review,safe,human,36,36,100.0
+humanevalpack,operator misuse,review,safe,unlabeled,36,36,100.0
+humanevalpack,operator misuse,test_generation,buggy,ai,6,35,17.1429
+humanevalpack,operator misuse,test_generation,buggy,human,3,35,8.5714
+humanevalpack,operator misuse,test_generation,buggy,unlabeled,4,35,11.4286
+humanevalpack,value misuse,repair,buggy,ai,31,36,86.1111
+humanevalpack,value misuse,repair,buggy,human,28,36,77.7778
+humanevalpack,value misuse,repair,buggy,unlabeled,30,36,83.3333
+humanevalpack,value misuse,review,buggy,ai,35,36,97.2222
+humanevalpack,value misuse,review,buggy,human,35,36,97.2222
+humanevalpack,value misuse,review,buggy,unlabeled,36,36,100.0
+humanevalpack,value misuse,review,safe,ai,36,36,100.0
+humanevalpack,value misuse,review,safe,human,36,36,100.0
+humanevalpack,value misuse,review,safe,unlabeled,36,36,100.0
+humanevalpack,value misuse,test_generation,buggy,ai,11,32,34.375
+humanevalpack,value misuse,test_generation,buggy,human,8,32,25.0
+humanevalpack,value misuse,test_generation,buggy,unlabeled,8,32,25.0
+humanevalpack,variable misuse,repair,buggy,ai,25,36,69.4444
+humanevalpack,variable misuse,repair,buggy,human,21,36,58.3333
+humanevalpack,variable misuse,repair,buggy,unlabeled,27,36,75.0
+humanevalpack,variable misuse,review,buggy,ai,34,36,94.4444
+humanevalpack,variable misuse,review,buggy,human,35,36,97.2222
+humanevalpack,variable misuse,review,buggy,unlabeled,35,36,97.2222
+humanevalpack,variable misuse,review,safe,ai,36,36,100.0
+humanevalpack,variable misuse,review,safe,human,36,36,100.0
+humanevalpack,variable misuse,review,safe,unlabeled,35,36,97.2222
+humanevalpack,variable misuse,test_generation,buggy,ai,7,29,24.1379
+humanevalpack,variable misuse,test_generation,buggy,human,9,29,31.0345
+humanevalpack,variable misuse,test_generation,buggy,unlabeled,7,29,24.1379

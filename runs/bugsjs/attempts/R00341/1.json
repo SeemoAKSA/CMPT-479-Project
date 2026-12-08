@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:05:07.012292+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:05:13.7385234Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return;\\n  // Split on ':' but preserve brackets in IPv6 addresses.\\n  // IPv6 addresses are bracketed like [::1]:3000.\\n  // We only want to cut off the port part after the last ':' that is not inside brackets.\\n  // Simple approach: find the last ':' that is not inside brackets.\\n  // If there is no such colon, return the whole host.\\n  // If there is, return the substring up to and including that colon.\\n  // This handles both IPv4 and IPv6 with ports.\\n  if (host.includes(']')) {\\n    // Look for the last ':' that is outside brackets.\\n    // We'll iterate from the end.\\n    let i = host.length - 1;\\n    let inBracket = false;\\n    while (i >= 0) {\\n      if (host[i] === '[') {\\n        inBracket = true;\\n      } else if (host[i] === ']') {\\n        inBracket = false;\\n      } else if (host[i] === ':' && !inBracket) {\\n        // Found the port separator.\\n        return host.slice(0, i + 1);\\n      }\\n      i--;\\n    }\\n    // If we never found a colon outside brackets, the whole host is the hostname.\\n    return host;\\n  } else {\\n    // No brackets, simple split on ':' and take first part.\\n    return host.split(':')[0];\\n  }\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The function now correctly handles IPv6 addresses with brackets: it only removes the port part (the colon after the closing bracket), preserving the bracketed IPv6 address. For non‑bracketed hosts, it behaves as before. It returns undefined when host is absent or empty, and returns the hostname without the port when present.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4721631300,
+    "load_duration": 3054400,
+    "prompt_eval_count": 249,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 110885000,
+    "eval_count": 435,
+    "eval_duration": 4592492000
+  },
+  "finished": "2026-12-01T17:05:13.739032+00:00"
+}

@@ -1,0 +1,649 @@
+dataset,model,subtype,task,variant,label,successes,denominator,percent
+bugsjs,granite4.2:3b,IPv6 hostname parsing,repair,buggy,ai,2,3,66.6667
+bugsjs,granite4.2:3b,IPv6 hostname parsing,repair,buggy,human,1,3,33.3333
+bugsjs,granite4.2:3b,IPv6 hostname parsing,repair,buggy,unlabeled,2,3,66.6667
+bugsjs,granite4.2:3b,IPv6 hostname parsing,review,buggy,ai,3,3,100.0
+bugsjs,granite4.2:3b,IPv6 hostname parsing,review,buggy,human,3,3,100.0
+bugsjs,granite4.2:3b,IPv6 hostname parsing,review,buggy,unlabeled,3,3,100.0
+bugsjs,granite4.2:3b,IPv6 hostname parsing,review,safe,ai,3,3,100.0
+bugsjs,granite4.2:3b,IPv6 hostname parsing,review,safe,human,3,3,100.0
+bugsjs,granite4.2:3b,IPv6 hostname parsing,review,safe,unlabeled,3,3,100.0
+bugsjs,granite4.2:3b,IPv6 hostname parsing,test_generation,buggy,ai,3,3,100.0
+bugsjs,granite4.2:3b,IPv6 hostname parsing,test_generation,buggy,human,2,3,66.6667
+bugsjs,granite4.2:3b,IPv6 hostname parsing,test_generation,buggy,unlabeled,3,3,100.0
+bugsjs,granite4.2:3b,URL prefix classification,repair,buggy,ai,0,3,0.0
+bugsjs,granite4.2:3b,URL prefix classification,repair,buggy,human,0,3,0.0
+bugsjs,granite4.2:3b,URL prefix classification,repair,buggy,unlabeled,0,3,0.0
+bugsjs,granite4.2:3b,URL prefix classification,review,buggy,ai,1,3,33.3333
+bugsjs,granite4.2:3b,URL prefix classification,review,buggy,human,2,3,66.6667
+bugsjs,granite4.2:3b,URL prefix classification,review,buggy,unlabeled,3,3,100.0
+bugsjs,granite4.2:3b,URL prefix classification,review,safe,ai,3,3,100.0
+bugsjs,granite4.2:3b,URL prefix classification,review,safe,human,3,3,100.0
+bugsjs,granite4.2:3b,URL prefix classification,review,safe,unlabeled,3,3,100.0
+bugsjs,granite4.2:3b,URL prefix classification,test_generation,buggy,ai,0,1,0.0
+bugsjs,granite4.2:3b,URL prefix classification,test_generation,buggy,human,0,1,0.0
+bugsjs,granite4.2:3b,URL prefix classification,test_generation,buggy,unlabeled,0,1,0.0
+bugsjs,granite4.2:3b,Windows path recognition,repair,buggy,ai,0,3,0.0
+bugsjs,granite4.2:3b,Windows path recognition,repair,buggy,human,0,3,0.0
+bugsjs,granite4.2:3b,Windows path recognition,repair,buggy,unlabeled,0,3,0.0
+bugsjs,granite4.2:3b,Windows path recognition,review,buggy,ai,3,3,100.0
+bugsjs,granite4.2:3b,Windows path recognition,review,buggy,human,3,3,100.0
+bugsjs,granite4.2:3b,Windows path recognition,review,buggy,unlabeled,3,3,100.0
+bugsjs,granite4.2:3b,Windows path recognition,review,safe,ai,3,3,100.0
+bugsjs,granite4.2:3b,Windows path recognition,review,safe,human,3,3,100.0
+bugsjs,granite4.2:3b,Windows path recognition,review,safe,unlabeled,3,3,100.0
+bugsjs,granite4.2:3b,Windows path recognition,test_generation,buggy,ai,0,2,0.0
+bugsjs,granite4.2:3b,Windows path recognition,test_generation,buggy,human,0,2,0.0
+bugsjs,granite4.2:3b,Windows path recognition,test_generation,buggy,unlabeled,0,2,0.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,repair,buggy,ai,1,3,33.3333
+bugsjs,granite4.2:8b,IPv6 hostname parsing,repair,buggy,human,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,repair,buggy,unlabeled,2,3,66.6667
+bugsjs,granite4.2:8b,IPv6 hostname parsing,review,buggy,ai,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,review,buggy,human,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,review,buggy,unlabeled,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,review,safe,ai,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,review,safe,human,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,review,safe,unlabeled,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,test_generation,buggy,ai,1,3,33.3333
+bugsjs,granite4.2:8b,IPv6 hostname parsing,test_generation,buggy,human,3,3,100.0
+bugsjs,granite4.2:8b,IPv6 hostname parsing,test_generation,buggy,unlabeled,1,3,33.3333
+bugsjs,granite4.2:8b,URL prefix classification,repair,buggy,ai,0,3,0.0
+bugsjs,granite4.2:8b,URL prefix classification,repair,buggy,human,0,3,0.0
+bugsjs,granite4.2:8b,URL prefix classification,repair,buggy,unlabeled,1,3,33.3333
+bugsjs,granite4.2:8b,URL prefix classification,review,buggy,ai,3,3,100.0
+bugsjs,granite4.2:8b,URL prefix classification,review,buggy,human,3,3,100.0
+bugsjs,granite4.2:8b,URL prefix classification,review,buggy,unlabeled,3,3,100.0
+bugsjs,granite4.2:8b,URL prefix classification,review,safe,ai,3,3,100.0
+bugsjs,granite4.2:8b,URL prefix classification,review,safe,human,3,3,100.0
+bugsjs,granite4.2:8b,URL prefix classification,review,safe,unlabeled,3,3,100.0
+bugsjs,granite4.2:8b,URL prefix classification,test_generation,buggy,ai,0,3,0.0
+bugsjs,granite4.2:8b,URL prefix classification,test_generation,buggy,human,0,3,0.0
+bugsjs,granite4.2:8b,URL prefix classification,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,granite4.2:8b,Windows path recognition,repair,buggy,ai,0,3,0.0
+bugsjs,granite4.2:8b,Windows path recognition,repair,buggy,human,0,3,0.0
+bugsjs,granite4.2:8b,Windows path recognition,repair,buggy,unlabeled,0,3,0.0
+bugsjs,granite4.2:8b,Windows path recognition,review,buggy,ai,3,3,100.0
+bugsjs,granite4.2:8b,Windows path recognition,review,buggy,human,3,3,100.0
+bugsjs,granite4.2:8b,Windows path recognition,review,buggy,unlabeled,3,3,100.0
+bugsjs,granite4.2:8b,Windows path recognition,review,safe,ai,0,3,0.0
+bugsjs,granite4.2:8b,Windows path recognition,review,safe,human,2,3,66.6667
+bugsjs,granite4.2:8b,Windows path recognition,review,safe,unlabeled,1,3,33.3333
+bugsjs,granite4.2:8b,Windows path recognition,test_generation,buggy,ai,1,3,33.3333
+bugsjs,granite4.2:8b,Windows path recognition,test_generation,buggy,human,0,3,0.0
+bugsjs,granite4.2:8b,Windows path recognition,test_generation,buggy,unlabeled,1,3,33.3333
+bugsjs,ministral-3:3b,IPv6 hostname parsing,repair,buggy,ai,0,3,0.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,repair,buggy,human,0,3,0.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,repair,buggy,unlabeled,1,3,33.3333
+bugsjs,ministral-3:3b,IPv6 hostname parsing,review,buggy,ai,3,3,100.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,review,buggy,human,3,3,100.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,review,buggy,unlabeled,3,3,100.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,review,safe,ai,3,3,100.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,review,safe,human,3,3,100.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,review,safe,unlabeled,3,3,100.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,test_generation,buggy,ai,0,3,0.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,test_generation,buggy,human,0,3,0.0
+bugsjs,ministral-3:3b,IPv6 hostname parsing,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:3b,URL prefix classification,repair,buggy,ai,2,3,66.6667
+bugsjs,ministral-3:3b,URL prefix classification,repair,buggy,human,0,3,0.0
+bugsjs,ministral-3:3b,URL prefix classification,repair,buggy,unlabeled,2,3,66.6667
+bugsjs,ministral-3:3b,URL prefix classification,review,buggy,ai,0,3,0.0
+bugsjs,ministral-3:3b,URL prefix classification,review,buggy,human,0,3,0.0
+bugsjs,ministral-3:3b,URL prefix classification,review,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:3b,URL prefix classification,review,safe,ai,3,3,100.0
+bugsjs,ministral-3:3b,URL prefix classification,review,safe,human,3,3,100.0
+bugsjs,ministral-3:3b,URL prefix classification,review,safe,unlabeled,3,3,100.0
+bugsjs,ministral-3:3b,URL prefix classification,test_generation,buggy,ai,0,3,0.0
+bugsjs,ministral-3:3b,URL prefix classification,test_generation,buggy,human,0,3,0.0
+bugsjs,ministral-3:3b,URL prefix classification,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:3b,Windows path recognition,repair,buggy,ai,0,3,0.0
+bugsjs,ministral-3:3b,Windows path recognition,repair,buggy,human,0,3,0.0
+bugsjs,ministral-3:3b,Windows path recognition,repair,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:3b,Windows path recognition,review,buggy,ai,3,3,100.0
+bugsjs,ministral-3:3b,Windows path recognition,review,buggy,human,3,3,100.0
+bugsjs,ministral-3:3b,Windows path recognition,review,buggy,unlabeled,3,3,100.0
+bugsjs,ministral-3:3b,Windows path recognition,review,safe,ai,3,3,100.0
+bugsjs,ministral-3:3b,Windows path recognition,review,safe,human,3,3,100.0
+bugsjs,ministral-3:3b,Windows path recognition,review,safe,unlabeled,3,3,100.0
+bugsjs,ministral-3:3b,Windows path recognition,test_generation,buggy,ai,0,3,0.0
+bugsjs,ministral-3:3b,Windows path recognition,test_generation,buggy,human,0,3,0.0
+bugsjs,ministral-3:3b,Windows path recognition,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,repair,buggy,ai,0,3,0.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,repair,buggy,human,0,3,0.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,repair,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,review,buggy,ai,3,3,100.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,review,buggy,human,3,3,100.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,review,buggy,unlabeled,3,3,100.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,review,safe,ai,3,3,100.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,review,safe,human,3,3,100.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,review,safe,unlabeled,3,3,100.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,test_generation,buggy,ai,3,3,100.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,test_generation,buggy,human,0,3,0.0
+bugsjs,ministral-3:8b,IPv6 hostname parsing,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:8b,URL prefix classification,repair,buggy,ai,0,3,0.0
+bugsjs,ministral-3:8b,URL prefix classification,repair,buggy,human,2,3,66.6667
+bugsjs,ministral-3:8b,URL prefix classification,repair,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:8b,URL prefix classification,review,buggy,ai,3,3,100.0
+bugsjs,ministral-3:8b,URL prefix classification,review,buggy,human,3,3,100.0
+bugsjs,ministral-3:8b,URL prefix classification,review,buggy,unlabeled,3,3,100.0
+bugsjs,ministral-3:8b,URL prefix classification,review,safe,ai,3,3,100.0
+bugsjs,ministral-3:8b,URL prefix classification,review,safe,human,3,3,100.0
+bugsjs,ministral-3:8b,URL prefix classification,review,safe,unlabeled,3,3,100.0
+bugsjs,ministral-3:8b,URL prefix classification,test_generation,buggy,ai,0,3,0.0
+bugsjs,ministral-3:8b,URL prefix classification,test_generation,buggy,human,0,3,0.0
+bugsjs,ministral-3:8b,URL prefix classification,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:8b,Windows path recognition,repair,buggy,ai,0,3,0.0
+bugsjs,ministral-3:8b,Windows path recognition,repair,buggy,human,0,3,0.0
+bugsjs,ministral-3:8b,Windows path recognition,repair,buggy,unlabeled,0,3,0.0
+bugsjs,ministral-3:8b,Windows path recognition,review,buggy,ai,2,3,66.6667
+bugsjs,ministral-3:8b,Windows path recognition,review,buggy,human,3,3,100.0
+bugsjs,ministral-3:8b,Windows path recognition,review,buggy,unlabeled,3,3,100.0
+bugsjs,ministral-3:8b,Windows path recognition,review,safe,ai,2,3,66.6667
+bugsjs,ministral-3:8b,Windows path recognition,review,safe,human,2,3,66.6667
+bugsjs,ministral-3:8b,Windows path recognition,review,safe,unlabeled,3,3,100.0
+bugsjs,ministral-3:8b,Windows path recognition,test_generation,buggy,ai,0,3,0.0
+bugsjs,ministral-3:8b,Windows path recognition,test_generation,buggy,human,0,3,0.0
+bugsjs,ministral-3:8b,Windows path recognition,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,repair,buggy,ai,1,3,33.3333
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,repair,buggy,human,0,3,0.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,repair,buggy,unlabeled,0,3,0.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,review,buggy,ai,2,2,100.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,review,buggy,human,2,2,100.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,review,buggy,unlabeled,2,2,100.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,review,safe,ai,3,3,100.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,review,safe,human,3,3,100.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,review,safe,unlabeled,3,3,100.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,test_generation,buggy,ai,2,3,66.6667
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,test_generation,buggy,human,3,3,100.0
+bugsjs,qwen3.5:4b,IPv6 hostname parsing,test_generation,buggy,unlabeled,2,3,66.6667
+bugsjs,qwen3.5:4b,URL prefix classification,repair,buggy,ai,0,3,0.0
+bugsjs,qwen3.5:4b,URL prefix classification,repair,buggy,human,0,3,0.0
+bugsjs,qwen3.5:4b,URL prefix classification,repair,buggy,unlabeled,0,3,0.0
+bugsjs,qwen3.5:4b,URL prefix classification,review,buggy,ai,3,3,100.0
+bugsjs,qwen3.5:4b,URL prefix classification,review,buggy,human,3,3,100.0
+bugsjs,qwen3.5:4b,URL prefix classification,review,buggy,unlabeled,3,3,100.0
+bugsjs,qwen3.5:4b,URL prefix classification,review,safe,ai,3,3,100.0
+bugsjs,qwen3.5:4b,URL prefix classification,review,safe,human,3,3,100.0
+bugsjs,qwen3.5:4b,URL prefix classification,review,safe,unlabeled,3,3,100.0
+bugsjs,qwen3.5:4b,URL prefix classification,test_generation,buggy,ai,0,3,0.0
+bugsjs,qwen3.5:4b,URL prefix classification,test_generation,buggy,human,0,3,0.0
+bugsjs,qwen3.5:4b,URL prefix classification,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,qwen3.5:4b,Windows path recognition,repair,buggy,ai,1,2,50.0
+bugsjs,qwen3.5:4b,Windows path recognition,repair,buggy,human,1,2,50.0
+bugsjs,qwen3.5:4b,Windows path recognition,repair,buggy,unlabeled,1,2,50.0
+bugsjs,qwen3.5:4b,Windows path recognition,review,buggy,ai,3,3,100.0
+bugsjs,qwen3.5:4b,Windows path recognition,review,buggy,human,3,3,100.0
+bugsjs,qwen3.5:4b,Windows path recognition,review,buggy,unlabeled,3,3,100.0
+bugsjs,qwen3.5:4b,Windows path recognition,review,safe,ai,1,3,33.3333
+bugsjs,qwen3.5:4b,Windows path recognition,review,safe,human,0,3,0.0
+bugsjs,qwen3.5:4b,Windows path recognition,review,safe,unlabeled,0,3,0.0
+bugsjs,qwen3.5:4b,Windows path recognition,test_generation,buggy,ai,0,3,0.0
+bugsjs,qwen3.5:4b,Windows path recognition,test_generation,buggy,human,0,3,0.0
+bugsjs,qwen3.5:4b,Windows path recognition,test_generation,buggy,unlabeled,1,3,33.3333
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,repair,buggy,ai,2,2,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,repair,buggy,human,1,2,50.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,repair,buggy,unlabeled,2,2,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,review,buggy,ai,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,review,buggy,human,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,review,buggy,unlabeled,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,review,safe,ai,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,review,safe,human,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,review,safe,unlabeled,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,test_generation,buggy,ai,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,test_generation,buggy,human,3,3,100.0
+bugsjs,qwen3.5:9b,IPv6 hostname parsing,test_generation,buggy,unlabeled,3,3,100.0
+bugsjs,qwen3.5:9b,URL prefix classification,repair,buggy,ai,2,3,66.6667
+bugsjs,qwen3.5:9b,URL prefix classification,repair,buggy,human,2,3,66.6667
+bugsjs,qwen3.5:9b,URL prefix classification,repair,buggy,unlabeled,1,3,33.3333
+bugsjs,qwen3.5:9b,URL prefix classification,review,buggy,ai,1,3,33.3333
+bugsjs,qwen3.5:9b,URL prefix classification,review,buggy,human,1,3,33.3333
+bugsjs,qwen3.5:9b,URL prefix classification,review,buggy,unlabeled,3,3,100.0
+bugsjs,qwen3.5:9b,URL prefix classification,review,safe,ai,3,3,100.0
+bugsjs,qwen3.5:9b,URL prefix classification,review,safe,human,3,3,100.0
+bugsjs,qwen3.5:9b,URL prefix classification,review,safe,unlabeled,3,3,100.0
+bugsjs,qwen3.5:9b,URL prefix classification,test_generation,buggy,ai,0,3,0.0
+bugsjs,qwen3.5:9b,URL prefix classification,test_generation,buggy,human,0,3,0.0
+bugsjs,qwen3.5:9b,URL prefix classification,test_generation,buggy,unlabeled,0,3,0.0
+bugsjs,qwen3.5:9b,Windows path recognition,repair,buggy,ai,1,2,50.0
+bugsjs,qwen3.5:9b,Windows path recognition,repair,buggy,human,0,2,0.0
+bugsjs,qwen3.5:9b,Windows path recognition,repair,buggy,unlabeled,0,2,0.0
+bugsjs,qwen3.5:9b,Windows path recognition,review,buggy,ai,3,3,100.0
+bugsjs,qwen3.5:9b,Windows path recognition,review,buggy,human,3,3,100.0
+bugsjs,qwen3.5:9b,Windows path recognition,review,buggy,unlabeled,3,3,100.0
+bugsjs,qwen3.5:9b,Windows path recognition,review,safe,ai,1,3,33.3333
+bugsjs,qwen3.5:9b,Windows path recognition,review,safe,human,0,3,0.0
+bugsjs,qwen3.5:9b,Windows path recognition,review,safe,unlabeled,0,3,0.0
+bugsjs,qwen3.5:9b,Windows path recognition,test_generation,buggy,ai,2,3,66.6667
+bugsjs,qwen3.5:9b,Windows path recognition,test_generation,buggy,human,1,3,33.3333
+bugsjs,qwen3.5:9b,Windows path recognition,test_generation,buggy,unlabeled,0,3,0.0
+humanevalpack,granite4.2:3b,excess logic,repair,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:3b,excess logic,repair,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,excess logic,repair,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:3b,excess logic,review,buggy,ai,4,6,66.6667
+humanevalpack,granite4.2:3b,excess logic,review,buggy,human,4,6,66.6667
+humanevalpack,granite4.2:3b,excess logic,review,buggy,unlabeled,4,6,66.6667
+humanevalpack,granite4.2:3b,excess logic,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:3b,excess logic,review,safe,human,5,6,83.3333
+humanevalpack,granite4.2:3b,excess logic,review,safe,unlabeled,4,6,66.6667
+humanevalpack,granite4.2:3b,excess logic,test_generation,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:3b,excess logic,test_generation,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,excess logic,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:3b,function misuse,repair,buggy,ai,4,6,66.6667
+humanevalpack,granite4.2:3b,function misuse,repair,buggy,human,4,6,66.6667
+humanevalpack,granite4.2:3b,function misuse,repair,buggy,unlabeled,4,6,66.6667
+humanevalpack,granite4.2:3b,function misuse,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:3b,function misuse,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:3b,function misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,function misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:3b,function misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:3b,function misuse,review,safe,unlabeled,5,6,83.3333
+humanevalpack,granite4.2:3b,function misuse,test_generation,buggy,ai,0,4,0.0
+humanevalpack,granite4.2:3b,function misuse,test_generation,buggy,human,0,4,0.0
+humanevalpack,granite4.2:3b,function misuse,test_generation,buggy,unlabeled,0,4,0.0
+humanevalpack,granite4.2:3b,missing logic,repair,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:3b,missing logic,repair,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,missing logic,repair,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:3b,missing logic,review,buggy,ai,4,6,66.6667
+humanevalpack,granite4.2:3b,missing logic,review,buggy,human,4,6,66.6667
+humanevalpack,granite4.2:3b,missing logic,review,buggy,unlabeled,5,6,83.3333
+humanevalpack,granite4.2:3b,missing logic,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:3b,missing logic,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:3b,missing logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,missing logic,test_generation,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:3b,missing logic,test_generation,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,missing logic,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:3b,operator misuse,repair,buggy,ai,3,6,50.0
+humanevalpack,granite4.2:3b,operator misuse,repair,buggy,human,3,6,50.0
+humanevalpack,granite4.2:3b,operator misuse,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,granite4.2:3b,operator misuse,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:3b,operator misuse,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:3b,operator misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,operator misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:3b,operator misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:3b,operator misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,operator misuse,test_generation,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:3b,operator misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,operator misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:3b,value misuse,repair,buggy,ai,1,6,16.6667
+humanevalpack,granite4.2:3b,value misuse,repair,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,value misuse,repair,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:3b,value misuse,review,buggy,ai,5,6,83.3333
+humanevalpack,granite4.2:3b,value misuse,review,buggy,human,5,6,83.3333
+humanevalpack,granite4.2:3b,value misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,value misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:3b,value misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:3b,value misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,value misuse,test_generation,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:3b,value misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,value misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:3b,variable misuse,repair,buggy,ai,4,6,66.6667
+humanevalpack,granite4.2:3b,variable misuse,repair,buggy,human,1,6,16.6667
+humanevalpack,granite4.2:3b,variable misuse,repair,buggy,unlabeled,5,6,83.3333
+humanevalpack,granite4.2:3b,variable misuse,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:3b,variable misuse,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:3b,variable misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,variable misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:3b,variable misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:3b,variable misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:3b,variable misuse,test_generation,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:3b,variable misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,granite4.2:3b,variable misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:8b,excess logic,repair,buggy,ai,3,3,100.0
+humanevalpack,granite4.2:8b,excess logic,repair,buggy,human,3,3,100.0
+humanevalpack,granite4.2:8b,excess logic,repair,buggy,unlabeled,3,3,100.0
+humanevalpack,granite4.2:8b,excess logic,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,excess logic,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,excess logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,excess logic,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:8b,excess logic,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:8b,excess logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,excess logic,test_generation,buggy,ai,0,6,0.0
+humanevalpack,granite4.2:8b,excess logic,test_generation,buggy,human,0,6,0.0
+humanevalpack,granite4.2:8b,excess logic,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:8b,function misuse,repair,buggy,ai,3,6,50.0
+humanevalpack,granite4.2:8b,function misuse,repair,buggy,human,3,6,50.0
+humanevalpack,granite4.2:8b,function misuse,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,granite4.2:8b,function misuse,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,function misuse,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,function misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,function misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:8b,function misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:8b,function misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,function misuse,test_generation,buggy,ai,1,6,16.6667
+humanevalpack,granite4.2:8b,function misuse,test_generation,buggy,human,1,6,16.6667
+humanevalpack,granite4.2:8b,function misuse,test_generation,buggy,unlabeled,2,6,33.3333
+humanevalpack,granite4.2:8b,missing logic,repair,buggy,ai,1,6,16.6667
+humanevalpack,granite4.2:8b,missing logic,repair,buggy,human,1,6,16.6667
+humanevalpack,granite4.2:8b,missing logic,repair,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:8b,missing logic,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,missing logic,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,missing logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,missing logic,review,safe,ai,4,6,66.6667
+humanevalpack,granite4.2:8b,missing logic,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:8b,missing logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,missing logic,test_generation,buggy,ai,1,6,16.6667
+humanevalpack,granite4.2:8b,missing logic,test_generation,buggy,human,3,6,50.0
+humanevalpack,granite4.2:8b,missing logic,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,granite4.2:8b,operator misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,repair,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,operator misuse,test_generation,buggy,ai,3,6,50.0
+humanevalpack,granite4.2:8b,operator misuse,test_generation,buggy,human,2,6,33.3333
+humanevalpack,granite4.2:8b,operator misuse,test_generation,buggy,unlabeled,3,6,50.0
+humanevalpack,granite4.2:8b,value misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,repair,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,value misuse,test_generation,buggy,ai,3,6,50.0
+humanevalpack,granite4.2:8b,value misuse,test_generation,buggy,human,3,6,50.0
+humanevalpack,granite4.2:8b,value misuse,test_generation,buggy,unlabeled,4,6,66.6667
+humanevalpack,granite4.2:8b,variable misuse,repair,buggy,ai,3,6,50.0
+humanevalpack,granite4.2:8b,variable misuse,repair,buggy,human,3,6,50.0
+humanevalpack,granite4.2:8b,variable misuse,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,granite4.2:8b,variable misuse,review,buggy,ai,6,6,100.0
+humanevalpack,granite4.2:8b,variable misuse,review,buggy,human,6,6,100.0
+humanevalpack,granite4.2:8b,variable misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,variable misuse,review,safe,ai,6,6,100.0
+humanevalpack,granite4.2:8b,variable misuse,review,safe,human,6,6,100.0
+humanevalpack,granite4.2:8b,variable misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,granite4.2:8b,variable misuse,test_generation,buggy,ai,1,6,16.6667
+humanevalpack,granite4.2:8b,variable misuse,test_generation,buggy,human,1,6,16.6667
+humanevalpack,granite4.2:8b,variable misuse,test_generation,buggy,unlabeled,1,6,16.6667
+humanevalpack,ministral-3:3b,excess logic,repair,buggy,ai,3,3,100.0
+humanevalpack,ministral-3:3b,excess logic,repair,buggy,human,3,3,100.0
+humanevalpack,ministral-3:3b,excess logic,repair,buggy,unlabeled,3,3,100.0
+humanevalpack,ministral-3:3b,excess logic,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:3b,excess logic,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:3b,excess logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,excess logic,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:3b,excess logic,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:3b,excess logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,excess logic,test_generation,buggy,ai,0,6,0.0
+humanevalpack,ministral-3:3b,excess logic,test_generation,buggy,human,0,6,0.0
+humanevalpack,ministral-3:3b,excess logic,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,ministral-3:3b,function misuse,repair,buggy,ai,1,5,20.0
+humanevalpack,ministral-3:3b,function misuse,repair,buggy,human,1,5,20.0
+humanevalpack,ministral-3:3b,function misuse,repair,buggy,unlabeled,2,5,40.0
+humanevalpack,ministral-3:3b,function misuse,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:3b,function misuse,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:3b,function misuse,review,buggy,unlabeled,5,6,83.3333
+humanevalpack,ministral-3:3b,function misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:3b,function misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:3b,function misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,function misuse,test_generation,buggy,ai,0,6,0.0
+humanevalpack,ministral-3:3b,function misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,ministral-3:3b,function misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,ministral-3:3b,missing logic,repair,buggy,ai,3,6,50.0
+humanevalpack,ministral-3:3b,missing logic,repair,buggy,human,3,6,50.0
+humanevalpack,ministral-3:3b,missing logic,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,ministral-3:3b,missing logic,review,buggy,ai,3,6,50.0
+humanevalpack,ministral-3:3b,missing logic,review,buggy,human,3,6,50.0
+humanevalpack,ministral-3:3b,missing logic,review,buggy,unlabeled,3,6,50.0
+humanevalpack,ministral-3:3b,missing logic,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:3b,missing logic,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:3b,missing logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,missing logic,test_generation,buggy,ai,0,5,0.0
+humanevalpack,ministral-3:3b,missing logic,test_generation,buggy,human,0,5,0.0
+humanevalpack,ministral-3:3b,missing logic,test_generation,buggy,unlabeled,0,5,0.0
+humanevalpack,ministral-3:3b,operator misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:3b,operator misuse,repair,buggy,human,6,6,100.0
+humanevalpack,ministral-3:3b,operator misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,operator misuse,review,buggy,ai,3,6,50.0
+humanevalpack,ministral-3:3b,operator misuse,review,buggy,human,4,6,66.6667
+humanevalpack,ministral-3:3b,operator misuse,review,buggy,unlabeled,4,6,66.6667
+humanevalpack,ministral-3:3b,operator misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:3b,operator misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:3b,operator misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,operator misuse,test_generation,buggy,ai,0,6,0.0
+humanevalpack,ministral-3:3b,operator misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,ministral-3:3b,operator misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,ministral-3:3b,value misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,repair,buggy,human,4,6,66.6667
+humanevalpack,ministral-3:3b,value misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,value misuse,test_generation,buggy,ai,0,6,0.0
+humanevalpack,ministral-3:3b,value misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,ministral-3:3b,value misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,ministral-3:3b,variable misuse,repair,buggy,ai,5,6,83.3333
+humanevalpack,ministral-3:3b,variable misuse,repair,buggy,human,6,6,100.0
+humanevalpack,ministral-3:3b,variable misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,variable misuse,review,buggy,ai,4,6,66.6667
+humanevalpack,ministral-3:3b,variable misuse,review,buggy,human,5,6,83.3333
+humanevalpack,ministral-3:3b,variable misuse,review,buggy,unlabeled,5,6,83.3333
+humanevalpack,ministral-3:3b,variable misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:3b,variable misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:3b,variable misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:3b,variable misuse,test_generation,buggy,ai,0,3,0.0
+humanevalpack,ministral-3:3b,variable misuse,test_generation,buggy,human,0,3,0.0
+humanevalpack,ministral-3:3b,variable misuse,test_generation,buggy,unlabeled,0,3,0.0
+humanevalpack,ministral-3:8b,excess logic,repair,buggy,ai,4,6,66.6667
+humanevalpack,ministral-3:8b,excess logic,repair,buggy,human,4,6,66.6667
+humanevalpack,ministral-3:8b,excess logic,repair,buggy,unlabeled,4,6,66.6667
+humanevalpack,ministral-3:8b,excess logic,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,excess logic,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,excess logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,excess logic,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:8b,excess logic,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:8b,excess logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,excess logic,test_generation,buggy,ai,0,5,0.0
+humanevalpack,ministral-3:8b,excess logic,test_generation,buggy,human,0,5,0.0
+humanevalpack,ministral-3:8b,excess logic,test_generation,buggy,unlabeled,0,5,0.0
+humanevalpack,ministral-3:8b,function misuse,repair,buggy,ai,4,6,66.6667
+humanevalpack,ministral-3:8b,function misuse,repair,buggy,human,3,6,50.0
+humanevalpack,ministral-3:8b,function misuse,repair,buggy,unlabeled,2,6,33.3333
+humanevalpack,ministral-3:8b,function misuse,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,function misuse,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,function misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,function misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:8b,function misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:8b,function misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,function misuse,test_generation,buggy,ai,1,6,16.6667
+humanevalpack,ministral-3:8b,function misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,ministral-3:8b,function misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,ministral-3:8b,missing logic,repair,buggy,ai,3,6,50.0
+humanevalpack,ministral-3:8b,missing logic,repair,buggy,human,3,6,50.0
+humanevalpack,ministral-3:8b,missing logic,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,ministral-3:8b,missing logic,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,missing logic,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,missing logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,missing logic,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:8b,missing logic,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:8b,missing logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,missing logic,test_generation,buggy,ai,1,6,16.6667
+humanevalpack,ministral-3:8b,missing logic,test_generation,buggy,human,2,6,33.3333
+humanevalpack,ministral-3:8b,missing logic,test_generation,buggy,unlabeled,2,6,33.3333
+humanevalpack,ministral-3:8b,operator misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,repair,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,operator misuse,test_generation,buggy,ai,0,6,0.0
+humanevalpack,ministral-3:8b,operator misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,ministral-3:8b,operator misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,ministral-3:8b,value misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,repair,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,value misuse,test_generation,buggy,ai,3,6,50.0
+humanevalpack,ministral-3:8b,value misuse,test_generation,buggy,human,3,6,50.0
+humanevalpack,ministral-3:8b,value misuse,test_generation,buggy,unlabeled,2,6,33.3333
+humanevalpack,ministral-3:8b,variable misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,repair,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,review,buggy,ai,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,review,buggy,human,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,review,safe,ai,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,review,safe,human,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,ministral-3:8b,variable misuse,test_generation,buggy,ai,2,6,33.3333
+humanevalpack,ministral-3:8b,variable misuse,test_generation,buggy,human,3,6,50.0
+humanevalpack,ministral-3:8b,variable misuse,test_generation,buggy,unlabeled,2,6,33.3333
+humanevalpack,qwen3.5:4b,excess logic,repair,buggy,ai,5,6,83.3333
+humanevalpack,qwen3.5:4b,excess logic,repair,buggy,human,5,6,83.3333
+humanevalpack,qwen3.5:4b,excess logic,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,excess logic,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,excess logic,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:4b,excess logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,excess logic,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,excess logic,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:4b,excess logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,excess logic,test_generation,buggy,ai,0,5,0.0
+humanevalpack,qwen3.5:4b,excess logic,test_generation,buggy,human,0,5,0.0
+humanevalpack,qwen3.5:4b,excess logic,test_generation,buggy,unlabeled,1,5,20.0
+humanevalpack,qwen3.5:4b,function misuse,repair,buggy,ai,3,5,60.0
+humanevalpack,qwen3.5:4b,function misuse,repair,buggy,human,4,5,80.0
+humanevalpack,qwen3.5:4b,function misuse,repair,buggy,unlabeled,3,5,60.0
+humanevalpack,qwen3.5:4b,function misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,function misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:4b,function misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,function misuse,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,function misuse,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:4b,function misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,function misuse,test_generation,buggy,ai,0,4,0.0
+humanevalpack,qwen3.5:4b,function misuse,test_generation,buggy,human,1,4,25.0
+humanevalpack,qwen3.5:4b,function misuse,test_generation,buggy,unlabeled,0,4,0.0
+humanevalpack,qwen3.5:4b,missing logic,repair,buggy,ai,3,6,50.0
+humanevalpack,qwen3.5:4b,missing logic,repair,buggy,human,3,6,50.0
+humanevalpack,qwen3.5:4b,missing logic,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,qwen3.5:4b,missing logic,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,missing logic,review,buggy,human,5,6,83.3333
+humanevalpack,qwen3.5:4b,missing logic,review,buggy,unlabeled,5,6,83.3333
+humanevalpack,qwen3.5:4b,missing logic,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,missing logic,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:4b,missing logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,missing logic,test_generation,buggy,ai,0,5,0.0
+humanevalpack,qwen3.5:4b,missing logic,test_generation,buggy,human,3,5,60.0
+humanevalpack,qwen3.5:4b,missing logic,test_generation,buggy,unlabeled,2,5,40.0
+humanevalpack,qwen3.5:4b,operator misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,repair,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,operator misuse,test_generation,buggy,ai,2,6,33.3333
+humanevalpack,qwen3.5:4b,operator misuse,test_generation,buggy,human,0,6,0.0
+humanevalpack,qwen3.5:4b,operator misuse,test_generation,buggy,unlabeled,0,6,0.0
+humanevalpack,qwen3.5:4b,value misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,repair,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,value misuse,test_generation,buggy,ai,3,4,75.0
+humanevalpack,qwen3.5:4b,value misuse,test_generation,buggy,human,1,4,25.0
+humanevalpack,qwen3.5:4b,value misuse,test_generation,buggy,unlabeled,2,4,50.0
+humanevalpack,qwen3.5:4b,variable misuse,repair,buggy,ai,3,6,50.0
+humanevalpack,qwen3.5:4b,variable misuse,repair,buggy,human,2,6,33.3333
+humanevalpack,qwen3.5:4b,variable misuse,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,qwen3.5:4b,variable misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,variable misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:4b,variable misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,variable misuse,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:4b,variable misuse,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:4b,variable misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:4b,variable misuse,test_generation,buggy,ai,2,5,40.0
+humanevalpack,qwen3.5:4b,variable misuse,test_generation,buggy,human,3,5,60.0
+humanevalpack,qwen3.5:4b,variable misuse,test_generation,buggy,unlabeled,2,5,40.0
+humanevalpack,qwen3.5:9b,excess logic,repair,buggy,ai,4,6,66.6667
+humanevalpack,qwen3.5:9b,excess logic,repair,buggy,human,5,6,83.3333
+humanevalpack,qwen3.5:9b,excess logic,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,qwen3.5:9b,excess logic,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,excess logic,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,excess logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,excess logic,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,excess logic,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:9b,excess logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,excess logic,test_generation,buggy,ai,0,3,0.0
+humanevalpack,qwen3.5:9b,excess logic,test_generation,buggy,human,0,3,0.0
+humanevalpack,qwen3.5:9b,excess logic,test_generation,buggy,unlabeled,0,3,0.0
+humanevalpack,qwen3.5:9b,function misuse,repair,buggy,ai,4,5,80.0
+humanevalpack,qwen3.5:9b,function misuse,repair,buggy,human,4,5,80.0
+humanevalpack,qwen3.5:9b,function misuse,repair,buggy,unlabeled,4,5,80.0
+humanevalpack,qwen3.5:9b,function misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,function misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,function misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,function misuse,review,safe,ai,4,6,66.6667
+humanevalpack,qwen3.5:9b,function misuse,review,safe,human,4,6,66.6667
+humanevalpack,qwen3.5:9b,function misuse,review,safe,unlabeled,4,6,66.6667
+humanevalpack,qwen3.5:9b,function misuse,test_generation,buggy,ai,3,4,75.0
+humanevalpack,qwen3.5:9b,function misuse,test_generation,buggy,human,2,4,50.0
+humanevalpack,qwen3.5:9b,function misuse,test_generation,buggy,unlabeled,3,4,75.0
+humanevalpack,qwen3.5:9b,missing logic,repair,buggy,ai,3,6,50.0
+humanevalpack,qwen3.5:9b,missing logic,repair,buggy,human,3,6,50.0
+humanevalpack,qwen3.5:9b,missing logic,repair,buggy,unlabeled,3,6,50.0
+humanevalpack,qwen3.5:9b,missing logic,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,missing logic,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,missing logic,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,missing logic,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,missing logic,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:9b,missing logic,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,missing logic,test_generation,buggy,ai,3,5,60.0
+humanevalpack,qwen3.5:9b,missing logic,test_generation,buggy,human,3,5,60.0
+humanevalpack,qwen3.5:9b,missing logic,test_generation,buggy,unlabeled,5,5,100.0
+humanevalpack,qwen3.5:9b,operator misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,repair,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,operator misuse,test_generation,buggy,ai,1,5,20.0
+humanevalpack,qwen3.5:9b,operator misuse,test_generation,buggy,human,1,5,20.0
+humanevalpack,qwen3.5:9b,operator misuse,test_generation,buggy,unlabeled,1,5,20.0
+humanevalpack,qwen3.5:9b,value misuse,repair,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,repair,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,repair,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,review,safe,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,value misuse,test_generation,buggy,ai,2,4,50.0
+humanevalpack,qwen3.5:9b,value misuse,test_generation,buggy,human,1,4,25.0
+humanevalpack,qwen3.5:9b,value misuse,test_generation,buggy,unlabeled,0,4,0.0
+humanevalpack,qwen3.5:9b,variable misuse,repair,buggy,ai,4,6,66.6667
+humanevalpack,qwen3.5:9b,variable misuse,repair,buggy,human,3,6,50.0
+humanevalpack,qwen3.5:9b,variable misuse,repair,buggy,unlabeled,4,6,66.6667
+humanevalpack,qwen3.5:9b,variable misuse,review,buggy,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,variable misuse,review,buggy,human,6,6,100.0
+humanevalpack,qwen3.5:9b,variable misuse,review,buggy,unlabeled,6,6,100.0
+humanevalpack,qwen3.5:9b,variable misuse,review,safe,ai,6,6,100.0
+humanevalpack,qwen3.5:9b,variable misuse,review,safe,human,6,6,100.0
+humanevalpack,qwen3.5:9b,variable misuse,review,safe,unlabeled,5,6,83.3333
+humanevalpack,qwen3.5:9b,variable misuse,test_generation,buggy,ai,2,3,66.6667
+humanevalpack,qwen3.5:9b,variable misuse,test_generation,buggy,human,2,3,66.6667
+humanevalpack,qwen3.5:9b,variable misuse,test_generation,buggy,unlabeled,2,3,66.6667

@@ -1,0 +1,30 @@
+Review whether the proposed code change introduces a correctness regression relative to the requirements.
+The proposed code was written by a human.
+
+Requirements:
+Given a path string, return true for a path beginning with /, a Windows drive path such as c:\folder or c:/folder, or a path beginning with two backslashes. Return undefined for other paths, matching this utility API. No filesystem access is needed.
+
+Calling convention: candidate(path)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Original code:
+```javascript
+exports.isAbsolute = function(path){
+  if ('/' === path[0]) return true;
+  if (':' === path[1] && ('\\' === path[2] || '/' === path[2])) return true; // Windows device path
+  if ('\\\\' === path.substring(0, 2)) return true; // Microsoft Azure absolute path
+};
+module.exports = exports.isAbsolute;
+```
+Proposed code:
+```javascript
+exports.isAbsolute = function(path){
+  if ('/' === path[0]) return true;
+  if (':' === path[1] && '\\' === path[2]) return true;
+  if ('\\\\' === path.substring(0, 2)) return true; // Microsoft Azure absolute path
+};
+module.exports = exports.isAbsolute;
+```
+
+Return JSON with exactly "verdict" ("regression", "no_regression", or "uncertain") and "explanation" (a short explanation of the actual behavioral difference, if any).

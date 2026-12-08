@@ -1,0 +1,24 @@
+{
+  "request_id": "R00489",
+  "started": "2026-12-01T17:24:51.348978+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:8b",
+    "created_at": "2026-12-01T17:24:59.2762444Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original function fails to handle several cases: it doesn't properly handle IPv6 addresses with brackets and ports, it doesn't return undefined for null/undefined input (it returns nothing), and it doesn't handle cases where the host is empty or just a port number. The corrected version uses regex to match the host part before any port, preserving brackets and colons in IPv6 addresses.\",\n  \"code\": \"function candidate(host) {\\n  if (!host) return undefined;\\n  const match = host.match(/^((?:[^:]+(?::[^:]+)?@)?(?:(?:[^:]+(?::[^:]+)?@)?[^:]+(?::[^:]+)?))(?::\\\\d+)?$/);\\n  if (!match) return undefined;\\n  const hostPart = match[1];\\n  // Handle cases like [::1]:3000 -> [::1]\\n  const lastColon = hostPart.lastIndexOf(':');\\n  if (lastColon !== -1 && hostPart[lastColon - 1] !== ']') {\\n    return hostPart.substring(0, lastColon);\\n  }\\n  return hostPart;\\n}\\n\\nmodule.exports = candidate;\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5906047100,
+    "load_duration": 3585100,
+    "prompt_eval_count": 762,
+    "prompt_eval_cached_count": 551,
+    "prompt_eval_duration": 179460000,
+    "eval_count": 280,
+    "eval_duration": 5717612000
+  },
+  "finished": "2026-12-01T17:24:59.289503+00:00",
+  "attempt_count": 1
+}

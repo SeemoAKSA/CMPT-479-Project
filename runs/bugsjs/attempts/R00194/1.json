@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:49:04.715217+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:3b",
+    "created_at": "2026-12-01T16:49:11.2927248Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The implementation incorrectly handles URLs with paths containing '://', and does not properly distinguish between absolute and origin-form URLs. It also fails to return an empty string for non-absolute URLs or when no prefix applies.\",\n  \"code\": \"const assert = require('assert');\\nmodule.exports = function(candidate, assert) {\\n  // Test absolute URLs with protocol and host\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  assert.strictEqual(candidate('https://api.example.com'), 'https://api.example.com');\\n  assert.strictEqual(candidate('ftp://files.example.org'), 'ftp://files.example.org');\\n  \\n  // Test origin-form URLs with / (should return empty string)\\n  assert.strictEqual(candidate('/path'), '');\\n  assert.strictEqual(candidate('//example.com'), '');\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), '');\\n  \\n  // Test non-absolute URLs (should return empty string)\\n  assert.strictEqual(candidate('example.com/path'), '');\\n  assert.strictEqual(candidate('example.com'), '');\\n  \\n  // Test edge cases with '://' in paths\\n  assert.strictEqual(candidate('http://example.com://invalid/path'), '');\\n  assert.strictEqual(candidate('http://example.com://subdomain'), '');\\n  \\n  // Test URLs with query parameters\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), '');\\n  assert.strictEqual(candidate('http://example.com/path?query=1#fragment'), '');\\n  \\n  // Test malformed URLs\\n  assert.strictEqual(candidate(''), '');\\n  assert.strictEqual(candidate('http://'), '');\\n};\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4531961700,
+    "load_duration": 4149500,
+    "prompt_eval_count": 983,
+    "prompt_eval_cached_count": 551,
+    "prompt_eval_duration": 167234000,
+    "eval_count": 424,
+    "eval_duration": 4354621000
+  },
+  "finished": "2026-12-01T16:49:11.293227+00:00"
+}

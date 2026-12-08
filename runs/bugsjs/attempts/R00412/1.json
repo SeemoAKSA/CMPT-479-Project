@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:14:30.148435+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:14:40.4352293Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test cases based on requirements\\n  const assertOk = assert.ok;\\n  const assertEq = assert.strictEqual;\\n  const assertDeepEq = assert.deepStrictEqual;\\n  \\n  // Helper to run a single test\\n  function run(url, expected) {\\n    const result = candidate(url);\\n    if (assertEq(result, expected)) {\\n      return true;\\n    } else if (assertDeepEq(result, expected)) {\\n      return true;\\n    } else {\\n      return false;\\n    }\\n  }\\n  \\n  // Test 1: Full absolute URL with path\\n  run('http://example.com/path', 'http://example.com');\\n  \\n  // Test 2: Origin-form path starting with / (should have empty prefix)\\n  run('https://example.com/path', 'https://example.com');\\n  \\n  // Test 3: Origin-form path with query, still absolute\\n  run('http://example.com/path?query=value', 'http://example.com');\\n  \\n  // Test 4: Origin-form path with query, still absolute (same as above)\\n  run('http://example.com/path?query=value&other=123', 'http://example.com');\\n  \\n  // Test 5: Non-absolute URL (relative or file) -> empty prefix\\n  run('path/to/file', '');\\n  \\n  // Test 6: Absolute URL without host separator (invalid per spec, but should return empty)\\n  run('http://example.com', 'http://example.com'); // This is absolute, should return full\\n  \\n  // Test 7: Absolute URL with host and path, but path starts with :// (invalid per spec, but test robustness)\\n  run('http://example.com://path', 'http://example.com'); // Should treat as absolute with host\\n  \\n  // Test 8: Origin-form path with leading slash but no host separator (invalid per spec)\\n  run('path/with/slashes', '');\\n  \\n  // Test 9: Empty string\\n  run('', '');\\n  \\n  // Test 10: URL with query but no path after host (should still be absolute)\\n  run('http://example.com?query=value', 'http://example.com');\\n  \\n  // Test 11: URL with fragment (should still be absolute)\\n  run('http://example.com/path#fragment', 'http://example.com');\\n  \\n  // Test 12: URL with both query and fragment\\n  run('http://example.com/path?query=value#fragment', 'http://example.com');\\n  \\n  // If all pass, return true\\n  return true;\\n};\",\n  \"explanation\": \"The test suite covers all specified cases: absolute URLs with paths, origin-form paths (starting with /), handling of query/fragment without turning origin-form into absolute incorrectly, and edge cases where no prefix applies. It uses valid inputs per requirements and expects correct outputs. The implementation is self-contained and does not rely on external state or file I/O.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8254451300,
+    "load_duration": 3589000,
+    "prompt_eval_count": 473,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 186987000,
+    "eval_count": 759,
+    "eval_duration": 8044312000
+  },
+  "finished": "2026-12-01T17:14:40.436737+00:00"
+}

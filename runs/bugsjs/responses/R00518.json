@@ -1,0 +1,24 @@
+{
+  "request_id": "R00518",
+  "started": "2026-12-01T17:29:31.946949+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:8b",
+    "created_at": "2026-12-01T17:29:45.0809246Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs with/without paths, origin-form URLs (with and without query), edge cases like empty string, and malformed URLs. The implementation fails to handle origin-form URLs correctly when they contain '://' in the path (e.g., '//example.com' should return empty string).\",\n\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: Absolute URL with path\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  \\n  // Test 2: Absolute URL without path\\n  assert.strictEqual(candidate('https://sub.domain.co.uk'), 'https://sub.domain.co.uk');\\n  \\n  // Test 3: Origin-form URL (no protocol)\\n  assert.strictEqual(candidate('/path'), '');\\n  \\n  // Test 4: Origin-form URL with query\\n  assert.strictEqual(candidate('/path?query=1'), '');\\n  \\n  // Test 5: Edge case: empty string\\n  assert.strictEqual(candidate(''), '');\\n  \\n  // Test 6: Absolute URL with query (should ignore query)\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), 'http://example.com');\\n  \\n  // Test 7: Origin-form URL with '://' in path (should return empty)\\n  assert.strictEqual(candidate('//example.com/path'), '');\\n  \\n  // Test 8: Absolute URL with port\\n  assert.strictEqual(candidate('http://example.com:8080/path'), 'http://example.com:8080');\\n  \\n  // Test 9: Origin-form URL with port (should return empty)\\n  assert.strictEqual(candidate('/:8080/path'), '');\\n  \\n  // Test 10: Absolute URL with special characters\\n  assert.strictEqual(candidate('http://example.com/path with spaces'), 'http://example.com');\\n  \\n  // Test 11: Absolute URL with Unicode host\\n  assert.strictEqual(candidate('http://例子.测试/path'), 'http://例子.测试');\\n  \\n  // Test 12: Absolute URL with no protocol (should fail - not absolute)\\n  assert.strictEqual(candidate('example.com/path'), '');\\n}\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 11109518300,
+    "load_duration": 3065800,
+    "prompt_eval_count": 983,
+    "prompt_eval_cached_count": 982,
+    "prompt_eval_duration": 38662000,
+    "eval_count": 546,
+    "eval_duration": 11014791000
+  },
+  "finished": "2026-12-01T17:29:45.093704+00:00",
+  "attempt_count": 1
+}

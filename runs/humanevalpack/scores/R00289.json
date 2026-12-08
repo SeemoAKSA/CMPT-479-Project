@@ -1,0 +1,20 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "tests": {
+      "assertions": 0,
+      "failures": 0,
+      "error": {
+        "type": "ReferenceError",
+        "message": "parseNestedParsns is not defined",
+        "timeout": false
+      },
+      "pass": false,
+      "details": []
+    }
+  },
+  "request_id": "R00289",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:26:59.919629+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:01:15.222130+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:01:33.9402657Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function protocolHost(url) {\\n  // Return empty string for origin-form URLs (starting with '/')\\n  if (url.startsWith('/')) {\\n    return '';\\n  }\\n  // Look for '://' to identify protocol\\n  var colonSlashIndex = url.indexOf('://');\\n  if (colonSlashIndex === -1) {\\n    // No protocol separator -> not an absolute URL with protocol\\n    return '';\\n  }\\n  // Find the next '/' after the protocol separator\\n  var slashIndex = url.indexOf('/', colonSlashIndex + 1);\\n  if (slashIndex === -1) {\\n    // No slash after host -> whole remainder is host (e.g., 'http://example.com')\\n    return url.substring(0, url.length);\\n  }\\n  // Return protocol + host + up to (but not including) the first '/'\\n  return url.substring(0, slashIndex);\\n}\\nmodule.exports = protocolHost;\",\n  \"explanation\": \"The original code incorrectly used a fixed offset and assumed a slash after the host. The corrected implementation first checks if the URL starts with '/' (origin-form), returning empty string. It then searches for '://' to locate the protocol. If not found, returns empty string. It finds the next '/' after the protocol separator; if none, returns the whole URL (since it's absolute with no path). Otherwise, returns the substring up to (but not including) the first '/' after the host, which correctly yields the protocol-and-host prefix (e.g., 'http://example.com'). This satisfies all requirements: empty for origin-form paths, correct prefix for absolute URLs with a slash after host, empty for URLs without '://' or slash after host.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 16683469700,
+    "load_duration": 6651300,
+    "prompt_eval_count": 337,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 325639000,
+    "eval_count": 395,
+    "eval_duration": 16301573000
+  },
+  "finished": "2026-12-01T16:01:33.940778+00:00"
+}

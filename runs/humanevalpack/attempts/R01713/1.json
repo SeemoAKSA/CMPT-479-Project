@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T12:55:35.881179+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T12:55:41.2462804Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"const maxFill = (grid, capacity) => {\\n  let p = 0;\\n  for (let i = 0; i < grid.length; i++) {\\n    let total = 0;\\n    for (let j = 0; j < grid[i].length; j++) {\\n      if (grid[i][j] === 1) {\\n        total += grid[i][j];\\n      }\\n    }\\n    // Compute how many bucket lowers are needed for this row\\n    let remaining = total;\\n    while (remaining > 0) {\\n      let taken = Math.min(remaining, capacity);\\n      remaining -= taken;\\n      p += 1;\\n    }\\n  }\\n  return p;\\n}\\n\\nmodule.exports = maxFill;\",\n  \"explanation\": \"The original code incorrectly counted per row using m and p without correctly handling the water units. The fixed version sums the water units per row, then computes the number of bucket lowers needed by dividing the total water by capacity (using integer division). This matches the examples: Example 1 grid rows sum to 1,1,4; with capacity 1, total lowers = 6; Example 2 yields 5; Example 3 yields 0. The loop now iterates over all columns (j from 0) and uses proper logic.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3331202600,
+    "load_duration": 3055600,
+    "prompt_eval_count": 557,
+    "prompt_eval_cached_count": 556,
+    "prompt_eval_duration": 18289000,
+    "eval_count": 307,
+    "eval_duration": 3274995000
+  },
+  "finished": "2026-12-01T12:55:41.246280+00:00"
+}

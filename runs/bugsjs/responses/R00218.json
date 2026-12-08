@@ -1,0 +1,24 @@
+{
+  "request_id": "R00218",
+  "started": "2026-12-01T16:51:32.137701+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:4b",
+    "created_at": "2026-12-01T16:51:37.5223598Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original code incorrectly calculates the query string start by adding 1 to the index, causing an off-by-one error. It also fails to handle the case where the URL is an origin-form path (starting with '/') containing '://' because it doesn't check for the leading slash before searching for the protocol separator. The fix ensures that if the URL starts with '/', the prefix is empty, and otherwise, it correctly identifies the protocol separator and extracts the host portion up to the first slash.\",\n  \"code\": \"function protocolHost(url) {\\n  var search = url.indexOf('?');\\n  var pathlength = search >= 0 ? search : url.length;\\n  var fqdn = url.substr(0, pathlength).indexOf('://');\\n  if (fqdn < 0) {\\n    return '';\\n  }\\n  var slashIndex = url.indexOf('/', fqdn + 3);\\n  return slashIndex >= 0 ? url.substr(0, slashIndex) : url.substr(0, fqdn + 3);\\n}\\nmodule.exports = protocolHost;\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3351601600,
+    "load_duration": 4603200,
+    "prompt_eval_count": 312,
+    "prompt_eval_cached_count": 308,
+    "prompt_eval_duration": 71514000,
+    "eval_count": 237,
+    "eval_duration": 3272429000
+  },
+  "finished": "2026-12-01T16:51:37.534644+00:00",
+  "attempt_count": 1
+}

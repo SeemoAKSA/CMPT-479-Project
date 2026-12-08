@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:46:02.857010+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:46:09.3618162Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests verify that the function returns the hostname without the port for IPv4, preserves brackets and internal colons for IPv6, and returns undefined for missing or empty inputs.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  assert.strictEqual(candidate('example.com'), 'example.com');\\n  assert.strictEqual(candidate('example.com:8080'), 'example.com');\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  assert.strictEqual(candidate('[2001:db8::1]:80'), '[2001:db8::1]');\\n  assert.strictEqual(candidate(''), undefined);\\n  assert.strictEqual(candidate(null), undefined);\\n  assert.strictEqual(candidate(undefined), undefined);\\n  assert.strictEqual(candidate('host:80:extra'), 'host');\\n  assert.ok(typeof candidate === 'function');\\n};\\n\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4445417300,
+    "load_duration": 4131000,
+    "prompt_eval_count": 365,
+    "prompt_eval_cached_count": 361,
+    "prompt_eval_duration": 63322000,
+    "eval_count": 205,
+    "eval_duration": 4334556000
+  },
+  "finished": "2026-12-01T17:46:09.362325+00:00"
+}

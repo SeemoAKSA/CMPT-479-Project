@@ -1,0 +1,35 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": false,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 0,
+      "failures": 0,
+      "error": {
+        "type": "ReferenceError",
+        "message": "require is not defined",
+        "timeout": false
+      },
+      "pass": false,
+      "details": []
+    },
+    "buggy": {
+      "assertions": 0,
+      "failures": 0,
+      "error": {
+        "type": "ReferenceError",
+        "message": "require is not defined",
+        "timeout": false
+      },
+      "pass": false,
+      "details": []
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R00211",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T17:52:32.850269+00:00"
+}

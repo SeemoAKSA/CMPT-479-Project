@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:27:14.797616+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:8b",
+    "created_at": "2026-12-01T17:27:36.4543183Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs (with slashes after host), origin-form URLs (starting with /), URLs with query strings, edge cases (empty string, no protocol, malformed URLs), and ensures query strings don't affect origin-form behavior. The implementation incorrectly handles URLs with no protocol (e.g., 'example.com/path') and fails to properly detect origin-form URLs when '://' appears in the path.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: Basic absolute URL\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n\\n  // Test 2: Absolute URL with port\\n  assert.strictEqual(candidate('https://sub.example.com:8080/api'), 'https://sub.example.com:8080');\\n\\n  // Test 3: Origin-form URL (should return empty string)\\n  assert.strictEqual(candidate('/path/to/resource'), '');\\n\\n  // Test 4: Origin-form URL with query (should return empty string)\\n  assert.strictEqual(candidate('/path?query=123'), '');\\n\\n  // Test 5: Absolute URL with query (should ignore query)\\n  assert.strictEqual(candidate('http://example.com/path?query=123'), 'http://example.com');\\n\\n  // Test 6: URL with no protocol (should return empty string)\\n  assert.strictEqual(candidate('example.com/path'), ''); // Bug: Should fail here (incorrectly returns 'example.com')\\n\\n  // Test 7: URL with '://' in path (should treat as origin-form)\\n  assert.strictEqual(candidate('http://example.com/path/to//resource'), 'http://example.com'); // Bug: Should fail here (incorrectly returns 'http://example.com/path')\\n\\n  // Test 8: Empty string\\n  assert.strictEqual(candidate(''), '');\\n\\n  // Test 9: URL with only protocol\\n  assert.strictEqual(candidate('http://'), 'http://');\\n\\n  // Test 10: URL with protocol but no host (invalid, but should return empty)\\n  assert.strictEqual(candidate('http://'), 'http://'); // Edge case, but spec says return empty if no prefix applies\\n\\n  // Test 11: URL with path but no protocol (origin-form)\\n  assert.strictEqual(candidate('example.com'), '');\\n\\n  // Test 12: URL with path and '://' in path (origin-form)\\n  assert.strictEqual(candidate('http://example.com/path/to//resource'), 'http://example.com'); // Bug: Should fail here\\n\\n  // Test 13: URL with fragment (should ignore fragment)\\n  assert.strictEqual(candidate('http://example.com/path#fragment'), 'http://example.com');\\n\\n  // Test 14: URL with fragment and query\\n  assert.strictEqual(candidate('http://example.com/path?query=1#fragment'), 'http://example.com');\\n\\n  // Test 15: URL with only host (no protocol or path)\\n  assert.strictEqual(candidate('example.com'), '');\\n\\n  // Test 16: URL with port and no protocol (invalid, but should return empty)\\n  assert.strictEqual(candidate('example.com:8080'), '');\\n\\n  // Test 17: URL with '://' in path but no protocol (origin-form)\\n  assert.strictEqual(candidate('example.com://path'), '');\\n\\n  // Test 18: URL with trailing slash (absolute)\\n  assert.strictEqual(candidate('http://example.com/'), 'http://example.com');\\n\\n  // Test 19: URL with trailing slash and query (absolute)\\n  assert.strictEqual(candidate('http://example.com/?query=1'), 'http://example.com');\\n\\n  // Test 20: URL with trailing slash and fragment (absolute)\\n  assert.strictEqual(candidate('http://example.com/#fragment'), 'http://example.com');\\n\\n  // Note: Tests 6, 7, and 12 are expected to fail with the given implementation.\\n}\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 19654469800,
+    "load_duration": 3611000,
+    "prompt_eval_count": 984,
+    "prompt_eval_cached_count": 589,
+    "prompt_eval_duration": 307308000,
+    "eval_count": 955,
+    "eval_duration": 19312073000
+  },
+  "finished": "2026-12-01T17:27:36.454827+00:00"
+}

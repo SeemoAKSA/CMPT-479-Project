@@ -1,0 +1,24 @@
+{
+  "request_id": "R00054",
+  "started": "2026-12-01T16:15:56.636250+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:16:41.2795159Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) { \\n  // Test 1: absolute URL with protocol and host, no slash after host? Actually spec says absolute URLs have a slash after the host. So http://example.com/path -> http://example.com\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  \\n  // Test 2: absolute URL with no path (just host and slash implied? Actually absolute URL must have slash after host. So http://example.com -> http://example.com\\n  assert.strictEqual(candidate('http://example.com'), 'http://example.com');\\n  \\n  // Test 3: absolute URL with path starting after slash, query present\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), 'http://example.com');\\n  \\n  // Test 4: origin-form path beginning with / (i.e., relative URL with leading slash) should return empty string\\n  assert.strictEqual(candidate('/path'), '');\\n  \\n  // Test 5: origin-form path beginning with / and containing :// in query or path should not be treated as absolute\\n  assert.strictEqual(candidate('/path?query=http://bad'), '');\\n  \\n  // Test 6: origin-form path beginning with / and no query\\n  assert.strictEqual(candidate('/'), '');\\n  \\n  // Test 7: absolute URL with https\\n  assert.strictEqual(candidate('https://example.com/foo'), 'https://example.com');\\n  \\n  // Test 8: absolute URL with port\\n  assert.strictEqual(candidate('http://example.com:80/path'), 'http://example.com:80');\\n  \\n  // Test 9: absolute URL with no trailing slash? Already covered by slash after host; spec says absolute URLs have a slash after the host. So http://example.com/ is valid; http://example.com (no slash) might be considered absolute? The spec says \\\"Absolute URLs in this task have a slash after the host.\\\" So we assume the URL string includes a slash after host. We'll test with slash.\\n  // Already covered by test 1 and 2.\\n  \\n  // Test 10: empty string input\\n  assert.strictEqual(candidate(''), '');\\n  \\n  // Test 11: URL without protocol (relative) should return empty\\n  assert.strictEqual(candidate('path'), '');\\n  \\n  // Test 12: URL like 'http://example.com' (no slash after host? Actually 'http://example.com' has no slash after host; but spec says absolute URLs have a slash after the host. However many absolute URLs don't include trailing slash. The spec says \\\"Absolute URLs in this task have a slash after the host.\\\" This could mean that in the inputs we consider, absolute URLs always include a slash after the host (i.e., the URL string contains '/' after the host). We'll test with slash after host as per typical absolute URL format.\\n  // We'll test 'http://example.com/' -> should return 'http://example.com'\\n  assert.strictEqual(candidate('http://example.com/'), 'http://example.com');\\n};\",\n  \"explanation\": \"Tests cover absolute URLs with protocol://host/path, origin-form paths starting with / (return empty), queries containing :// (should not make origin-form absolute), empty input, relative URLs, and port inclusion. The buggy implementation fails on origin-form URLs (e.g., '/path' returns non-empty due to incorrect search calculation).\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 42601079300,
+    "load_duration": 5771100,
+    "prompt_eval_count": 463,
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_duration": 45688000,
+    "eval_count": 842,
+    "eval_duration": 42492690000
+  },
+  "finished": "2026-12-01T16:16:41.294719+00:00",
+  "attempt_count": 1
+}

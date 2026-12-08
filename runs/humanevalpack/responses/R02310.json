@@ -1,0 +1,8 @@
+{
+  "request_id": "R02310",
+  "started": "2026-12-01T15:05:51.612286+00:00",
+  "status": "error",
+  "error": "HTTP Error 500: Internal Server Error",
+  "finished": "2026-12-01T15:06:38.965032+00:00",
+  "attempt_count": 2
+}

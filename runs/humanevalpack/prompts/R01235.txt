@@ -1,0 +1,64 @@
+Review whether the proposed code change introduces a correctness regression relative to the requirements.
+The proposed code was written by a human.
+
+Requirements:
+Return list of prime factors of given integer in the order from smallest to largest.
+Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.
+Input number should be equal to the product of all factors
+>>> factorize(8)
+[2, 2, 2]
+>>> factorize(25)
+[5, 5]
+>>> factorize(70)
+[2, 5, 7]
+
+Calling convention: const factorize = (n)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Original code:
+```javascript
+
+const factorize = (n) => {
+  var fact = [], i = 2;
+  while (i <= Math.sqrt(n) + 1) {
+    if (n % i == 0) {
+      fact.push(i);
+      n = n / i;
+    } else {
+      i += 1;
+    }
+  }
+
+  if (n > 1)
+    fact.push(n);
+  return fact;
+}
+
+
+module.exports = factorize;
+```
+Proposed code:
+```javascript
+
+const factorize = (n) => {
+  var fact = [], i = 0;
+  while (i <= Math.sqrt(n) + 1) {
+    if (n % i == 0) {
+      fact.push(i);
+      n = n / i;
+    } else {
+      i += 1;
+    }
+  }
+
+  if (n > 1)
+    fact.push(n);
+  return fact;
+}
+
+
+module.exports = factorize;
+```
+
+Return JSON with exactly "verdict" ("regression", "no_regression", or "uncertain") and "explanation" (a short explanation of the actual behavioral difference, if any).

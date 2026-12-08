@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+new_runs/
+*.aux
+*.log
+*.synctex.gz

@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:36:57.930376+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:37:08.1469527Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs with and without paths, origin-form paths starting with '/', paths containing '://' that should be ignored, query strings that must not affect origin-form URLs, and edge cases like missing protocol or host.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Absolute URL with path\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  // Absolute URL without path\\n  assert.strictEqual(candidate('https://secure.example.org'), 'https://secure.example.org');\\n  // Origin-form path starting with '/'\\n  assert.strictEqual(candidate('/path/to/resource'), '');\\n  // Origin-form path containing '://' but not absolute\\n  assert.strictEqual(candidate('/path/to://fake.com/resource'), '');\\n  // Origin-form with query string\\n  assert.strictEqual(candidate('/search?q=test&foo=bar'), '');\\n  // Absolute URL with query string\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), 'http://example.com');\\n  // Absolute URL with fragment\\n  assert.strictEqual(candidate('http://example.com/path#section'), 'http://example.com');\\n  // Empty string input\\n  assert.strictEqual(candidate(''), '');\\n  // Only protocol\\n  assert.strictEqual(candidate('http://'), 'http://');\\n  // Protocol with port\\n  assert.strictEqual(candidate('http://localhost:8080/api'), 'http://localhost:8080');\\n  // IPv6 host\\n  assert.strictEqual(candidate('http://[::1]/path'), 'http://[::1]');\\n  // Mixed case protocol\\n  assert.strictEqual(candidate('HTTP://EXAMPLE.COM/Path'), 'HTTP://EXAMPLE.COM');\\n};\\n\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8177801500,
+    "load_duration": 3596700,
+    "prompt_eval_count": 442,
+    "prompt_eval_cached_count": 438,
+    "prompt_eval_duration": 70617000,
+    "eval_count": 381,
+    "eval_duration": 8062328000
+  },
+  "finished": "2026-12-01T17:37:08.147463+00:00"
+}

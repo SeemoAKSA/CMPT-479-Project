@@ -1,0 +1,42 @@
+Review whether the proposed code change introduces a correctness regression relative to the requirements.
+The proposed code was written by a human.
+
+Requirements:
+Given an HTTP Host header string, return the hostname with a trailing port removed. Preserve brackets and all colons inside a bracketed IPv6 address, for example [::1]:3000 becomes [::1]. Return undefined for an absent or empty header. Inputs are valid Host strings or null/undefined. Proxy-header selection is outside this extracted function.
+
+Calling convention: candidate(host)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Original code:
+```javascript
+function hostName(host) {
+  if (!host) return;
+  var offset = host[0] === '['
+    ? host.indexOf(']') + 1
+    : 0;
+  var index = host.indexOf(':', offset);
+  return ~index
+    ? host.substring(0, index)
+    : host;
+}
+module.exports = hostName;
+```
+Proposed code:
+```javascript
+
+  function hostName(host) {
+    if (!host) return;
+    var offset = host[0] === '['
+      ? host.indexOf(']') + 1
+      : 0;
+    var index = host.indexOf(':', offset);
+    return ~index
+      ? host.substring(0, index)
+      : host;
+  }
+  module.exports = hostName;
+
+```
+
+Return JSON with exactly "verdict" ("regression", "no_regression", or "uncertain") and "explanation" (a short explanation of the actual behavioral difference, if any).

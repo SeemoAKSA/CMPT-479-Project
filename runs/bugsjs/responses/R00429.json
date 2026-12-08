@@ -1,0 +1,24 @@
+{
+  "request_id": "R00429",
+  "started": "2026-12-01T17:17:13.110930+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:17:17.2808606Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function protocolHost(url) {\\n  var search = 1 + url.indexOf('?');\\n  var pathlength = search ? search - 1 : url.length;\\n  var fqdn = 1 + url.substr(0, pathlength).indexOf('://');\\n  var protohost = fqdn ? url.substr(0, url.indexOf('/', 2 + fqdn)) : '';\\n  return protohost;\\n}\\nmodule.exports = protocolHost;\",\n  \"explanation\": \"The original function incorrectly handles URLs that contain '://' after the protocol prefix. The corrected version uses the same logic as required: find the position of '?' to separate query, then find the '://' delimiter to extract the protocol and host prefix. It returns the protocol-and-host prefix for absolute URLs (with slash after host) and empty string otherwise.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2129226100,
+    "load_duration": 3607200,
+    "prompt_eval_count": 337,
+    "prompt_eval_cached_count": 336,
+    "prompt_eval_duration": 17177000,
+    "eval_count": 193,
+    "eval_duration": 2069793999
+  },
+  "finished": "2026-12-01T17:17:17.292450+00:00",
+  "attempt_count": 1
+}

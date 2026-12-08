@@ -1,0 +1,21 @@
+Repair the supplied JavaScript implementation so it satisfies the requirements. Preserve all other required behavior.
+
+
+Requirements:
+Given a path string, return true for a path beginning with /, a Windows drive path such as c:\folder or c:/folder, or a path beginning with two backslashes. Return undefined for other paths, matching this utility API. No filesystem access is needed.
+
+Calling convention: candidate(path)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Code to repair:
+```javascript
+exports.isAbsolute = function(path){
+  if ('/' === path[0]) return true;
+  if (':' === path[1] && '\\' === path[2]) return true;
+  if ('\\\\' === path.substring(0, 2)) return true; // Microsoft Azure absolute path
+};
+module.exports = exports.isAbsolute;
+```
+
+Return JSON with exactly "code" (the complete corrected source, including module.exports, as a JSON string) and "explanation" (a short explanation). Do not include tests or external dependencies.

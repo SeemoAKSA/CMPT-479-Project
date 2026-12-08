@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:28:14.686589+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:8b",
+    "created_at": "2026-12-01T17:28:28.6335877Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs with/without paths, origin-form URLs (with and without query), edge cases (empty string, malformed URLs), and ensures query strings don't affect origin-form detection. The implementation fails on origin-form URLs with :// in the path (e.g., '//example.com') and doesn't handle edge cases like 'http://' or '://example.com' correctly.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Absolute URLs with paths\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  assert.strictEqual(candidate('https://sub.example.com:8080/api'), 'https://sub.example.com:8080');\\n  assert.strictEqual(candidate('ftp://files.example.org/data'), 'ftp://files.example.org');\\n\\n  // Absolute URLs without paths (should return full prefix)\\n  assert.strictEqual(candidate('http://example.com'), 'http://example.com');\\n  assert.strictEqual(candidate('https://localhost:3000'), 'https://localhost:3000');\\n\\n  // Origin-form URLs (no prefix)\\n  assert.strictEqual(candidate('/path/to/resource'), '');\\n  assert.strictEqual(candidate('/search?q=test'), '');\\n  assert.strictEqual(candidate('//example.com/path'), '');  // Should fail current impl\\n\\n  // Edge cases\\n  assert.strictEqual(candidate(''), '');\\n  assert.strictEqual(candidate('http://'), '');  // Should fail current impl\\n  assert.strictEqual(candidate('://example.com'), '');  // Should fail current impl\\n  assert.strictEqual(candidate('http://example.com?query=1'), 'http://example.com');\\n\\n  // Query strings shouldn't affect absolute URLs\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), 'http://example.com');\\n  assert.strictEqual(candidate('/path?query=1'), '');\\n\\n  // Port numbers\\n  assert.strictEqual(candidate('http://example.com:8080/path'), 'http://example.com:8080');\\n  assert.strictEqual(candidate('http://example.com:80'), 'http://example.com:80');\\n\\n  // Non-standard protocols\\n  assert.strictEqual(candidate('ws://socket.example.com'), 'ws://socket.example.com');\\n  assert.strictEqual(candidate('file:///local/path'), 'file://');  // Should fail current impl\\n};\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 11910767100,
+    "load_duration": 3607100,
+    "prompt_eval_count": 975,
+    "prompt_eval_cached_count": 974,
+    "prompt_eval_duration": 38408000,
+    "eval_count": 584,
+    "eval_duration": 11816751000
+  },
+  "finished": "2026-12-01T17:28:28.634098+00:00"
+}

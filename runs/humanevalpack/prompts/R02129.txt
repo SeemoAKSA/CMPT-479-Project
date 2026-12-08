@@ -1,0 +1,49 @@
+Write a small executable test suite for the supplied JavaScript function, based on its requirements. The supplied implementation may contain a correctness bug. Your tests should accept a correct implementation and expose incorrect behavior.
+
+
+Requirements:
+"Given an array representing a branch of a tree that has non-negative integer nodes
+your task is to pluck one of the nodes and return it.
+The plucked node should be the node with the smallest even value.
+If multiple nodes with the same smallest even value are found return the node that has smallest index.
+The plucked node should be returned in a list, [ smalest_value, its index ],
+If there are no even values or the given array is empty, return [].
+Example 1:
+Input: [4,2,3]
+Output: [2, 1]
+Explanation: 2 has the smallest even value, and 2 has the smallest index.
+Example 2:
+Input: [1,2,3]
+Output: [2, 1]
+Explanation: 2 has the smallest even value, and 2 has the smallest index.
+Example 3:
+Input: []
+Output: []
+Example 4:
+Input: [5, 0, 3, 0, 4, 2]
+Output: [0, 1]
+Explanation: 0 is the smallest value, but  there are two zeros,
+so we will choose the first zero, which has the smallest index.
+Constraints:
+* 1 <= nodes.length <= 10000
+* 0 <= node.value
+
+Calling convention: const pluck = (arr)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Implementation to test:
+```javascript
+
+const pluck = (arr) => {
+  if (arr.length == 0) return [];
+  var evens = arr.filter(x => x % 2 == 0);
+  if (evens.length == 0) return [];
+  return [arr.indexOf(Math.min(...evens)), Math.min(...evens)];
+}
+
+
+module.exports = pluck;
+```
+
+Return JSON with exactly "code" and "explanation". The code must export a synchronous function: module.exports = function(candidate, assert) { /* tests */ }; Call candidate with its actual function arguments. Use 1 to 12 assertions from assert.ok, assert.strictEqual, or assert.deepStrictEqual. Example for an array-accepting function: assert.deepStrictEqual(candidate([1, 2]), [1, 2]); Use only valid inputs described in the requirements. Use literal expected answers; do not compute them by duplicating the implementation. Do not reassign candidate or assert, access files, use require, use timers, or change global state. The test runner supplies candidate and assert. The explanation must be a short string.

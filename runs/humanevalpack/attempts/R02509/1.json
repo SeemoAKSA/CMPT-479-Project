@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T15:37:15.504035+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T15:37:22.5623261Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests verify the Brazilian factorial definition for n=1 to 5, edge case n=1, and ensure the function throws on non-positive integers.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  assert.strictEqual(typeof candidate, 'function');\\n  assert.strictEqual(candidate(1), 1);\\n  assert.strictEqual(candidate(2), 3);\\n  assert.strictEqual(candidate(3), 12);\\n  assert.strictEqual(candidate(4), 288);\\n  assert.strictEqual(candidate(5), 34560);\\n  assert.throws(() => candidate(0), /Error/);\\n  assert.throws(() => candidate(-1), /Error/);\\n  assert.throws(() => candidate(10), /Error/);\\n  assert.throws(() => candidate('a'), /Error/);\\n  assert.throws(() => candidate(null), /Error/);\\n  assert.throws(() => candidate(undefined), /Error/);\\n};\\n\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5049909000,
+    "load_duration": 3564600,
+    "prompt_eval_count": 446,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 299543000,
+    "eval_count": 223,
+    "eval_duration": 4725450000
+  },
+  "finished": "2026-12-01T15:37:22.562841+00:00"
+}

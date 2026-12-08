@@ -1,0 +1,139 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 11,
+      "failures": 7,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "tri(4) should be [1, 3, 2, 3, 3]"
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "tri(5) should be [1, 3, 2, 8, 3, 11]"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "tri(6) should be [1, 3, 2, 8, 3, 11, 4]"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "tri(3) recurrence should hold"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "tri(7) should be [1, 3, 2, 8, 3, 11, 4, 14]"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "tri(8) should be [1, 3, 2, 8, 3, 11, 4, 14, 5]"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "tri(9) should be [1, 3, 2, 8, 3, 11, 4, 14, 5, 17]"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 11,
+      "failures": 8,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "tri(4) should be [1, 3, 2, 3, 3]"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "tri(3) should be [1, 3, 2, 8]"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "tri(5) should be [1, 3, 2, 8, 3, 11]"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "tri(6) should be [1, 3, 2, 8, 3, 11, 4]"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "tri(3) recurrence should hold"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "tri(7) should be [1, 3, 2, 8, 3, 11, 4, 14]"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "tri(8) should be [1, 3, 2, 8, 3, 11, 4, 14, 5]"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "tri(9) should be [1, 3, 2, 8, 3, 11, 4, 14, 5, 17]"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01777",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:31:02.229510+00:00"
+}

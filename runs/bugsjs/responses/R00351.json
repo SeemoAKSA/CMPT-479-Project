@@ -1,0 +1,24 @@
+{
+  "request_id": "R00351",
+  "started": "2026-12-01T17:06:14.359008+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:06:20.7557102Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return;\\n  // Split on ':' but preserve brackets for IPv6 addresses.\\n  // IPv6 addresses are enclosed in brackets, e.g., [::1]:3000.\\n  // We must not split inside the brackets.\\n  // Strategy: Find the first ':' that is not inside brackets.\\n  let i = 0;\\n  let bracketDepth = 0;\\n  const len = host.length;\\n  while (i < len) {\\n    if (host[i] === '[') {\\n      bracketDepth++;\\n    } else if (host[i] === ']') {\\n      bracketDepth--;\\n    } else if (host[i] === ':' && bracketDepth === 0) {\\n      break;\\n    }\\n    i++;\\n  }\\n  // If we found a colon outside brackets, split there.\\n  if (i < len && host[i] === ':') {\\n    // Return the part up to that colon, which may include brackets.\\n    return host.slice(0, i + 1);\\n  } else {\\n    // No colon outside brackets, return the whole host.\\n    return host;\\n  }\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The function now correctly handles IPv6 addresses with brackets. It scans the host string character by character, tracking bracket depth to avoid splitting colons inside brackets. When it finds a colon outside brackets, it returns the substring up to and including that colon, preserving brackets. If no such colon exists (e.g., a simple hostname or an IPv6 address without a port), it returns the whole host. This satisfies the requirement to remove a trailing port while preserving brackets and colons inside bracketed IPv6 addresses.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4360680700,
+    "load_duration": 3084400,
+    "prompt_eval_count": 248,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 108568000,
+    "eval_count": 401,
+    "eval_duration": 4228322000
+  },
+  "finished": "2026-12-01T17:06:20.768496+00:00",
+  "attempt_count": 1
+}

@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T11:07:16.326721+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:3b",
+    "created_at": "2026-12-01T11:07:19.0204941Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The proposed code change is identical to the original code. No functional differences exist between the two implementations.\",\n  \"verdict\": \"no_regression\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 664098300,
+    "load_duration": 3563300,
+    "prompt_eval_count": 960,
+    "prompt_eval_cached_count": 569,
+    "prompt_eval_duration": 166770000,
+    "eval_count": 39,
+    "eval_duration": 458339000
+  },
+  "finished": "2026-12-01T11:07:19.020494+00:00"
+}

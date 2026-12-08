@@ -1,0 +1,24 @@
+{
+  "request_id": "R00220",
+  "started": "2026-12-01T16:51:41.191621+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:4b",
+    "created_at": "2026-12-01T16:51:45.209111Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original code fails to handle IPv6 addresses enclosed in brackets (e.g., [::1]:3000) because it splits on the first colon, which is inside the bracketed address. The fix uses a regular expression to split only on the colon immediately following the closing bracket ']', correctly isolating the hostname while preserving the IPv6 format.\",\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  return host.split(/\\\\]:/)[0];\\n}\\nmodule.exports = hostName;\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1997649200,
+    "load_duration": 4633200,
+    "prompt_eval_count": 236,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 176020000,
+    "eval_count": 126,
+    "eval_duration": 1794938000
+  },
+  "finished": "2026-12-01T16:51:45.221899+00:00",
+  "attempt_count": 1
+}

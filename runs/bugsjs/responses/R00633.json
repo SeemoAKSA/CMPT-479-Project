@@ -1,0 +1,24 @@
+{
+  "request_id": "R00633",
+  "started": "2026-12-01T17:47:33.645821+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:47:44.5623695Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original implementation fails to handle origin-form URLs (paths starting with '/') that contain '://' in the path, incorrectly treating them as absolute. It also mishandles cases where the query string index is -1 (no '?') by incorrectly calculating pathlength. The fix: 1) Detect absolute URLs by checking for '://' after the initial '/' in the path part (excluding origin-form paths starting with '/'). 2) Properly handle missing query strings. 3) Ensure the prefix extraction stops at the first '/' after the host.\",\n  \"code\": \"function protocolHost(url) {\\n  // Handle empty or null input\\n  if (!url || typeof url !== 'string') {\\n    return '';\\n  }\\n\\n  // Check if it's an origin-form URL (starts with /)\\n  // Origin-form URLs should never be treated as absolute, even if they contain ://\\n  if (url.startsWith('/')) {\\n    return '';\\n  }\\n\\n  // Find the start of the path (after the host)\\n  // Absolute URLs have format: protocol://host/path\\n  // We look for the first '/' after '://'\\n  const protocolEndIndex = url.indexOf('://');\\n  if (protocolEndIndex === -1) {\\n    // No protocol found, not an absolute URL\\n    return '';\\n  }\\n\\n  // Find the first '/' after the protocol (after '://')\\n  const pathStartIndex = url.indexOf('/', protocolEndIndex + 3);\\n  if (pathStartIndex === -1) {\\n    // No path found, return protocol+host only\\n    return url.substring(0, protocolEndIndex + 3);\\n  }\\n\\n  // Return protocol+host (up to but not including the path)\\n  return url.substring(0, pathStartIndex);\\n}\\n\\nmodule.exports = protocolHost;\\n\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8871052000,
+    "load_duration": 4096000,
+    "prompt_eval_count": 303,
+    "prompt_eval_cached_count": 299,
+    "prompt_eval_duration": 68555000,
+    "eval_count": 415,
+    "eval_duration": 8755996000
+  },
+  "finished": "2026-12-01T17:47:44.575620+00:00",
+  "attempt_count": 1
+}

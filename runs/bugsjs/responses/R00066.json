@@ -1,0 +1,24 @@
+{
+  "request_id": "R00066",
+  "started": "2026-12-01T16:24:26.829244+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:24:51.255596Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  if (typeof host !== 'string') return undefined;\\n  if (host.length === 0) return undefined;\\n  \\n  // Check if the host starts with '[' indicating an IPv6 address in brackets\\n  if (host.startsWith('[')) {\\n    // Find the matching closing bracket\\n    let bracketEnd = host.indexOf(']');\\n    if (bracketEnd === -1) return undefined; // malformed, but input is valid per spec\\n    \\n    // Extract the IPv6 part inside brackets\\n    const ipv6Part = host.substring(0, bracketEnd + 1);\\n    \\n    // Check if there is a colon after the bracket indicating a port\\n    if (bracketEnd + 1 < host.length && host[bracketEnd + 1] === ':') {\\n      // Skip the port part (everything after the colon after ']')\\n      // We only want the bracketed IPv6 part\\n      return ipv6Part;\\n    } else {\\n      // No port, return the bracketed IPv6 part\\n      return ipv6Part;\\n    }\\n  } else {\\n    // No brackets: simple hostname or IPv4 with optional port\\n    // Split on ':' but only the first colon that is not inside brackets (not applicable here)\\n    // Simple case: find first ':' and return substring before it\\n    const colonIndex = host.indexOf(':');\\n    if (colonIndex === -1) {\\n      return host; // no port\\n    } else {\\n      // Return substring before the first colon\\n      return host.substring(0, colonIndex);\\n    }\\n  }\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The original code incorrectly returned the substring before the first colon, which fails for bracketed IPv6 addresses like '[::1]:3000' (should return '[::1]'). The corrected function handles bracketed IPv6 addresses by locating the closing ']', extracting the bracketed part, and ignoring any port after a colon following the bracket. For non-bracketed hosts (e.g., 'example.com:80'), it returns the part before the first colon. It also properly returns undefined for null, undefined, or empty strings, and handles valid Host strings per spec.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 22392774100,
+    "load_duration": 5732300,
+    "prompt_eval_count": 249,
+    "prompt_eval_cached_count": 248,
+    "prompt_eval_duration": 65577000,
+    "eval_count": 531,
+    "eval_duration": 22267941000
+  },
+  "finished": "2026-12-01T16:24:51.269737+00:00",
+  "attempt_count": 1
+}

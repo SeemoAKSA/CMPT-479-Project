@@ -1,0 +1,149 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 12,
+      "failures": 8,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Brazilian factorial of 5 is 5! * 4! * 3! * 2! * 1! = 120 * 24 * 6 * 2 * 1 = 1920"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Brazilian factorial of 6 is 6! * 5! * 4! * 3! * 2! * 1! = 720 * 120 * 24 * 6 * 2 * 1 = 161280"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Brazilian factorial of 7 is 7! * 6! * 5! * 4! * 3! * 2! * 1! = 5040 * 720 * 120 * 24 * 6 * 2 * 1 = 14534400"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "Brazilian factorial of 8 is 8! * 7! * ... = 14534400 * 40320 = 586865792000"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "Brazilian factorial of 9 is 9! * 8! * ... = 586865792000 * 362880 = 212923065043200000"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "Brazilian factorial of 10 is 10! * 9! * ... = 212923065043200000 * 362880 = 77297429447248640000000"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "Brazilian factorial of 11 is 11! * 10! * ... = 77297429447248640000000 * 39916800 = 3084693466469934160000000000000"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "Brazilian factorial of 12 is 12! * 11! * ... = 3084693466469934160000000000000 * 479001600 = 1477567656937760000000000000000000000"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 12,
+      "failures": 11,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "Brazilian factorial of 2 is 2! * 1! = 2"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "Brazilian factorial of 3 is 3! * 2! * 1! = 6 * 2 * 1 = 12"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "Brazilian factorial of 4 is 4! * 3! * 2! * 1! = 24 * 6 * 2 * 1 = 288"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Brazilian factorial of 5 is 5! * 4! * 3! * 2! * 1! = 120 * 24 * 6 * 2 * 1 = 1920"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Brazilian factorial of 6 is 6! * 5! * 4! * 3! * 2! * 1! = 720 * 120 * 24 * 6 * 2 * 1 = 161280"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Brazilian factorial of 7 is 7! * 6! * 5! * 4! * 3! * 2! * 1! = 5040 * 720 * 120 * 24 * 6 * 2 * 1 = 14534400"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "Brazilian factorial of 8 is 8! * 7! * ... = 14534400 * 40320 = 586865792000"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "Brazilian factorial of 9 is 9! * 8! * ... = 586865792000 * 362880 = 212923065043200000"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "Brazilian factorial of 10 is 10! * 9! * ... = 212923065043200000 * 362880 = 77297429447248640000000"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "Brazilian factorial of 11 is 11! * 10! * ... = 77297429447248640000000 * 39916800 = 3084693466469934160000000000000"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "Brazilian factorial of 12 is 12! * 11! * ... = 3084693466469934160000000000000 * 479001600 = 1477567656937760000000000000000000000"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01001",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:29:02.011310+00:00"
+}

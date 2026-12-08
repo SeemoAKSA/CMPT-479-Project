@@ -1,0 +1,41 @@
+Repair the supplied JavaScript implementation so it satisfies the requirements. Preserve all other required behavior.
+
+
+Requirements:
+Return true if a given number is prime, and false otherwise.
+>>> isPrime(6)
+false
+>>> isPrime(101)
+true
+>>> isPrime(11)
+true
+>>> isPrime(13441)
+true
+>>> isPrime(61)
+true
+>>> isPrime(4)
+false
+>>> isPrime(1)
+false
+
+Calling convention: const isPrime = (n)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Code to repair:
+```javascript
+
+const isPrime = (n) => {
+  if (n < 1)
+    return false;
+  for (let k = 1; k < n - 1; k++)
+    if (n % k == 0)
+      return false;
+  return true;
+}
+
+
+module.exports = isPrime;
+```
+
+Return JSON with exactly "code" (the complete corrected source, including module.exports, as a JSON string) and "explanation" (a short explanation). Do not include tests or external dependencies.

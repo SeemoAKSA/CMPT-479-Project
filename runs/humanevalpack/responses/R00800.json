@@ -1,0 +1,24 @@
+{
+  "request_id": "R00800",
+  "started": "2026-12-01T11:24:55.685143+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:3b",
+    "created_at": "2026-12-01T11:24:58.3760887Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The proposed code introduces a **correctness regression** relative to the requirements.\",\n  \"verdict\": \"regression\"\n  }"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 648119700,
+    "load_duration": 3706500,
+    "prompt_eval_count": 1176,
+    "prompt_eval_cached_count": 570,
+    "prompt_eval_duration": 225916000,
+    "eval_count": 34,
+    "eval_duration": 394431000
+  },
+  "finished": "2026-12-01T11:24:58.388929+00:00",
+  "attempt_count": 1
+}

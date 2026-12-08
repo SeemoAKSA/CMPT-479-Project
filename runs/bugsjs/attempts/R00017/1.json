@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:01:56.069550+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:02:20.1478156Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  if (typeof host !== 'string' || host.trim() === '') return undefined;\\n  // Handle IPv6 addresses in brackets, possibly with port\\n  // Pattern: [IPv6]:port or [IPv6] (no port) or IPv4:port or IPv4\\n  // We need to remove trailing port if present after ']:', or after ':' if not bracketed\\n  // But preserve brackets and colons inside brackets\\n  // Simple approach: find first ']:', if exists, take substring before ']:', else take before last ':' if not inside brackets?\\n  // Better: parse correctly\\n  // Look for ']:' pattern\\n  let bracketEnd = host.indexOf(']');\\n  let colonAfterBracket = host.indexOf(':', bracketEnd);\\n  if (bracketEnd !== -1 && colonAfterBracket !== -1 && colonAfterBracket > bracketEnd) {\\n    // Format: [IPv6]:port\\n    // Return [IPv6] (i.e., up to ']')\\n    return host.substring(0, bracketEnd + 1);\\n  }\\n  // Otherwise, if there is a ':' not inside brackets, remove port\\n  // Find last ':' that is not inside brackets\\n  // Simple: if no ']:' pattern, then split on ':' and take first part\\n  // But careful: IPv6 without brackets cannot appear with port? Host string is valid, so IPv6 always bracketed if present.\\n  // So only IPv4 may have port without brackets.\\n  // So fallback: split on ':' and take first part\\n  return host.split(':')[0];\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The original code incorrectly splits on ':' and takes the first part, which fails for bracketed IPv6 with port (e.g., '[::1]:3000' should return '[::1]', not '[::'). The corrected function checks for the pattern ']:' (bracketed IPv6 followed by port) and returns the substring up to and including the closing bracket. Otherwise, it falls back to splitting on ':' and taking the first part (suitable for IPv4 or bracketed IPv6 without port). It also returns undefined for null, undefined, or empty/whitespace-only strings, matching the requirement.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 22048612000,
+    "load_duration": 5183500,
+    "prompt_eval_count": 248,
+    "prompt_eval_cached_count": 25,
+    "prompt_eval_duration": 214968000,
+    "eval_count": 527,
+    "eval_duration": 21790820000
+  },
+  "finished": "2026-12-01T16:02:20.148335+00:00"
+}

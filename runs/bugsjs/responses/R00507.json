@@ -1,0 +1,24 @@
+{
+  "request_id": "R00507",
+  "started": "2026-12-01T17:27:36.468678+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:8b",
+    "created_at": "2026-12-01T17:27:49.4760227Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs with/without paths, origin-form URLs (with and without query), edge cases like empty string, and protocol-only URLs. The implementation fails on origin-form URLs with '://' in path (e.g., '//example.com') and doesn't handle query strings correctly for absolute URLs.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: Basic absolute URL with path\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n\\n  // Test 2: Absolute URL without path\\n  assert.strictEqual(candidate('https://example.com'), 'https://example.com');\\n\\n  // Test 3: Origin-form URL (should return empty string)\\n  assert.strictEqual(candidate('/path/to/resource'), '');\\n\\n  // Test 4: Origin-form URL with query (should return empty string)\\n  assert.strictEqual(candidate('/path?query=1'), '');\\n\\n  // Test 5: Absolute URL with query (should ignore query)\\n  assert.strictEqual(candidate('http://example.com/path?query=1'), 'http://example.com');\\n\\n  // Test 6: Protocol-only URL (should return empty string)\\n  assert.strictEqual(candidate('http://'), '');\\n\\n  // Test 7: Edge case: URL with '://' in path (should fail current impl)\\n  assert.strictEqual(candidate('http://example.com//path'), 'http://example.com');\\n\\n  // Test 8: Empty string input\\n  assert.strictEqual(candidate(''), '');\\n\\n  // Test 9: Origin-form URL with '://' in path (should fail current impl)\\n  assert.strictEqual(candidate('//example.com/path'), '');\\n\\n  // Test 10: HTTPS absolute URL\\n  assert.strictEqual(candidate('https://secure.example.com:8080'), 'https://secure.example.com:8080');\\n\\n  // Test 11: Absolute URL with port\\n  assert.strictEqual(candidate('http://example.com:3000/path'), 'http://example.com:3000');\\n\\n  // Test 12: Origin-form URL with port (should return empty string)\\n  assert.strictEqual(candidate('/:3000/path'), '');\\n}\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 10965352300,
+    "load_duration": 3560900,
+    "prompt_eval_count": 984,
+    "prompt_eval_cached_count": 983,
+    "prompt_eval_duration": 39635000,
+    "eval_count": 540,
+    "eval_duration": 10915498000
+  },
+  "finished": "2026-12-01T17:27:49.489303+00:00",
+  "attempt_count": 1
+}

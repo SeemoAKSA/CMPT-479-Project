@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T16:52:05.467820+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:4b",
+    "created_at": "2026-12-01T16:52:10.5599642Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original implementation incorrectly calculates the search index by adding 1 to the result of indexOf, which can produce an invalid index if the query string is missing. It also fails to handle the case where the URL is empty or contains only a scheme without a host. The corrected version uses standard string methods to find the query separator, calculates the path length correctly, and handles edge cases like missing slashes or empty strings.\",\n  \"code\": \"function protocolHost(url) {\\n  var search = url.indexOf('?');\\n  var pathlength = search === -1 ? url.length : search;\\n  var fqdn = url.substr(0, pathlength).indexOf('://');\\n  if (fqdn === -1) {\\n    return '';\\n  }\\n  var protohost = url.substr(0, url.indexOf('/', 2 + fqdn));\\n  return protohost;\\n}\\nmodule.exports = protocolHost;\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3063434400,
+    "load_duration": 4084600,
+    "prompt_eval_count": 303,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 223758000,
+    "eval_count": 205,
+    "eval_duration": 2813621000
+  },
+  "finished": "2026-12-01T16:52:10.560476+00:00"
+}

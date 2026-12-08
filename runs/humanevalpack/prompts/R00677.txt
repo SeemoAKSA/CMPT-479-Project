@@ -1,0 +1,34 @@
+Write a small executable test suite for the supplied JavaScript function, based on its requirements. The supplied implementation may contain a correctness bug. Your tests should accept a correct implementation and expose incorrect behavior.
+
+
+Requirements:
+Check if two words have the same characters.
+>>> sameChars('eabcdzzzz', 'dddzzzzzzzddeddabc')
+true
+>>> sameChars('abcd', 'dddddddabc')
+true
+>>> sameChars('dddddddabc', 'abcd')
+true
+>>> sameChars('eabcd', 'dddddddabc')
+false
+>>> sameChars('abcd', 'dddddddabce')
+false
+>>> sameChars('eabcdzzzz', 'dddzzzzzzzddddabc')
+false
+
+Calling convention: const sameChars = (s0, s1)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Implementation to test:
+```javascript
+
+const sameChars = (s0, s1) => {
+  return JSON.stringify([...new Set(s0)]) === JSON.stringify([...new Set(s1)]);
+}
+
+
+module.exports = sameChars;
+```
+
+Return JSON with exactly "code" and "explanation". The code must export a synchronous function: module.exports = function(candidate, assert) { /* tests */ }; Call candidate with its actual function arguments. Use 1 to 12 assertions from assert.ok, assert.strictEqual, or assert.deepStrictEqual. Example for an array-accepting function: assert.deepStrictEqual(candidate([1, 2]), [1, 2]); Use only valid inputs described in the requirements. Use literal expected answers; do not compute them by duplicating the implementation. Do not reassign candidate or assert, access files, use require, use timers, or change global state. The test runner supplies candidate and assert. The explanation must be a short string.

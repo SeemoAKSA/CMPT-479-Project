@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T11:24:58.390442+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:3b",
+    "created_at": "2026-12-01T11:25:05.8703246Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"explanation\": \"The test suite verifies the correctness of the `maxFill` function by comparing its output against expected results for given inputs. The test exposes a bug in the implementation where it doesn't account for wells that require multiple passes to empty completely when the bucket capacity is larger than the water in a single well. The test cases include edge cases like empty wells and varying bucket capacities.\",\n\n\"code\": \"const assert = require('assert');\\nmodule.exports = function(candidate) {\\n  // Test Case 1: Basic example with capacity 1\\n  assert.strictEqual(candidate([[0,0,1,0], [0,1,0,0], [1,1,1,1]], 1), 6);\\n\\n  // Test Case 2: Example with capacity 2\\n  assert.strictEqual(candidate([[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]], 2), 5);\\n\\n  // Test Case 3: All wells empty\\n  assert.strictEqual(candidate([[0,0,0], [0,0,0]], 5), 0);\\n\\n  // Test Case 4: Single well with capacity larger than water\\n  assert.strictEqual(candidate([[0, 1, 1, 1]], 2), 2);\\n\\n  // Test Case 5: Single well with capacity equal to water\\n  assert.strictEqual(candidate([[0, 2, 0]], 2), 1);\\n\\n  // Test Case 6: Multiple wells with varying water levels\\n  assert.strictEqual(candidate([[1, 0, 1], [0, 1, 1], [1, 1, 0]], 1), 5);\\n\\n  // Test Case 7: Large grid with capacity 1\\n  assert.strictEqual(candidate([[1, 1], [1, 1], [1, 1]], 1), 6);\\n\\n  // Test Case 8: Large grid with capacity 3\\n  assert.strictEqual(candidate([[1, 1, 1, 1], [1, 1, 1, 1]], 3), 2);\\n  console.log('All tests passed!');\\n}\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5428359700,
+    "load_duration": 3576200,
+    "prompt_eval_count": 1188,
+    "prompt_eval_cached_count": 1187,
+    "prompt_eval_duration": 24786000,
+    "eval_count": 521,
+    "eval_duration": 5362822000
+  },
+  "finished": "2026-12-01T11:25:05.870833+00:00"
+}

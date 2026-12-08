@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T10:50:11.079819+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:3b",
+    "created_at": "2026-12-01T10:50:13.8416744Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The proposed code is identical to the original code in terms of logic and behavior. No behavioral differences are introduced by the code change.\",\n  \"verdict\": \"no_regression\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 740258300,
+    "load_duration": 3571600,
+    "prompt_eval_count": 1168,
+    "prompt_eval_cached_count": 577,
+    "prompt_eval_duration": 205890000,
+    "eval_count": 45,
+    "eval_duration": 490758000
+  },
+  "finished": "2026-12-01T10:50:13.842188+00:00"
+}

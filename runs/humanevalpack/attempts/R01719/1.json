@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T12:56:02.230342+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T12:56:07.6076899Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"const maxFill = (grid, capacity) => {\\n  let p = 0;\\n  for (let i = 0; i < grid.length; i++) {\\n    let rowSum = 0;\\n    for (let j = 0; j < grid[i].length; j++) {\\n      if (grid[i][j] === 1) {\\n        rowSum++;\\n      }\\n    }\\n    // For each row, compute how many bucket lowers are needed.\\n    // Each bucket can hold up to capacity units of water.\\n    // The number of bucket lowers equals ceil(rowSum / capacity).\\n    let m = rowSum;\\n    while (m > 0) {\\n      m -= capacity;\\n      p++;\\n    }\\n  }\\n  return p;\\n}\\n\\nmodule.exports = maxFill;\",\n  \"explanation\": \"The original code incorrectly iterated only over columns starting at index 1, and it did not compute the total water per row correctly. The fixed version sums all water units in each row, then computes the required bucket lowers as ceil(rowSum / capacity) using a loop that decrements m by capacity each iteration, which is equivalent to integer ceiling division. This satisfies the examples: Example 1 yields 6, Example 2 yields 5, Example 3 yields 0.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3346840400,
+    "load_duration": 3062800,
+    "prompt_eval_count": 566,
+    "prompt_eval_cached_count": 565,
+    "prompt_eval_duration": 21178000,
+    "eval_count": 307,
+    "eval_duration": 3286253000
+  },
+  "finished": "2026-12-01T12:56:07.608197+00:00"
+}

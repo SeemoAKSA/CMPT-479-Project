@@ -1,0 +1,99 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 7,
+      "failures": 2,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "assertion failed"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 7,
+      "failures": 4,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "assertion failed"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "assertion failed"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R01297",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:29:47.276167+00:00"
+}

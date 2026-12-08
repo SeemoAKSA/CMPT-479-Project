@@ -1,0 +1,24 @@
+{
+  "request_id": "R00032",
+  "started": "2026-12-01T16:06:15.689944+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:07:14.8296162Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: empty string\\n  assert.strictEqual(candidate(''), undefined);\\n  // Test 2: null input\\n  assert.strictEqual(candidate(null), undefined);\\n  // Test 3: simple hostname without port\\n  assert.strictEqual(candidate('example.com'), 'example.com');\\n  // Test 4: hostname with port\\n  assert.strictEqual(candidate('example.com:80'), 'example.com');\\n  // Test 5: IPv4 with port\\n  assert.strictEqual(candidate('192.168.1.1:3000'), '192.168.1.1');\\n  // Test 6: IPv6 bracketed with port\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  // Test 7: IPv6 bracketed without port\\n  assert.strictEqual(candidate('[::1]'), '[::1]');\\n  // Test 8: IPv6 bracketed with port and colon in address (e.g., [2001:db8::1]:80)\\n  assert.strictEqual(candidate('[2001:db8::1]:80'), '[2001:db8::1]');\\n  // Test 9: hostname with no port but colon in path? not applicable; only Host header, so safe\\n  // Test 10: single bracketed IPv6 without port\\n  assert.strictEqual(candidate('[]'), '[]'); // valid? per spec, bracketed IPv6 may be empty? but [] is not standard; however, spec says preserve brackets and colons inside brackets; [] could appear if address is empty? but Host header is valid, so [] might be valid if IPv6 is empty? safer to test realistic case\\n  // Use realistic IPv6 with brackets and port\\n  assert.strictEqual(candidate('[2001:0db8:85a3:0000:0000:8a2e:0370:7334]:9000'), '[2001:0db8:85a3:0000:0000:8a2e:0370:7334]');\\n  // Test 11: host with no port but colon in hostname? e.g., 'host:name' should split at first colon -> 'host', correct per spec? Host header cannot contain colon outside brackets except in port separator; but spec says valid Host strings, so 'host:name' would be invalid if not port? but we only test valid inputs; so avoid ambiguous. Use only valid Host strings per spec.\\n  // Test 12: host with port and no brackets\\n  assert.strictEqual(candidate('localhost:8080'), 'localhost');\\n};\",\n  \"explanation\": \"Tests cover empty/null input, simple host, host with port, IPv4 with port, IPv6 bracketed with port, IPv6 bracketed without port, IPv6 with colons inside brackets and port, and another IPv6 example. The implementation incorrectly splits on first colon, removing port but also incorrectly handling brackets (e.g., '[::1]:3000' would return '[::1]:' due to split(':')[0] giving '[::1]'? Wait: '[::1]:3000'.split(':')[0] = '[::1]'? Actually '[::1]:3000'.split(':') gives ['[::', '1]', '3000']? No: string '[::1]:3000' split by ':' yields ['[', '', '1]', '3000']? Let's simulate: '[::1]:3000' -> characters: '[', ':', ':', '1', ':', '3000'. Splitting on ':' gives ['[', '', '1', '3000']? Actually JS split on ':' with no limit: '[::1]:3000'.split(':') -> ['[', '', '1', '3000'] because first ':' after '[' gives empty, second ':' after first gives empty? Wait: '[::1]' has two colons after '['? '[::1]' means '[' followed by '::1' -> '[', ':', ':', '1'. So '[::1]:3000' -> '[', ':', ':', '1', ':', '3000'. Splitting on ':' gives ['[', '', '1', '3000']? Let's do precise: string = '[::1]:3000'.split(':') -> ['[', '', '1', '3000'] because first ':' after '[' yields empty between '[' and first ':', second ':' after first ':' yields empty between first and second ':', then '1', then ':' before '3000' yields empty? Actually split on ':' without limit: each ':' delimiter produces empty strings for consecutive delimiters. So '[::1]:3000'.split(':') = ['[', '', '1', '3000']? Let's test mentally: s = '[::1]:3000'; split(':') -> parts: before first ':' is '[', between first and second ':' is '', between second and third (after '1')? Wait: positions: 0:'[',1:':',2:':',3:'1',4:':',5:'3000'. Splitting on ':' at indices 1 and 4. So parts: [0:1) = '[', [1:2) = '' (between first and second ':'), [2:4) = ':1'? No, careful: split algorithm: delimiters are ':', so after first ':', the substring between delimiter and next delimiter or end. Standard JS split: \" }"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 57073742200,
+    "load_duration": 5341400,
+    "prompt_eval_count": 374,
+    "prompt_eval_cached_count": 373,
+    "prompt_eval_duration": 46920000,
+    "eval_count": 1227,
+    "eval_duration": 56968013000
+  },
+  "finished": "2026-12-01T16:07:14.843059+00:00",
+  "attempt_count": 1
+}

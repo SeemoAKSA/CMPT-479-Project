@@ -1,0 +1,149 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": false,
+    "assertion_count_valid": true,
+    "reference_pass": false,
+    "bug_detected": true,
+    "correct": {
+      "assertions": 12,
+      "failures": 12,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "Test 1: Basic example"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "Test 2: Single pair"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "Test 3: Nested single pair"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "Test 4: Multiple independent groups"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Test 5: Deep nesting"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Test 6: Mixed nesting patterns"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Test 7: Empty string"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "Test 8: String with only spaces"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "Test 9: Complex mixed case"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "Test 10: Single character group (invalid input but handled gracefully)"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "Test 11: Another deep nesting variation"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "Test 12: Alternating nesting"
+        }
+      ]
+    },
+    "buggy": {
+      "assertions": 12,
+      "failures": 12,
+      "error": null,
+      "pass": false,
+      "details": [
+        {
+          "index": 1,
+          "pass": false,
+          "message": "Test 1: Basic example"
+        },
+        {
+          "index": 2,
+          "pass": false,
+          "message": "Test 2: Single pair"
+        },
+        {
+          "index": 3,
+          "pass": false,
+          "message": "Test 3: Nested single pair"
+        },
+        {
+          "index": 4,
+          "pass": false,
+          "message": "Test 4: Multiple independent groups"
+        },
+        {
+          "index": 5,
+          "pass": false,
+          "message": "Test 5: Deep nesting"
+        },
+        {
+          "index": 6,
+          "pass": false,
+          "message": "Test 6: Mixed nesting patterns"
+        },
+        {
+          "index": 7,
+          "pass": false,
+          "message": "Test 7: Empty string"
+        },
+        {
+          "index": 8,
+          "pass": false,
+          "message": "Test 8: String with only spaces"
+        },
+        {
+          "index": 9,
+          "pass": false,
+          "message": "Test 9: Complex mixed case"
+        },
+        {
+          "index": 10,
+          "pass": false,
+          "message": "Test 10: Single character group (invalid input but handled gracefully)"
+        },
+        {
+          "index": 11,
+          "pass": false,
+          "message": "Test 11: Another deep nesting variation"
+        },
+        {
+          "index": 12,
+          "pass": false,
+          "message": "Test 12: Alternating nesting"
+        }
+      ]
+    },
+    "domain_audit_required": true
+  },
+  "request_id": "R00901",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:28:46.751818+00:00"
+}

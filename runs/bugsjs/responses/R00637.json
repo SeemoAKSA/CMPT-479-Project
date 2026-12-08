@@ -1,0 +1,24 @@
+{
+  "request_id": "R00637",
+  "started": "2026-12-01T17:48:02.269333+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:48:12.5097642Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs, origin-form paths starting with '/', paths containing '://' without protocol, query strings, and edge cases like empty strings or missing slashes after host.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Absolute URL with protocol and host\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  assert.strictEqual(candidate('https://secure.test.org:8080/api/v1'), 'https://secure.test.org:8080');\\n\\n  // Origin-form path starting with '/' (even if it contains ://)\\n  assert.strictEqual(candidate('/path/to/resource'), '');\\n  assert.strictEqual(candidate('/path/to/resource:8080'), '');\\n  assert.strictEqual(candidate('/path:8080//example.com'), '');\\n\\n  // Query string should not make origin-form absolute\\n  assert.strictEqual(candidate('/search?q=test'), '');\\n  assert.strictEqual(candidate('/path?x=1&y=2'), '');\\n\\n  // Absolute URL without path (just host)\\n  assert.strictEqual(candidate('http://example.com'), 'http://example.com');\\n  assert.strictEqual(candidate('ftp://files.example.com'), 'ftp://files.example.com');\\n\\n  // Empty or invalid inputs\\n  assert.strictEqual(candidate(''), '');\\n  assert.strictEqual(candidate('relative/path'), '');\\n  assert.strictEqual(candidate('no-slash-host.com'), '');\\n\\n  // Case sensitivity\\n  assert.strictEqual(candidate('HTTP://UPPERCASE.COM/'), 'HTTP://UPPERCASE.COM');\\n  assert.strictEqual(candidate('hTtP://MiXeD.cOm/path'), 'hTtP://MiXeD.cOm');\\n};\\n\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8206177800,
+    "load_duration": 4082400,
+    "prompt_eval_count": 432,
+    "prompt_eval_cached_count": 428,
+    "prompt_eval_duration": 64738000,
+    "eval_count": 384,
+    "eval_duration": 8097882000
+  },
+  "finished": "2026-12-01T17:48:12.522532+00:00",
+  "attempt_count": 1
+}

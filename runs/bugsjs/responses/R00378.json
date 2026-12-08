@@ -1,0 +1,24 @@
+{
+  "request_id": "R00378",
+  "started": "2026-12-01T17:09:59.210882+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:10:08.5976029Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: IPv6 address with port in brackets\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  \\n  // Test 2: IPv4 address with port\\n  assert.strictEqual(candidate('192.168.1.1:8080'), '192.168.1.1');\\n  \\n  // Test 3: Host with no port\\n  assert.strictEqual(candidate('example.com'), 'example.com');\\n  \\n  // Test 4: Host with empty or missing header (null/undefined)\\n  assert.strictEqual(candidate(null), undefined);\\n  assert.strictEqual(candidate(undefined), undefined);\\n  \\n  // Test 5: Host with empty string\\n  assert.strictEqual(candidate(''), undefined);\\n  \\n  // Test 6: Host with just a colon (invalid per spec, but valid input per spec)\\n  // According to spec, inputs are valid Host strings or null/undefined.\\n  // 'a:b' is a valid Host string; we expect the part before first colon.\\n  // The function should return the substring before the first colon.\\n  // This is consistent with the implementation.\\n  assert.strictEqual(candidate('a:b'), 'a');\\n  \\n  // Test 7: Host with multiple colons (IPv6 style, but not bracketed)\\n  // This is not a standard Host header; but per spec, inputs are valid Host strings.\\n  // We assume the function should still return the part before the first colon.\\n  assert.strictEqual(candidate('2001:db8::1:8080'), '2001:db8::1');\\n  \\n  // Test 8: Host with brackets and port (already covered)\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  \\n  // Test 9: Host with brackets but no port (should return the bracketed address)\\n  assert.strictEqual(candidate('[::1]'), '[::1]');\\n  \\n  // Test 10: Host with brackets and port but port is not numeric (still valid Host string)\\n  // e.g., '[::1]:abc' – the spec says Host header is valid; we expect the part before the first colon after brackets.\\n  // The implementation splits on ':' and takes first part, which would be '[::1]' – correct.\\n  assert.strictEqual(candidate('[::1]:abc'), '[::1]');\\n}\",\n  \"explanation\": \"The test suite covers all required cases: IPv6 with port, IPv4 with port, plain host, missing/null/empty header, multiple colon cases, and bracketed IPv6 with and without port. It uses assert.strictEqual with expected values as literals, matching the specification. The candidate function is called as required, and no extra state is modified.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 7326313200,
+    "load_duration": 4098700,
+    "prompt_eval_count": 384,
+    "prompt_eval_cached_count": 383,
+    "prompt_eval_duration": 24984000,
+    "eval_count": 678,
+    "eval_duration": 7263712000
+  },
+  "finished": "2026-12-01T17:10:08.610352+00:00",
+  "attempt_count": 1
+}

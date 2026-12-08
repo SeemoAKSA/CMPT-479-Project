@@ -1,0 +1,24 @@
+{
+  "request_id": "R00821",
+  "started": "2026-12-01T11:28:28.105009+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:3b",
+    "created_at": "2026-12-01T11:28:37.1442101Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"explanation\": \"The test suite exposes a bug where `Math.min(...evens)` returns the smallest even value, but `arr.indexOf()` finds the first occurrence of that value, which may not be the earliest index in the array if there are multiple occurrences of the same value. The correct implementation should track the smallest even value and its first occurrence index in a single pass, not rely on `Math.min` and `indexOf` separately.\",\n\n\"code\": \"const assert = require('assert');\\nmodule.exports = function(candidate) {\\n    // Test Case 1: Basic even value with smallest index\\n    assert.deepStrictEqual(candidate([4, 2, 3]), [2, 1]);\\n    \\n    // Test Case 2: Only one even value\\n    assert.deepStrictEqual(candidate([1, 2, 3]), [2, 1]);\\n    \\n    // Test Case 3: Empty array\\n    assert.deepStrictEqual(candidate([]), []);\\n    \\n    // Test Case 4: Multiple zeros, pick the first\\n    assert.deepStrictEqual(candidate([5, 0, 3, 0, 4, 2]), [0, 1]);\\n    \\n    // Test Case 5: All odd values\\n    assert.deepStrictEqual(candidate([1, 3, 5]), []);\\n    \\n    // Test Case 6: Single even value at the end\\n    assert.deepStrictEqual(candidate([1, 3, 4]), [4, 2]);\\n    \\n    // Test Case 7: Multiple even values with same smallest value\\n    assert.deepStrictEqual(candidate([6, 2, 4, 2]), [2, 1]);\\n    \\n    // Test Case 8: Smallest even value appears first\\n    assert.deepStrictEqual(candidate([2, 4, 6]), [2, 0]);\\n    \\n    // Test Case 9: No even values but array has odd values\\n    assert.deepStrictEqual(candidate([1, 3, 5]), []);\\n    \\n    // Test Case 10: Edge case with negative values (invalid per constraints)\\n    // (This is intentionally excluded as per constraints)\\n    // Test Case 11: Large array with multiple evens\\n    assert.deepStrictEqual(candidate([10, 20, 30, 2, 4, 6]), [2, 3]);\\n    \\n    // Test Case 12: Edge case with all even values\\n    assert.deepStrictEqual(candidate([2, 4, 6, 8]), [2, 0]);\\n}};\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 7008841800,
+    "load_duration": 3569900,
+    "prompt_eval_count": 1152,
+    "prompt_eval_cached_count": 551,
+    "prompt_eval_duration": 241945000,
+    "eval_count": 602,
+    "eval_duration": 6756565000
+  },
+  "finished": "2026-12-01T11:28:37.156456+00:00",
+  "attempt_count": 1
+}

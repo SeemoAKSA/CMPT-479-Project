@@ -1,0 +1,9 @@
+{
+  "rule": "Purposive sample of three dependency-free Express string/path utilities; selected by inspection before model outcomes. Not a random or representative sample of BugsJS.",
+  "selected": [
+    5,
+    22,
+    26
+  ],
+  "scope": "Extracted function-level adaptations, not full BugsJS project execution."
+}

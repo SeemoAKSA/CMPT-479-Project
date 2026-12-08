@@ -1,0 +1,75 @@
+diff --git a/lib/request.js b/lib/request.js
+index 3d41617e..10c1421a 100644
+--- a/lib/request.js
++++ b/lib/request.js
+@@ -476,7 +476,13 @@ req.__defineGetter__('host', function(){
+   var host = trustProxy && this.get('X-Forwarded-Host');
+   host = host || this.get('Host');
+   if (!host) return;
+-  return host.split(':')[0];
++  var offset = host[0] === '['
++    ? host.indexOf(']') + 1
++    : 0;
++  var index = host.indexOf(':', offset);
++  return ~index
++    ? host.substring(0, index)
++    : host;
+ });
+ 
+ /**
+diff --git a/test/req.host.js b/test/req.host.js
+index 22f5e147..5885a1a9 100644
+--- a/test/req.host.js
++++ b/test/req.host.js
+@@ -18,6 +18,19 @@ describe('req', function(){
+       .expect('example.com', done);
+     })
+ 
++    it('should strip port number', function(done){
++      var app = express();
++
++      app.use(function(req, res){
++        res.end(req.host);
++      });
++
++      request(app)
++      .post('/')
++      .set('Host', 'example.com:3000')
++      .expect('example.com', done);
++    })
++
+     it('should return undefined otherwise', function(done){
+       var app = express();
+ 
+@@ -30,5 +43,31 @@ describe('req', function(){
+       .post('/')
+       .expect('undefined', done);
+     })
++
++    it('should work with IPv6 Host', function(done){
++      var app = express();
++
++      app.use(function(req, res){
++        res.end(req.host);
++      });
++
++      request(app)
++      .post('/')
++      .set('Host', '[::1]')
++      .expect('[::1]', done);
++    })
++
++    it('should work with IPv6 Host and port', function(done){
++      var app = express();
++
++      app.use(function(req, res){
++        res.end(req.host);
++      });
++
++      request(app)
++      .post('/')
++      .set('Host', '[::1]:3000')
++      .expect('[::1]', done);
++    })
+   })
+ })

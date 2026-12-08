@@ -1,0 +1,41 @@
+diff --git a/lib/router/index.js b/lib/router/index.js
+index 0ca1b6fe..c6e6ba21 100644
+--- a/lib/router/index.js
++++ b/lib/router/index.js
+@@ -126,7 +126,7 @@ proto.handle = function(req, res, done) {
+ 
+   var search = 1 + req.url.indexOf('?');
+   var pathlength = search ? search - 1 : req.url.length;
+-  var fqdn = 1 + req.url.substr(0, pathlength).indexOf('://');
++  var fqdn = req.url[0] !== '/' && 1 + req.url.substr(0, pathlength).indexOf('://');
+   var protohost = fqdn ? req.url.substr(0, req.url.indexOf('/', 2 + fqdn)) : '';
+   var idx = 0;
+   var removed = '';
+diff --git a/test/Router.js b/test/Router.js
+index db2082a4..880d34b8 100644
+--- a/test/Router.js
++++ b/test/Router.js
+@@ -219,6 +219,23 @@ describe('Router', function(){
+       });
+     });
+ 
++    it('should ignore FQDN in path', function (done) {
++      var request = { hit: 0, url: '/proxy/http://example.com/blog/post/1', method: 'GET' };
++      var router = new Router();
++
++      router.use('/proxy', function (req, res, next) {
++        assert.equal(req.hit++, 0);
++        assert.equal(req.url, '/http://example.com/blog/post/1');
++        next();
++      });
++
++      router.handle(request, {}, function (err) {
++        if (err) return done(err);
++        assert.equal(request.hit, 1);
++        done();
++      });
++    });
++
+     it('should adjust FQDN req.url', function (done) {
+       var request = { hit: 0, url: 'http://example.com/blog/post/1', method: 'GET' };
+       var router = new Router();

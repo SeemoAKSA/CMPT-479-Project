@@ -1,0 +1,24 @@
+{
+  "request_id": "R00500",
+  "started": "2026-12-01T17:26:28.308222+00:00",
+  "status": "received",
+  "response": {
+    "model": "ministral-3:8b",
+    "created_at": "2026-12-01T17:26:41.2713963Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover IPv6 bracket handling, port removal, empty/null input, and edge cases. The current implementation fails IPv6 cases and doesn't properly handle port removal in general.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Test 1: Basic IPv4 with port\\n  assert.strictEqual(candidate('example.com:8080'), 'example.com');\\n  \\n  // Test 2: IPv6 with port (should preserve brackets)\\n  assert.strictEqual(candidate('[::1]:3000'), '[::1]');\\n  \\n  // Test 3: IPv6 without port\\n  assert.strictEqual(candidate('[2001:db8::1]'), '[2001:db8::1]');\\n  \\n  // Test 4: IPv4 without port\\n  assert.strictEqual(candidate('localhost'), 'localhost');\\n  \\n  // Test 5: Empty string\\n  assert.strictEqual(candidate(''), undefined);\\n  \\n  // Test 6: Null input\\n  assert.strictEqual(candidate(null), undefined);\\n  \\n  // Test 7: Undefined input\\n  assert.strictEqual(candidate(undefined), undefined);\\n  \\n  // Test 8: IPv6 with port and path (should only remove port)\\n  assert.strictEqual(candidate('[2001:db8::1]:8080/path'), '[2001:db8::1]');\\n  \\n  // Test 9: IPv4 with port and path\\n  assert.strictEqual(candidate('example.com:8080/path'), 'example.com');\\n  \\n  // Test 10: Single colon (edge case)\\n  assert.strictEqual(candidate('::1'), '::1');\\n  \\n  // Test 11: IPv6 with multiple colons and port\\n  assert.strictEqual(candidate('[fe80::1%eth0]:443'), '[fe80::1%eth0]');\\n  \\n  // Test 12: IPv6 with port and scope zone\\n  assert.strictEqual(candidate('[2001:db8::1%loop0]:8080'), '[2001:db8::1%loop0]');\\n};\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 10950166100,
+    "load_duration": 4129200,
+    "prompt_eval_count": 905,
+    "prompt_eval_cached_count": 904,
+    "prompt_eval_duration": 37328000,
+    "eval_count": 537,
+    "eval_duration": 10854182000
+  },
+  "finished": "2026-12-01T17:26:41.284665+00:00",
+  "attempt_count": 1
+}

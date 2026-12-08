@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:01:46.007977+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:4b",
+    "created_at": "2026-12-01T17:01:50.8415824Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original code fails to handle IPv6 addresses in brackets (e.g., [::1]:3000) and incorrectly returns undefined for null/undefined inputs instead of returning undefined explicitly. The fix uses a regex to extract the hostname part, preserving brackets and internal colons for IPv6, and ensures proper handling of null/undefined inputs.\",\n  \"code\": \"function hostName(host) {\\n  if (host === null || host === undefined || host === '') {\\n    return undefined;\\n  }\\n  const match = host.match(/\\\\[([^\\\\]]+)\\\\]:?([^\\\\s]+)?/);\\n  if (match) {\\n    return match[1];\\n  }\\n  // Fallback for non-bracketed IPv4 or hostname\\n  return host.split(':')[0];\\n}\\nmodule.exports = hostName;\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2809525800,
+    "load_duration": 3620100,
+    "prompt_eval_count": 235,
+    "prompt_eval_cached_count": 231,
+    "prompt_eval_duration": 70415000,
+    "eval_count": 191,
+    "eval_duration": 2699602000
+  },
+  "finished": "2026-12-01T17:01:50.842097+00:00"
+}

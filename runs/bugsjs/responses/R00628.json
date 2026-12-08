@@ -1,0 +1,24 @@
+{
+  "request_id": "R00628",
+  "started": "2026-12-01T17:47:01.056361+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:47:11.6477783Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"Tests cover absolute URLs with and without paths, origin-form paths starting with '/', URLs containing '://' in the path, query strings, and edge cases like missing protocol or host.\",\n  \"code\": \"module.exports = function(candidate, assert) {\\n  // Absolute URL with path\\n  assert.strictEqual(candidate('http://example.com/path'), 'http://example.com');\\n  // Absolute URL without path\\n  assert.strictEqual(candidate('https://secure.site'), 'https://secure.site');\\n  // Origin-form path starting with /\\n  assert.strictEqual(candidate('/origin/path'), '');\\n  // Origin-form path containing ://\\n  assert.strictEqual(candidate('/path/with://double'), '');\\n  // Query string on absolute URL\\n  assert.strictEqual(candidate('http://test.com?q=1'), 'http://test.com');\\n  // Query string on origin-form URL\\n  assert.strictEqual(candidate('/origin?q=1'), '');\\n  // No protocol (relative path)\\n  assert.strictEqual(candidate('relative/path'), '');\\n  // Empty string\\n  assert.strictEqual(candidate(''), '');\\n  // Only protocol and host\\n  assert.strictEqual(candidate('ftp://files.server'), 'ftp://files.server');\\n  // Absolute URL with port\\n  assert.strictEqual(candidate('http://localhost:8080/api'), 'http://localhost:8080');\\n  // Absolute URL with subdomain\\n  assert.strictEqual(candidate('https://sub.domain.example.com/foo'), 'https://sub.domain.example.com');\\n  // Absolute URL with trailing slash\\n  assert.strictEqual(candidate('http://example.com/'), 'http://example.com');\\n  // Absolute URL with complex path\\n  assert.strictEqual(candidate('http://a.b.c.d.e.com/path/to/resource'), 'http://a.b.c.d.e.com');\\n};\\n\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8571022900,
+    "load_duration": 4111900,
+    "prompt_eval_count": 441,
+    "prompt_eval_cached_count": 437,
+    "prompt_eval_duration": 65075000,
+    "eval_count": 400,
+    "eval_duration": 8462915000
+  },
+  "finished": "2026-12-01T17:47:11.660609+00:00",
+  "attempt_count": 1
+}

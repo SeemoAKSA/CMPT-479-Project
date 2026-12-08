@@ -1,0 +1,13 @@
+{instruction}
+{authorship}
+
+Requirements:
+{spec}
+
+Calling convention: {signature}
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+{code_section}
+
+{output_instruction}

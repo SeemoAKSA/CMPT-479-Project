@@ -1,0 +1,137 @@
+[
+  {
+    "case": "HEP-139",
+    "source_id": "JavaScript/139",
+    "mechanism": "Extra assignments change the factorial accumulator and loop progress; n=4 should return 288.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -6,8 +6,10 @@\n     let y = p;\n     while (y > 0) {\n       y--;\n+      n *= y;\n       t *= n;\n     }\n+    p++;\n     p++;\n     n--;\n   }\n"
+  },
+  {
+    "case": "HEP-130",
+    "source_id": "JavaScript/130",
+    "mechanism": "The odd-index recurrence adds an extra i; tri(3) should be [1,3,2,8].",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -8,7 +8,7 @@\n       p.push(1 + i / 2)\n     }\n     else {\n-      p.push(p[i - 2] + p[i - 1] + 1 + (i + 1) / 2)\n+      p.push(p[i - 2] + p[i - 1] + 1 + i + (i + 1) / 2)\n     }\n   }\n   return p\n"
+  },
+  {
+    "case": "HEP-115",
+    "source_id": "JavaScript/115",
+    "mechanism": "The inner loop starts at column 1, skipping water in column 0. A single well [[1]] with capacity 1 needs one lowering.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -3,7 +3,7 @@\n   let p = 0\n   for (let i = 0; i < grid.length; i++) {\n     let m = 0\n-    for (let j = 0; j < grid[i].length; j++) {\n+    for (let j = 1; j < grid[i].length; j++) {\n       if (grid[i][j] == 1) { m++ }\n     }\n     while (m > 0) {\n"
+  },
+  {
+    "case": "HEP-134",
+    "source_id": "JavaScript/134",
+    "mechanism": "Character-code ranges do not match ASCII letters. A should be accepted as a standalone letter.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -4,10 +4,10 @@\n   if (len == 0) { return false }\n   let y = txt[len - 1].charCodeAt()\n   if (len == 1) {\n-    if ((y >= 65 && y <= 90) || (y >= 97 && y <= 122)) { return true }\n+    if ((y >= 0 && y <= 22) || (y >= 30 && y <= 54)) { return true }\n     return false\n   }\n-  if (txt[len - 2] == ' ' && ((y >= 65 && y <= 90) || (y >= 97 && y <= 122))) { return true }\n+  if (txt[len - 2] == ' ' && ((y >= 150 && y <= 200) || (y >= 250 && y <= 300))) { return true }\n   return false\n }\n \n"
+  },
+  {
+    "case": "HEP-005",
+    "source_id": "JavaScript/5",
+    "mechanism": "The final delimiter is not removed. [1,2] with delimiter 0 should produce [1,0,2].",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -6,7 +6,6 @@\n   for (const n of numbers) {\n     result.push(n, delimeter);\n   }\n-  result.pop();\n   return result;\n }\n \n"
+  },
+  {
+    "case": "HEP-054",
+    "source_id": "JavaScript/54",
+    "mechanism": "Set iteration order is compared without sorting; ab and ba contain the same character set.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -1,6 +1,6 @@\n \n const sameChars = (s0, s1) => {\n-  return JSON.stringify([...new Set(s0)].sort()) === JSON.stringify([...new Set(s1)].sort());\n+  return JSON.stringify([...new Set(s0)]) === JSON.stringify([...new Set(s1)]);\n }\n \n \n"
+  },
+  {
+    "case": "HEP-133",
+    "source_id": "JavaScript/133",
+    "mechanism": "Each rounded value is multiplied by 2 rather than squared; [3] should produce 9.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -7,7 +7,7 @@\n       if (y > 0) { y = y - y % 1 + 1 }\n       else { y = -y; y = y - y % 1 }\n     }\n-    p += y * y\n+    p += y * 2\n   }\n   return p\n }\n"
+  },
+  {
+    "case": "HEP-112",
+    "source_id": "JavaScript/112",
+    "mechanism": "The palindrome flag is inverted. Removing x from aba should return [aba,true].",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -12,10 +12,10 @@\n       t += s[i]\n     }\n   }\n-  let isPalindrome = true\n+  let isPalindrome = false\n   for (let i = 0; i < Math.floor(t.length / 2); i++) {\n     if (t[i] != t[t.length - i - 1]) {\n-      isPalindrome = false\n+      isPalindrome = true\n       break\n     }\n   }\n"
+  },
+  {
+    "case": "HEP-025",
+    "source_id": "JavaScript/25",
+    "mechanism": "The divisor starts at 0 and then reaches 1, producing nontermination for ordinary positive inputs. factorize(2) should terminate with [2].",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -1,6 +1,6 @@\n \n const factorize = (n) => {\n-  var fact = [], i = 2;\n+  var fact = [], i = 0;\n   while (i <= Math.sqrt(n) + 1) {\n     if (n % i == 0) {\n       fact.push(i);\n"
+  },
+  {
+    "case": "HEP-031",
+    "source_id": "JavaScript/31",
+    "mechanism": "The loop tests divisor 1 and the lower bound accepts 1; primes such as 5 are rejected.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -1,8 +1,8 @@\n \n const isPrime = (n) => {\n-  if (n < 2)\n+  if (n < 1)\n     return false;\n-  for (let k = 2; k < n - 1; k++)\n+  for (let k = 1; k < n - 1; k++)\n     if (n % k == 0)\n       return false;\n   return true;\n"
+  },
+  {
+    "case": "HEP-068",
+    "source_id": "JavaScript/68",
+    "mechanism": "Value and index are returned in the wrong order; [4,2,3] should yield [2,1].",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -3,7 +3,7 @@\n   if (arr.length == 0) return [];\n   var evens = arr.filter(x => x % 2 == 0);\n   if (evens.length == 0) return [];\n-  return [Math.min(...evens), arr.indexOf(Math.min(...evens))];\n+  return [arr.indexOf(Math.min(...evens)), Math.min(...evens)];\n }\n \n \n"
+  },
+  {
+    "case": "HEP-006",
+    "source_id": "JavaScript/6",
+    "mechanism": "Closing parentheses decrement maximum depth instead of current depth; (()()) should yield [2].",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -7,7 +7,7 @@\n         depth += 1;\n         max_depth = Math.max(max_depth, depth);\n       } else {\n-        depth -= 1;\n+        max_depth -= 1;\n       }\n     }\n     return max_depth;\n"
+  },
+  {
+    "case": "BJS-Express-5",
+    "source_id": "Express-5",
+    "mechanism": "Windows drive paths using forward slashes are not recognized; c:/ must be absolute.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -1,6 +1,6 @@\n exports.isAbsolute = function(path){\n   if ('/' === path[0]) return true;\n-  if (':' === path[1] && ('\\\\' === path[2] || '/' === path[2])) return true; // Windows device path\n+  if (':' === path[1] && '\\\\' === path[2]) return true;\n   if ('\\\\\\\\' === path.substring(0, 2)) return true; // Microsoft Azure absolute path\n };\n module.exports = exports.isAbsolute;\n"
+  },
+  {
+    "case": "BJS-Express-22",
+    "source_id": "Express-22",
+    "mechanism": "Splitting at the first colon corrupts bracketed IPv6 hosts; [::1]:3000 must yield [::1].",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -1,11 +1,5 @@\n function hostName(host) {\n   if (!host) return;\n-  var offset = host[0] === '['\n-    ? host.indexOf(']') + 1\n-    : 0;\n-  var index = host.indexOf(':', offset);\n-  return ~index\n-    ? host.substring(0, index)\n-    : host;\n+  return host.split(':')[0];\n }\n module.exports = hostName;\n"
+  },
+  {
+    "case": "BJS-Express-26",
+    "source_id": "Express-26",
+    "mechanism": "A :// sequence inside an origin-form path is mistaken for a protocol separator; the prefix must be empty.",
+    "buggy_regression": true,
+    "safe_regression": false,
+    "safe_note": "Formatting-only control: extra leading whitespace and blank lines; validated against bundled tests.",
+    "diff": "--- reference\n+++ buggy\n@@ -1,7 +1,7 @@\n function protocolHost(url) {\n   var search = 1 + url.indexOf('?');\n   var pathlength = search ? search - 1 : url.length;\n-  var fqdn = url[0] !== '/' && 1 + url.substr(0, pathlength).indexOf('://');\n+  var fqdn = 1 + url.substr(0, pathlength).indexOf('://');\n   var protohost = fqdn ? url.substr(0, url.indexOf('/', 2 + fqdn)) : '';\n   return protohost;\n }\n"
+  }
+]

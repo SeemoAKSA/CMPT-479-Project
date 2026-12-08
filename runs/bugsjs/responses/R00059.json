@@ -1,0 +1,24 @@
+{
+  "request_id": "R00059",
+  "started": "2026-12-01T16:19:43.819554+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:8b",
+    "created_at": "2026-12-01T16:20:03.9401795Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function protocolHost(url) {\\n  // Return empty string for origin-form URLs (starting with '/')\\n  if (url.startsWith('/')) {\\n    return '';\\n  }\\n  // Look for '://' to identify protocol\\n  var colonSlashIndex = url.indexOf('://');\\n  if (colonSlashIndex === -1) {\\n    // No protocol separator -> not an absolute URL with protocol\\n    return '';\\n  }\\n  // Find the first '/' after the protocol separator\\n  var slashIndex = url.indexOf('/', colonSlashIndex + 1);\\n  if (slashIndex === -1) {\\n    // No slash after host -> treat entire remainder as host\\n    return url.substring(0, url.length);\\n  }\\n  // Return protocol + host up to (but not including) the first '/' after host\\n  return url.substring(0, slashIndex);\\n}\\nmodule.exports = protocolHost;\",\n  \"explanation\": \"The original code incorrectly used a fixed offset and assumed a slash after the host. It also mishandled origin-form URLs (starting with '/') and URLs without '://' or without a slash after the host. The corrected version first checks if the URL starts with '/' (origin-form), returning empty string. It then finds '://', and if absent, returns empty. It finds the first '/' after the protocol separator; if none, returns the whole URL (which is valid for absolute URLs like 'http://example.com'). Otherwise, it returns the substring up to that slash, giving the protocol-and-host prefix.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 18075199500,
+    "load_duration": 7266900,
+    "prompt_eval_count": 328,
+    "prompt_eval_cached_count": 327,
+    "prompt_eval_duration": 51909000,
+    "eval_count": 356,
+    "eval_duration": 17941672000
+  },
+  "finished": "2026-12-01T16:20:03.955852+00:00",
+  "attempt_count": 1
+}

@@ -1,0 +1,10 @@
+{
+  "attempt": 2,
+  "started": "2026-12-01T15:06:12.283534+00:00",
+  "status": "error",
+  "error": "HTTP Error 500: Internal Server Error",
+  "error_type": "HTTPError",
+  "http_status": 500,
+  "error_body": "{\"error\":\"prediction aborted, token repeat limit reached\"}",
+  "finished": "2026-12-01T15:06:38.963999+00:00"
+}

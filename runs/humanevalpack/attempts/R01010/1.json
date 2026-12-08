@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T11:53:12.879481+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:4b",
+    "created_at": "2026-12-01T11:53:15.7809815Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The proposed code is identical to the original code; no functional changes were made.\",\n  \"verdict\": \"no_regression\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 869808100,
+    "load_duration": 4085500,
+    "prompt_eval_count": 366,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 223454000,
+    "eval_count": 37,
+    "eval_duration": 607846000
+  },
+  "finished": "2026-12-01T11:53:15.780981+00:00"
+}

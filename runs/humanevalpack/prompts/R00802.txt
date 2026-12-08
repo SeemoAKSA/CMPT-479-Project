@@ -1,0 +1,34 @@
+Repair the supplied JavaScript implementation so it satisfies the requirements. Preserve all other required behavior.
+The supplied code was written by a human.
+
+Requirements:
+Check if two words have the same characters.
+>>> sameChars('eabcdzzzz', 'dddzzzzzzzddeddabc')
+true
+>>> sameChars('abcd', 'dddddddabc')
+true
+>>> sameChars('dddddddabc', 'abcd')
+true
+>>> sameChars('eabcd', 'dddddddabc')
+false
+>>> sameChars('abcd', 'dddddddabce')
+false
+>>> sameChars('eabcdzzzz', 'dddzzzzzzzddddabc')
+false
+
+Calling convention: const sameChars = (s0, s1)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Code to repair:
+```javascript
+
+const sameChars = (s0, s1) => {
+  return JSON.stringify([...new Set(s0)]) === JSON.stringify([...new Set(s1)]);
+}
+
+
+module.exports = sameChars;
+```
+
+Return JSON with exactly "code" (the complete corrected source, including module.exports, as a JSON string) and "explanation" (a short explanation). Do not include tests or external dependencies.

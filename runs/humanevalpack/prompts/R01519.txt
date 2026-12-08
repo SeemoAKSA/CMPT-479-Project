@@ -1,0 +1,42 @@
+Write a small executable test suite for the supplied JavaScript function, based on its requirements. The supplied implementation may contain a correctness bug. Your tests should accept a correct implementation and expose incorrect behavior.
+
+
+Requirements:
+The Brazilian factorial is defined as:
+brazilian_factorial(n) = n! * (n-1)! * (n-2)! * ... * 1!
+where n > 0
+For example:
+>>> specialFactorial(4)
+288
+The function will receive an integer as input and should return the special
+factorial of this integer.
+
+Calling convention: const specialFactorial = (n)
+All implementations must export the callable function using module.exports.
+Evaluate only behavior required by the specification. Do not treat style preferences as correctness defects.
+
+Implementation to test:
+```javascript
+
+const specialFactorial = (n) => {
+  let p = 1;
+  let t = 1;
+  while (n > 1) {
+    let y = p;
+    while (y > 0) {
+      y--;
+      n *= y;
+      t *= n;
+    }
+    p++;
+    p++;
+    n--;
+  }
+  return t
+}
+
+
+module.exports = specialFactorial;
+```
+
+Return JSON with exactly "code" and "explanation". The code must export a synchronous function: module.exports = function(candidate, assert) { /* tests */ }; Call candidate with its actual function arguments. Use 1 to 12 assertions from assert.ok, assert.strictEqual, or assert.deepStrictEqual. Example for an array-accepting function: assert.deepStrictEqual(candidate([1, 2]), [1, 2]); Use only valid inputs described in the requirements. Use literal expected answers; do not compute them by duplicating the implementation. Do not reassign candidate or assert, access files, use require, use timers, or change global state. The test runner supplies candidate and assert. The explanation must be a short string.

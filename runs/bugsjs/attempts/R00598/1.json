@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:42:28.169776+00:00",
+  "status": "received",
+  "response": {
+    "model": "qwen3.5:9b",
+    "created_at": "2026-12-01T17:42:34.2697696Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"explanation\": \"The original implementation incorrectly strips the port from IPv6 addresses enclosed in brackets (e.g., '[::1]:3000' becomes '[::1]' instead of '[::1]'). The fix uses a regex to match the optional port segment only when it appears outside of brackets, preserving the brackets and internal colons of IPv6 addresses.\",\n  \"code\": \"function hostName(host) {\\n  if (!host) return undefined;\\n  // Match the host part, optionally followed by ':port' only if not inside brackets\\n  const match = host.match(/^([^:]+):?\\\\d+$/);\\n  if (match) {\\n    return match[1];\\n  }\\n  // If no port pattern found (or inside brackets), return the whole string\\n  return host;\\n}\\nmodule.exports = hostName;\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4088822600,
+    "load_duration": 3610300,
+    "prompt_eval_count": 235,
+    "prompt_eval_cached_count": 231,
+    "prompt_eval_duration": 65604000,
+    "eval_count": 187,
+    "eval_duration": 3977951000
+  },
+  "finished": "2026-12-01T17:42:34.270280+00:00"
+}

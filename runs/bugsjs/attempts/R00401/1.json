@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "started": "2026-12-01T17:12:51.567731+00:00",
+  "status": "received",
+  "response": {
+    "model": "granite4.2:3b",
+    "created_at": "2026-12-01T17:13:00.5742808Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"code\": \"function hostName(host) {\\n  if (!host) return;\\n  // Split on ':' but preserve bracketed IPv6 addresses.\\n  // IPv6 addresses are enclosed in brackets, e.g., [::1]:3000.\\n  // We must not split inside the brackets.\\n  // Approach: Find the first ':' that is not inside brackets.\\n  // If the host starts with '[' then we look for the closing ']'.\\n  // If there is a port after the closing ']', we ignore it.\\n  // Otherwise, we split on ':' that is outside brackets.\\n  if (host.startsWith('[')) {\\n    // Find the closing bracket.\\n    const closeBracketIndex = host.indexOf(']');\\n    if (closeBracketIndex === -1) {\\n      // Invalid format; return the whole host (should not happen per spec).\\n      return host;\\n    }\\n    // The part before ']' is the IPv6 address; after that there may be a port.\\n    // If there is a colon after the closing bracket, it's the port separator.\\n    // We ignore the port and everything after the ']'.\\n    // So return the substring up to the closing bracket.\\n    return host.slice(0, closeBracketIndex + 1);\\n  } else {\\n    // Not an IPv6 address; split on ':' and take the first part.\\n    // This handles cases like \\\"example.com:3000\\\" or \\\"host:port\\\".\\n    // We must not split inside brackets, but there are none.\\n    // Split on ':' and take the first segment.\\n    // Using split may split on multiple colons; we only need the first.\\n    // We can use a simple loop or regex.\\n    // For simplicity, we can split on ':' and take the first element.\\n    // This works for hostnames with port, e.g., \\\"example.com:3000\\\".\\n    // It also works for IPv4 addresses with port, e.g., \\\"192.168.1.1:3000\\\".\\n    // It does not split inside brackets because there are none.\\n    // If the host contains multiple colons (e.g., IPv6 without brackets),\\n    // the spec says inputs are valid Host strings, so they are either IPv6 with brackets\\n    // or host:port without brackets.\\n    // So this is safe.\\n    return host.split(':')[0];\\n  }\\n}\\nmodule.exports = hostName;\",\n  \"explanation\": \"The function now correctly handles IPv6 addresses enclosed in brackets. It returns the hostname up to the closing bracket, ignoring any port after the bracket. For non‑bracketed hosts, it splits on ':' and returns the first segment, which matches the original behavior for host:port cases. It returns undefined for absent or empty headers (by returning early when host is falsy). The function preserves brackets and colons inside bracketed IPv6 addresses as required.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 6982126900,
+    "load_duration": 3571300,
+    "prompt_eval_count": 239,
+    "prompt_eval_cached_count": 8,
+    "prompt_eval_duration": 96264000,
+    "eval_count": 659,
+    "eval_duration": 6864869000
+  },
+  "finished": "2026-12-01T17:13:00.574792+00:00"
+}

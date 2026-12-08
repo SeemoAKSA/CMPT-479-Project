@@ -1,0 +1,57 @@
+{
+  "status": "scored",
+  "scores": {
+    "task_success": true,
+    "tests": {
+      "assertions": 8,
+      "failures": 0,
+      "error": null,
+      "pass": true,
+      "details": [
+        {
+          "index": 1,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 3,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 4,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 5,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 6,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 7,
+          "pass": true,
+          "message": ""
+        },
+        {
+          "index": 8,
+          "pass": true,
+          "message": ""
+        }
+      ]
+    }
+  },
+  "request_id": "R00974",
+  "image_id": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "finished": "2026-12-01T14:28:58.175706+00:00"
+}
