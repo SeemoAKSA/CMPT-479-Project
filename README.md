@@ -20,7 +20,7 @@ We compare identical JavaScript tasks under human-written, AI-generated, and unl
 | runs/humanevalpack/ | Final HumanEvalPack prompts, responses, attempts, scores, metadata, and results.csv |
 | runs/bugsjs/ | Final BugsJS prompts, responses, attempts, scores, metadata, and results.csv |
 | analysis/ | Reproducible matched-label analysis and detailed CSV outputs |
-| paper/ | Four-page report, LaTeX source, IEEE class, and vector figures |
+| paper/ | IEEE class file and vector figures used in the report |
 
 ## Reproduce the report tables without running models
 
@@ -60,6 +60,6 @@ Keep Ollama and Docker running. Use the same session command to resume missing w
 
 See THIRD_PARTY_NOTICES.md and experiment/sources/README.md. Upstream license notices are retained. IEEEtran.cls carries its own license. No new blanket license is asserted over third-party datasets or generated outputs.
 
-The report's repository URL is still a placeholder. Replace it with the public GitHub URL after publication and rebuild the PDF using `tectonic paper/report.tex`. No model weights or Docker images are distributed.
+The report is submitted separately as a PDF and links to this repository. No model weights or Docker images are distributed.
 
 INTEGRITY_SHA256.json records the packaged files (excluding itself). The original experiment checksums and frozen run materials remain unchanged; their paths are relative to their original material folders, not the repository root.
